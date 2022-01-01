@@ -30,7 +30,7 @@
 
 							<div class="animated-info mt-4 mb-2">
 
-								<span class="animated-item">WELCOME TO CEG 2021</span>
+								<span class="animated-item">WELCOME TO CEG 2022</span>
 
 								<span class="animated-item">DAFTARKAN DIRIMU SEKARANG</span>
 
@@ -86,9 +86,9 @@
 
               <div class="white-text">
 
-                <h1 class="h1-responsive font-weight-bold wow fadeInLeft" data-wow-delay="0.3s">Get To Know CEG 2021 !</h1>
+                <h1 class="h1-responsive font-weight-bold wow fadeInLeft" data-wow-delay="0.3s">Get To Know CEG 2022 !</h1>
 
-                <p class="wow fadeInLeft" data-wow-delay="0.3s">Chemical Engineering Games 2021 is BACK! Tahun ini CEG mengambil tema “AMBROSIA" yaitu Aquatic Management for Renewal in Food Industry. CEG 2021 akan dikemas dalam games yang seru dan menarik lho! Let’s join and get ready to be the CHAMPION !!</p>
+                <p class="wow fadeInLeft" data-wow-delay="0.3s">Chemical Engineering Games 2022 is BACK! Tahun ini CEG mengambil tema “AMBROSIA" yaitu Aquatic Management for Renewal in Food Industry. CEG 2021 akan dikemas dalam games yang seru dan menarik lho! Let’s join and get ready to be the CHAMPION !!</p>
 
               </div>
 
@@ -148,15 +148,15 @@
 
 							  <h3><span>Open Registration</span></h3>
 
-							  {{-- <small>14 Januari 2021</small>
+							  <small>11 Januari 2022</small>
 
-							  <p>CEG 2021 harus membentuk tim yang terdiri dari 3 orang, dapat berasal dari jurusan yang berbeda, angkatan yang berbeda namun berasal di sekolah yang sama.</p>
+							  {{-- <p>CEG 2021 harus membentuk tim yang terdiri dari 3 orang, dapat berasal dari jurusan yang berbeda, angkatan yang berbeda namun berasal di sekolah yang sama.</p>
 
 							  <p>Masing – masing perserta CEG 2021 harus mempunyai minimal 1 laptop/komputer dan 1 gadget (smartphone / tablet / laptop / komputer / dan lainnya), dan mempunyai koneksi internet.</p>
 
 							  <p><b>Catatan:</b> Gadget harus memiliki kamera yang dapat digunakan saat bergabung pada Zoom meeting.</p> --}}
 
-							  <p><b>Early bird :Rp50.000,00/tim atau Rp120.000,00/3 tim</b></p>
+							  <p><b>Early bird :Rp75.000,00/tim atau Rp195.000,00/3 tim</b></p>
 
 						 </div>
 
@@ -176,9 +176,9 @@
 
 							<h3><span>End of Early Bird Registration</span></h3>
 
-							<small>14 Februari 2021</small>
+							<small>11 Februari 2022</small>
 
-							<p><b>Normal : Rp70.000,00/tim atau Rp180.000,00/3 tim</b></p>
+							<p><b>Normal : Rp90.000,00/tim atau Rp245.000,00/3 tim</b></p>
 
 						</div>
 
@@ -198,7 +198,7 @@
 
 							<h3><span>Close Registration</span></h3>
 
-							<small>10 April 2021</small>
+							<small>8 April 2022</small>
 
 						</div>
 
@@ -212,7 +212,7 @@
 
 							<h3><span>Technical Meeting</span></h3>
 
-							<small>17 April 2021</small>
+							<small>16 April 2022</small>
 
 						</div>
 
@@ -226,7 +226,7 @@
 
 							<h3><span>Rally Games dan Game Besar</span></h3>
 
-							<small>23 April 2021</small>
+							<small>22 April 2022</small>
 
 						</div>
 
@@ -240,7 +240,7 @@
 
 							<h3><span>Semifinal</span></h3>
 
-							<small>24 April 2021</small>
+							<small>23 April 2022</small>
 
 						</div>
 
@@ -260,7 +260,7 @@
 
 							<h3><span>Final</span></h3>
 
-							<small>25 April 2021</small>
+							<small>24 April 2022</small>
 
 						</div>
 

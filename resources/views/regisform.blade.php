@@ -135,7 +135,7 @@
 					<div class="row">
 						<div class="col">
 							<h3>Upload File .zip</h3>
-							<input type="file" style="color: white" name="zip" value="{{ old('zip') }}" accept=".zip" required>
+							<input type="file" class="input-file" style="color: #01934c" name="zip" value="{{ old('zip') }}" accept=".zip" required>
 							@error('zip')
 								<div class="col-12 alert alert-danger">File Berkas Pendaftaran harus bertipe .zip</div>
 							@enderror
@@ -145,7 +145,7 @@
 									1. Pas foto 3x4 dan scan kartu pelajar dimasukkan ke dalam satu folder dan diconvert ke bentuk zip (berisikan milik semua anggota), dengan format nama: <br>
 									-) Format nama tiap foto: Pas Foto_Nama Tim_Nama Anggota. <br>
 									-) Format nama tiap kartu pelajar: Kartu Pelajar_Nama Tim_Nama Anggota. <br>
-									2. File zip diberi nama dengan format: CEG_2021_Nama Tim.
+									2. File zip diberi nama dengan format: CEG_2022_Nama Tim.
 								</small>
 							</div>
 						</div>
@@ -220,7 +220,7 @@
 						<div class="row">
 							<div class="col">
 								<h3>Upload File .zip</h3>
-								<input type="file" style="color: white" name="zip{{$i}}" accept=".zip" value="{{ old('zip'.$i) }}" required>
+								<input type="file" class="input-file" style="color: #01934c" name="zip{{$i}}" accept=".zip" value="{{ old('zip'.$i) }}" required>
 								@error('zip'.$i)
 									<div class="col-12 alert alert-danger">File Berkas Pendaftaran harus bertipe .zip</div>
 								@enderror
@@ -231,7 +231,7 @@
 										1. Pas foto 3x4 dan scan kartu pelajar dimasukkan ke dalam satu folder dan diconvert ke bentuk zip (berisikan milik semua anggota), dengan format nama: <br>
 										-) Format nama tiap foto: Pas Foto_Nama Tim_Nama Anggota. <br>
 										-) Format nama tiap kartu pelajar: Kartu Pelajar_Nama Tim_Nama Anggota. <br>
-										2. File zip diberi nama dengan format: CEG_2021_Nama Tim.
+										2. File zip diberi nama dengan format: CEG_2022_Nama Tim.
 									</small>
 								</div>
 							</div>

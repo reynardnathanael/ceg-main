@@ -450,6 +450,7 @@ b, strong {
   box-shadow: none;
   font-weight: bold;
   margin: 16px 0;
+  border: .5px solid #01934c;
 }
 .contact-form .form-control:not(textarea) {
   height: 48px;
