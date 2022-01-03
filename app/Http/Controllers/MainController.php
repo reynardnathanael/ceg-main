@@ -70,6 +70,8 @@ class MainController extends Controller
 		return view('article', compact('article'));
 	}
 
+
+
 	public function profile_page(){
 		$user = Auth::user();
 		if ($user->role == 'peserta') {
@@ -112,6 +114,16 @@ class MainController extends Controller
 			return view('profile', compact('tim', 'pesertas', 'status','pelanggarans'));
 		} else {
 			return view('profile');
+		}
+	}
+
+	public function changemember_page(){
+		$user = Auth::user();
+		if($user->role == 'peserta'){
+			$tim = Tim::where('nama', $user->name)->where('users_id', $user->id)->first();
+			$pesertas = Peserta::where('tim_id', $tim->id)->get();
+
+			return view('changemember', compact('tim', 'pesertas'));
 		}
 	}
 

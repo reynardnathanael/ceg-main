@@ -14,7 +14,7 @@ use Mail;
 use App\Mail\SendAccountInfoPeserta;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-
+use App\GantiAnggota;
 class RegistrationController extends Controller
 {
     public function show_form($status){
@@ -31,6 +31,47 @@ class RegistrationController extends Controller
       return "CEG2021-".date('YmdHis').rand(1000, 9999);
   	}
 
+	public function changeMember(Request $request)
+	{
+		$request->validate([
+			'zip' => 'required|mimes:zip',
+		]);
+		
+		// $validator = Validator::make($request->all(), [
+		// 	'whatsapp' => 'required|starts_with:08|digits_between:10,13|min:0',
+		// ]);
+		// if ($validator->fails()) {
+		// 	return redirect()->back()->withInput($request->except('whatsapp'))->with('error', 'Mohon masukkan nomor Whatsapp yang benar. Diawali dengan 08, minimal 10 digit, dan maksimal 13 digit.');
+		// }
+		$kode = $request->kodeVerifikasi;
+		$validatorKode = GantiAnggota::where('kode', $kode)->where('status_kode', 'valid')->first();
+		if($validatorKode != null)
+		{
+			$ext = $request->file('zip')->getClientOriginalExtension();
+			$fileName = 'CEG_2021_GantiPlayer_'.$request->get('tname').".".$ext;
+			$path = $request->file('zip')->move('file_zip', $fileName);
+			$file_zip = new FileZip();
+			$file_zip->nama = $fileName;
+			$file_zip->save();
+
+			$peserta = Peserta::find($request->pesertaGanti);
+			$peserta->nama = $request->get('name');
+			$peserta->whatsapp = $request->get('whatsapp');
+			$peserta->line = $request->get('line');
+			$peserta->email = $request->get('email');
+			$peserta->alamat = $request->get('address');
+			$peserta->save();
+			$validatorKode->status_kode = "invalid";
+			$validatorKode->save();
+			return redirect()->back()->with('success', 'Ganti member berhasil!');
+		}
+		else
+		{
+			return redirect()->back()->with('error', 'Kode verifikasi tidak valid!');
+		}
+		
+	}
+	
 	public function save_form(Request $request){
 		if ($request->get('stat') == '1tim'){
 			$request->validate([
@@ -53,7 +94,7 @@ class RegistrationController extends Controller
 				'role' => 'peserta',
 			]);
 
-			$ext = $request->file('zip')->getClientOriginalExtension();
+			 $ext = $request->file('zip')->getClientOriginalExtension();
 			$fileName = 'CEG_2021_'.$request->get('tname').".".$ext;
 			$path = $request->file('zip')->move('file_zip', $fileName);
 			$file_zip = new FileZip();

@@ -51,9 +51,13 @@ Route::middleware(['auth'])->group(function(){
 	Route::post('/password/generate', 'Admin\MainController@password_generate')->name('password.generate');
 	Route::get('/admin/rekapan','Admin\MainController@view_rekapan')->name('admin.rekapan');
 	Route::get('/admin/rekapan/export', 'Admin\MainController@export_pelanggaran')->name('admin.export');
+	Route::get('/admin/kode_verifikasi', 'Admin\MainController@showKodeVerifikasi')->name('admin.kode_verifikasi');
+	Route::post('/admin/kode_verifikasi/generate', 'Admin\MainController@generateKodeVerifikasi')->name('admin.generate_kode');
 
 	Route::get('/announcement', 'MainController@announcement_page')->name('announcement');
 	Route::get('/profile', 'MainController@profile_page')->name('profile');
+	Route::get('/changemember', 'MainController@changemember_page')->name('changemember');
+	Route::post('/changemember/submit', 'RegistrationController@changeMember')->name('changemember.submit');
 	Route::get('/announcement/article/{id}', 'MainController@article_page')->name('article_page');
 	Route::get('/activesession', 'MainController@active_session');
 	Route::post('/activesession', 'MainController@absen')->name('absen');

@@ -287,6 +287,12 @@ https://www.tooplate.com/view/2115-marvel
 
                     </li>
 
+                    <li class="nav-item">
+
+                        <a href="{{url('admin/kode_verifikasi')}}" class="nav-link"><span data-hover="Data Peserta">Kode Verifikasi</span></a>
+
+                    </li>
+
                     <li class="nav-item dropdown">
 
                         <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">

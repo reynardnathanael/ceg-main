@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateActiveSessionTable extends Migration
+class CreateGantiAnggota extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,10 @@ class CreateActiveSessionTable extends Migration
      */
     public function up()
     {
-        Schema::create('active_session', function (Blueprint $table) {
+        Schema::create('ganti_anggota', function (Blueprint $table) {
             $table->id();
-            $table->string('kegiatan');
-			$table->string('tipe');
-			$table->dateTime('mulai');
-			$table->dateTime('selesai');
-			$table->text('keterangan')->nullable();
+            $table->string("kode", 50);
+            $table->string("status_kode", 50);
         });
     }
 
@@ -30,6 +27,6 @@ class CreateActiveSessionTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('active_session');
+        Schema::dropIfExists('ganti_anggota');
     }
 }

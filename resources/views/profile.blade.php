@@ -229,6 +229,14 @@
 				</table>
 			</div>
 		</div>
+		<div class="row d-flex align-items-center justify-content-center">
+			<div class="col-10 mt-2 text-center">
+				<h5>Actions</h5>
+				<form action="{{route('changemember')}}">
+					<button class="btn btn-dark">Ganti Anggota</button>
+				</form>
+			</div>
+		</div>
 		@else
 			<div class="row">
 				<div class="col text-center">

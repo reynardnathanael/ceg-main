@@ -12,6 +12,7 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvid
 use Illuminate\Support\Facades\Gate;
 use App\Pelanggaran;
 use App\ListPelanggaran;
+use App\GantiAnggota;
 use Auth;
 use DB;
 use App\Exports\PelanggaranExport;
@@ -35,7 +36,7 @@ class MainController extends Controller
   
     public function lihatPeserta() {
        $this->authorize('PintuPanitia');
-        $datapeserta = Tim::orderBy('created_at', 'asc')->where('id', '>=', 1)->where('id', '<=', 51)->get();
+        $datapeserta = Tim::orderBy('created_at', 'asc')->get();
         return view('admin.peserta',compact('datapeserta'));
     }
 
@@ -183,5 +184,19 @@ class MainController extends Controller
 		$filename = "pelanggaran_".now().".xlsx";
 		return Excel::download(new PelanggaranExport($request->sortby, $request->tim, $request->tipe, $request->pelanggaran, $request->start, $request->end), $filename);
 	}
+
+	public function generateKodeVerifikasi(){
+		
+		$ganti_anggota = new GantiAnggota();
+		$ganti_anggota->kode = "CEG2022Ver-".date('YmdHis').rand(100, 999);
+		$ganti_anggota->status_kode = "valid";
+		$ganti_anggota->save();
+		return back();
+	}
+
+	public function showKodeVerifikasi()
+	{
+		$ganti_anggota = GantiAnggota::all();
+		return view('admin.kodeVerifikasi', compact('ganti_anggota'));
+	}
 }
-  
