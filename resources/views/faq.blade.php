@@ -24,7 +24,7 @@
 		<div class="accordion mx-4">
 			<div class="accordion-item" id="question1">
 				<a class="accordion-link" href="#question1">
-					<p class="ask">Apa itu CEG 2021?</p>
+					<p class="ask">Apa itu CEG 2022?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
@@ -36,12 +36,12 @@
 
 			<div class="accordion-item" id="question2">
 				<a class="accordion-link" href="#question2">
-					<p class="ask">Apakah CEG 2021 akan diadakan secara <i>online</i> atau <i>offline</i>?</p>
+					<p class="ask">Apakah CEG 2022 akan diadakan secara <i>online</i> atau <i>offline</i>?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>CEG 2021 akan dilaksanakan secara <i>online</i>.</p>
+					<p>CEG 2022 akan dilaksanakan secara <i>online</i>.</p>
 				</div>
 			</div>
 
@@ -61,24 +61,24 @@
 
 			<div class="accordion-item" id="question4">
 				<a class="accordion-link" href="#question4">
-					<p class="ask">Apa saja tahap dalam CEG 2021?</p>
+					<p class="ask">Apa saja tahap dalam CEG 2022?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>CEG 2021 mempunyai 4 babak yaitu <i>Rally games</i>, <i>Game</i> besar, Semi Final, dan Final. Selain itu terdapat juga babak <i>Pre-Event</i>.
+					<p>CEG 2022 mempunyai 4 babak yaitu <i>Rally games</i>, <i>Game</i> besar, Semi Final, dan Final. Selain itu terdapat juga babak <i>Pre-Event</i>.
 </p>
 				</div>
 			</div>
 
 			<div class="accordion-item" id="question5">
 				<a class="accordion-link" href="#question5">
-					<p class="ask">Apakah CEG 2021 bersifat akademis (seperti mengerjakan soal-soal pelajaran)?</p>
+					<p class="ask">Apakah CEG 2022 bersifat akademis (seperti mengerjakan soal-soal pelajaran)?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>CEG 2021 bersifat akademis namun dikemas dalam game yang menarik.</p>
+					<p>CEG 2022 bersifat akademis namun dikemas dalam game yang menarik.</p>
 				</div>
 			</div>
 
@@ -96,12 +96,12 @@
 
 			<div class="accordion-item" id="question7">
 				<a class="accordion-link" href="#question7">
-					<p class="ask">Bagaimana saya dapat mendaftar menjadi peserta CEG 2021?</p>
+					<p class="ask">Bagaimana saya dapat mendaftar menjadi peserta CEG 2022?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Mekanisme dan persyaratan pendaftaran CEG 2021 dapat di lihat pada cegubaya.com dan instagram: &commat;ceg.ubaya</p>
+					<p>Mekanisme dan persyaratan pendaftaran CEG 2022 dapat di lihat pada cegubaya.com dan instagram: &commat;ceg.ubaya</p>
 				</div>
 			</div>
 
@@ -112,8 +112,9 @@
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p><i>Technical Meeting</i>: 17 April 2021.</p>
-					<p><i>Main Event</i>: 23-25 April 2021.</p>
+					
+					<p><i>Technical Meeting</i>: 16 April 2022.</p>
+					<p><i>Main Event</i>: 22-24 April 2022.</p>
 				</div>
 			</div>
 
@@ -130,12 +131,12 @@
 
 			<div class="accordion-item" id="question10">
 				<a class="accordion-link" href="#question10">
-					<p class="ask">Dimana saya dapat memperoleh infomasi terkait CEG 2021?</p>
+					<p class="ask">Dimana saya dapat memperoleh infomasi terkait CEG 2022?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Info CEG 2021 akan dibagikan di instagram &commat;ceg.ubaya, cegubaya.com, selain itu juga
+					<p>Info CEG 2022 akan dibagikan di instagram &commat;ceg.ubaya, cegubaya.com, selain itu juga
 						dapat menghubungi CP:</p>
 						<p>OA line: &commat;bgt6574p</p>
 						<p>Caren: 082281347064 (WA)</p>
@@ -150,7 +151,7 @@
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Untuk kisi-kisi dapat dilihat di Instagram dan website CEG 2021 setelah TM berlangsung.</p>
+					<p>Untuk kisi-kisi dapat dilihat di Instagram dan website CEG 2022 setelah TM berlangsung.</p>
 				</div>
 			</div>
 
@@ -172,7 +173,7 @@
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Pendaftaran CEG dibuka dari 14 Januari 2021 hingga 10 April 2021. </p>
+					<p>Pendaftaran CEG dibuka dari 11 Januari 2022 hingga 8 April 2022. </p>
 				</div>
 			</div>
 
