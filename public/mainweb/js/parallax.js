@@ -1,14 +1,8 @@
-let temp = 0;
-let myInterval = setInterval(function () {
+$(document).ready(function(){
     let divElement = document.querySelector("body");
     let elemHeight = divElement.offsetHeight;
     $(".parallax").css("min-height", `${elemHeight}px`);
-    temp++;
-
-    if (temp == 4) {
-        clearInterval(parallaxInterval);
-    }
-}, 500);
+});
 
 document.addEventListener("mousemove", parallax);
 function parallax(e) {
