@@ -235,6 +235,9 @@
 				<form action="{{route('changemember')}}">
 					<button class="btn btn-dark">Ganti Anggota</button>
 				</form>
+				<form action="{{route('changedata')}}">
+					<button class="btn btn-dark">Ubah Data Anggota</button>
+				</form>
 			</div>
 		</div>
 		@else

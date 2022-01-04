@@ -58,6 +58,8 @@ Route::middleware(['auth'])->group(function(){
 	Route::get('/profile', 'MainController@profile_page')->name('profile');
 	Route::get('/changemember', 'MainController@changemember_page')->name('changemember');
 	Route::post('/changemember/submit', 'RegistrationController@changeMember')->name('changemember.submit');
+	Route::get('/changedata', 'MainController@changedata_page')->name('changedata');
+	Route::post('/changedata/submit', 'RegistrationController@changeData')->name('changedata.submit');
 	Route::get('/announcement/article/{id}', 'MainController@article_page')->name('article_page');
 	Route::get('/activesession', 'MainController@active_session');
 	Route::post('/activesession', 'MainController@absen')->name('absen');

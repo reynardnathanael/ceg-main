@@ -127,6 +127,16 @@ class MainController extends Controller
 		}
 	}
 
+	public function changedata_page(){
+		$user = Auth::user();
+		if($user->role == 'peserta'){
+			$tim = Tim::where('nama', $user->name)->where('users_id', $user->id)->first();
+			$pesertas = Peserta::where('tim_id', $tim->id)->get();
+
+			return view('changedata', compact('tim', 'pesertas'));
+		}
+	}
+
 	public function active_session()
 	{
 		if(Auth::user()->tim->status_peserta == 'inactive'){

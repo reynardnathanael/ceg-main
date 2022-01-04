@@ -72,6 +72,20 @@ class RegistrationController extends Controller
 		
 	}
 	
+	public function changeData(Request $request)
+	{
+		for ($i=1; $i < 4; $i++) { 
+			$peserta = Peserta::find($request->get('p'.$i.'id'));
+			$peserta->nama = $request->get('p'.$i.'name');
+			$peserta->whatsapp = $request->get('p'.$i.'whatsapp');
+			$peserta->line = $request->get('p'.$i.'line');
+			$peserta->email = $request->get('p'.$i.'email');
+			$peserta->alamat = $request->get('p'.$i.'address');
+			$peserta->save();
+		}
+		return redirect()->back()->with('success', 'Ganti data berhasil!');
+	}
+
 	public function save_form(Request $request){
 		if ($request->get('stat') == '1tim'){
 			$request->validate([
