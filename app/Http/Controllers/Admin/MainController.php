@@ -13,8 +13,8 @@ use Illuminate\Support\Facades\Gate;
 use App\Pelanggaran;
 use App\ListPelanggaran;
 use App\GantiAnggota;
-use Auth;
-use DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Exports\PelanggaranExport;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -85,24 +85,50 @@ class MainController extends Controller
 	
 	public function confirm($id, $status){
 		$this->authorize('PintuPubreg');
-		$tim = Tim::where('id',$id)->first();
-		if ($status == 'zip') {
-			$tim->status_file = 'confirmed';
-		} else {
-			$tim->status = 'confirmed';
+		try {
+			DB::beginTransaction();
+			$tim = Tim::where('id',$id)->first();
+			if ($status == 'zip') {
+				$tim->status_file = 'confirmed';
+			} else {
+				$tim->status = 'confirmed';
+			}
+			if ($tim->save()) {
+				DB::commit();
+				return redirect()->back()->with('success', 'Status berhasil di-update !');
+			}
+			else{
+				DB::rollBack();
+				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
+			}
+		} catch (\Throwable $th) {
+			
 		}
-		$tim->save();
-		return redirect()->back()->with('success', 'Status berhasil di-update !');
+		
 	}
 	
 	public function password_generate(Request $data){
 		$this->authorize('PintuMimin');
-	    $tim = Tim::find($data->tim);
-	    $user = User::find($tim->users_id);
-	    $pass_mentah = $this->generatePassword();
-	    $user->password = Hash::make($pass_mentah);
-	    $user->save();
-	    return redirect()->back()->with('pesan', 'Password baru : '.$pass_mentah.' Email tim : '.$user->email.' Nama tim : '.$tim->nama);
+		try {
+			DB::beginTransaction();
+			$tim = Tim::find($data->tim);
+			$user = User::find($tim->users_id);
+			$pass_mentah = $this->generatePassword();
+			$user->password = Hash::make($pass_mentah);
+			
+			if ($user->save()) {
+				DB::commit();
+				return redirect()->back()->with('pesan', 'Password baru : '.$pass_mentah.' Email tim : '.$user->email.' Nama tim : '.$tim->nama);
+			}
+			else {
+				DB::rollBack();
+				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
+			}
+		} catch (\Throwable $th) {
+			//throw $th;
+		}
+	    
+	    
 	}
 
 	public function addpelanggaran(){
@@ -116,6 +142,7 @@ class MainController extends Controller
 	public function savepelanggaran(Request $request){
 		$this->authorize('PintuKeamanan');
 		try {
+			DB::beginTransaction();
 			$user = Auth::user()->id;
 			$pelanggaran_id = 0;
 
@@ -123,23 +150,46 @@ class MainController extends Controller
 				$pelanggaran = new Pelanggaran();
 				$pelanggaran->pelanggaran = $request['new_pelanggaran'];
 				$pelanggaran->jenis = $request['new_pelanggaran_type'];
-				$pelanggaran->save();
-				$pelanggaran_id = $pelanggaran->id;
+				if($pelanggaran->save()){
+					DB::commit();
+					$pelanggaran_id = $pelanggaran->id;
+				}
+				else{
+					DB::rollBack();
+					return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
+				}
 			}
 			else
 				$pelanggaran_id = $request['pelanggaran'];
 
-            DB::table('list_pelanggaran')->insert([
-                    'tim_id' => $request['tim'],
-					'anggota_id' => $request['anggota'],
-    				'pelanggaran_id' => $pelanggaran_id,
-    				'user_id_inputer' => $user,
-					'keterangan' => $request['keterangan'],
-    				'created_at' => $request['dtime'],
-    				'updated_at' => now(),
-                ]);
+            // DB::table('list_pelanggaran')->insert([
+            //         'tim_id' => $request['tim'],
+			// 		'anggota_id' => $request['anggota'],
+    		// 		'pelanggaran_id' => $pelanggaran_id,
+    		// 		'user_id_inputer' => $user,
+			// 		'keterangan' => $request['keterangan'],
+    		// 		'created_at' => $request['dtime'],
+    		// 		'updated_at' => now(),
+            //     ]);
+
+			$listPelanggaran = new ListPelanggaran;
+			$listPelanggaran->tim_id = $request['tim'];
+			$listPelanggaran->anggota_id = $request['anggota'];
+			$listPelanggaran->pelanggaran_id = $pelanggaran_id;
+			$listPelanggaran->user_id_inputer = $request['user_id_inputer'];
+			$listPelanggaran->keterangan = $request['keterangan'];
+			$listPelanggaran->created_at = $request['dtime'];
+			$listPelanggaran->updated_at = now();
+
+			if($listPelanggaran->save()){
+				DB::commit();
+				return redirect()->back()->with('success', 'Pelanggaran berhasil dimasukkan !');
+			}
+			else{
+				DB::rollBack();
+				return redirect()->back()->with('error', 'Pelanggaran gagal dimasukkan ! Silahkan coba lagi.');
+			}
 			
-			return redirect()->back()->with('success', 'Pelanggaran berhasil dimasukkan !');
 		} catch (\Throwable $th) {
 			return redirect()->back()->with('error', 'Pelanggaran gagal dimasukkan ! Silahkan coba lagi.');
 		}
@@ -186,12 +236,24 @@ class MainController extends Controller
 	}
 
 	public function generateKodeVerifikasi(){
+		try {
+			DB::beginTransaction();
+			$ganti_anggota = new GantiAnggota();
+			$ganti_anggota->kode = "CEG2022Ver-".date('YmdHis').rand(100, 999);
+			$ganti_anggota->status_kode = "valid";
+			if($ganti_anggota->save()){
+				DB::commit();
+				return back();
+			}
+			else {
+				DB::rollBack();
+				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
+			}
+			
+		} catch (\Throwable $th) {
+			//throw $th;
+		}
 		
-		$ganti_anggota = new GantiAnggota();
-		$ganti_anggota->kode = "CEG2022Ver-".date('YmdHis').rand(100, 999);
-		$ganti_anggota->status_kode = "valid";
-		$ganti_anggota->save();
-		return back();
 	}
 
 	public function showKodeVerifikasi()
