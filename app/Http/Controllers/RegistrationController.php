@@ -108,13 +108,6 @@ class RegistrationController extends Controller
 				$password = $this->generatePassword();
 
 				DB::transaction(function () use ($request, $password) {
-					// $usr = new User();
-					// $usr->name = $request->get('tname');
-					// $usr->email = $request->get('p1email');
-					// $usr->password = Hash::make($password);
-					// $usr->role = 'peserta';
-					// $usr->save();
-
 					User::create([
 						'name' => $request->get('tname'),
 						'email' => $request->get('p1email'),
@@ -164,7 +157,7 @@ class RegistrationController extends Controller
 					Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
 				});
 			} catch (\Throwable $th) {
-				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!, ' . $th);
+				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
 			}
 		} else {
 			for ($i = 1; $i < 4; $i++) {
