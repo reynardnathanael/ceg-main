@@ -1,8 +1,12 @@
 $(document).ready(function(){
+    refreshBackground();
+});
+
+function refreshBackground() {
     let divElement = document.querySelector("body");
     let elemHeight = divElement.offsetHeight;
     $(".parallax").css("min-height", `${elemHeight}px`);
-});
+}
 
 document.addEventListener("mousemove", parallax);
 function parallax(e) {
