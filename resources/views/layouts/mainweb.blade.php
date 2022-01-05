@@ -47,8 +47,9 @@
     <style>
         #particles-js{
             width: 100%;
-            height: 100vh;
+            height: 120vh;
             position: fixed;
+            top: -10%;
             z-index: -2;
             overflow: hidden;
         }
