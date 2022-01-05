@@ -207,35 +207,56 @@ class MainController extends Controller
 	}
 	public function absen(Request $request)
 	{
-		$idUser = $request->get('idUser');
-		$idSesi = $request->get('idSesi');
-		$sessions = ActiveSession::where('id',$idSesi)->first();
-		$sekarang = Carbon::now();
-		$tim = Tim::where('users_id', $idUser)->first();
+		try{
+			DB::beginTransaction();
+			$idUser = $request->get('idUser');
+			$idSesi = $request->get('idSesi');
+			$sessions = ActiveSession::where('id',$idSesi)->first();
+			$sekarang = Carbon::now();
+			$tim = Tim::where('users_id', $idUser)->first();
 
-			if(strpos($sessions->kegiatan,'tm') !== false)
-			{
-				$tim->absen_tm = $sekarang;
-				$tim->save();
+				if(strpos($sessions->kegiatan,'tm') !== false)
+				{
+					$tim->absen_tm = $sekarang;
+					$tim->save();
+					
+				}
+				else if(strpos($sessions->kegiatan,'1') !== false)
+				{
+					$tim->absen_day1 = $sekarang;
+					$tim->save();
+					
+				}
+				else if(strpos($sessions->kegiatan,'2') !== false)
+				{
+					$tim->absen_day2 = $sekarang;
+					$tim->save();
+
+				}
+				else if(strpos($sessions->kegiatan,'3') !== false)
+				{
+					$tim->absen_day3 = $sekarang;
+					$tim->save();
+					
+				}
+				if ($tim->save())
+				{
+					DB::commit();
+					return response()->json(array(
+						'status'=>'sudah',
+						'msg'=>'Absensi Berhasil!'
+					),200);
+				}
+				else
+				{
+					DB::rollback();
+					return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
+				}
+				
 			}
-			else if(strpos($sessions->kegiatan,'1') !== false)
-			{
-				$tim->absen_day1 = $sekarang;
-				$tim->save();
-			}
-			else if(strpos($sessions->kegiatan,'2') !== false)
-			{
-				$tim->absen_day2 = $sekarang;
-				$tim->save();
-			}
-			else if(strpos($sessions->kegiatan,'3') !== false)
-			{
-				$tim->absen_day3 = $sekarang;
-				$tim->save();
-			}
-			return response()->json(array(
-				'status'=>'sudah',
-				'msg'=>'Absensi Berhasil!'
-			),200);
+		catch (\Throwable $th) {
+			return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
+		}
+		
 	}
 }
