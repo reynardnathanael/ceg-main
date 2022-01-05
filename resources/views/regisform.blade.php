@@ -1,7 +1,7 @@
 @extends('layouts.mainweb')
 
 @section('title')
-    CEG 2021 - Registration
+    CEG 2022 - Registration
 @endsection
 
 @section('style')

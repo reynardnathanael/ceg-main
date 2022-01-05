@@ -1,7 +1,7 @@
 @extends('layouts.mainweb')
 
 @section('title')
-	CEG 2021 - Change Member
+	CEG 2022 - Change Member
 @endsection
 
 @section('style')
