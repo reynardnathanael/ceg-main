@@ -95,6 +95,9 @@ class RegistrationController extends Controller
 			try {
 				DB::beginTransaction();
 
+				$request->validate([
+					'zip' => 'required|mimes:zip',
+				]);
 
 				for ($j = 1; $j < 4; $j++) {
 					$validator = Validator::make($request->all(), [
@@ -118,6 +121,7 @@ class RegistrationController extends Controller
 				$path = $request->file('zip')->move('file_zip', $fileName);
 				$file_zip = new FileZip();
 				$file_zip->nama = $fileName;
+				$file_zip->save();
 
 
 				$tim = new Tim();
@@ -132,36 +136,27 @@ class RegistrationController extends Controller
 				$tim->users_id = $user->id;
 				$zip = FileZip::where('nama', $fileName)->first();
 				$tim->file_zip_id = $zip->id;
+				$tim->save();
 
-				if ($file_zip->save() && $tim->save()) {
-					DB::commit();
-					$get_tim = Tim::where('nama', $request->get('tname'))->where('sekolah', $request->get('sname'))->where('users_id', $user->id)->first();
+				$get_tim = Tim::where('nama', $request->get('tname'))->where('sekolah', $request->get('sname'))->where('users_id', $user->id)->first();
 
-					for ($i = 1; $i < 4; $i++) {
-						$peserta = new Peserta();
-						$peserta->tim_id = $get_tim->id;
-						if ($i == 1) {
-							$peserta->role = 'ketua';
-						} else {
-							$peserta->role = 'anggota';
-						}
-						$peserta->nama = $request->get('p' . $i . 'name');
-						$peserta->whatsapp = $request->get('p' . $i . 'whatsapp');
-						$peserta->line = $request->get('p' . $i . 'line');
-						$peserta->email = $request->get('p' . $i . 'email');
-						$peserta->alamat = $request->get('p' . $i . 'address');
-						if ($peserta->save())
-							DB::commit();
-						else
-							DB::rollBack();
+				for ($i = 1; $i < 4; $i++) {
+					$peserta = new Peserta();
+					$peserta->tim_id = $get_tim->id;
+					if ($i == 1) {
+						$peserta->role = 'ketua';
+					} else {
+						$peserta->role = 'anggota';
 					}
-				} else {
-					DB::rollBack();
+					$peserta->nama = $request->get('p' . $i . 'name');
+					$peserta->whatsapp = $request->get('p' . $i . 'whatsapp');
+					$peserta->line = $request->get('p' . $i . 'line');
+					$peserta->email = $request->get('p' . $i . 'email');
+					$peserta->alamat = $request->get('p' . $i . 'address');
+					$peserta->save();
 				}
 
-				$request->validate([
-					'zip' => 'required|mimes:zip',
-				]);
+
 
 				Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
 			} catch (\Throwable $th) {
