@@ -218,25 +218,18 @@ class MainController extends Controller
 			if(strpos($sessions->kegiatan,'tm') !== false)
 			{
 				$tim->absen_tm = $sekarang;
-			
 			}
 			else if(strpos($sessions->kegiatan,'1') !== false)
 			{
 				$tim->absen_day1 = $sekarang;
-				
-				
 			}
 			else if(strpos($sessions->kegiatan,'2') !== false)
 			{
 				$tim->absen_day2 = $sekarang;
-				
-
 			}
 			else if(strpos($sessions->kegiatan,'3') !== false)
 			{
 				$tim->absen_day3 = $sekarang;
-				
-				
 			}
 			if ($tim->save())
 			{
@@ -257,65 +250,5 @@ class MainController extends Controller
 				'msg'=>'Absensi Gagal!'
 			),200);
 		}
-		
-	}
-
-	public function absen1(Request $request)
-	{
-		try{
-			DB::beginTransaction();
-			$idUser = $request->get('idUser');
-			$idSesi = $request->get('idSesi');
-			$sessions = ActiveSession::where('id',$idSesi)->first();
-			$sekarang = Carbon::now();
-			$tim = Tim::where('users_id', $idUser)->first();
-
-				if(strpos($sessions->kegiatan,'tm') !== false)
-				{
-					$tim->absen_tm = $sekarang;
-					$tim->save();
-					
-				}
-				else if(strpos($sessions->kegiatan,'1') !== false)
-				{
-					$tim->absen_day1 = $sekarang;
-					$tim->save();
-					
-				}
-				else if(strpos($sessions->kegiatan,'2') !== false)
-				{
-					$tim->absen_day2 = $sekarang;
-					$tim->save();
-
-				}
-				else if(strpos($sessions->kegiatan,'3') !== false)
-				{
-					$tim->absen_day3 = $sekarang;
-					$tim->save();
-					
-				}
-				return response()->json(array(
-							'status'=>'sudah',
-							'msg'=>'Absensi Berhasil!'
-						),200);
-				// if ($tim->save())
-				// {
-				// 	DB::commit();
-				// 	return response()->json(array(
-				// 		'status'=>'sudah',
-				// 		'msg'=>'Absensi Berhasil!'
-				// 	),200);
-				// }
-				// else
-				// {
-				// 	DB::rollback();
-				// 	return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
-				// }
-				
-			}
-		catch (\Throwable $th) {
-			return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
-		}
-		
 	}
 }
