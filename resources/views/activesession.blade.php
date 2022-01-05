@@ -540,6 +540,7 @@ CEG 2021 - Active Session
 						alert(data.msg)
 						if(data.status == 'sudah')
 						{
+							
 							$("#btnAbsen").hide();
 							$("#tekan").hide();
 							$("#linkAbsen").show();

@@ -14,7 +14,7 @@ use App\Link;
 use Carbon\Carbon;
 use App\Pelanggaran;
 use App\ListPelanggaran;
-
+use DB;
 class MainController extends Controller
 {
     // public function test() {
@@ -207,6 +207,61 @@ class MainController extends Controller
 	}
 	public function absen(Request $request)
 	{
+		try {
+		DB::beginTransaction();
+		$idUser = $request->get('idUser');
+		$idSesi = $request->get('idSesi');
+		$sessions = ActiveSession::where('id',$idSesi)->first();
+		$sekarang = Carbon::now();
+		$tim = Tim::where('users_id', $idUser)->first();
+
+			if(strpos($sessions->kegiatan,'tm') !== false)
+			{
+				$tim->absen_tm = $sekarang;
+			
+			}
+			else if(strpos($sessions->kegiatan,'1') !== false)
+			{
+				$tim->absen_day1 = $sekarang;
+				
+				
+			}
+			else if(strpos($sessions->kegiatan,'2') !== false)
+			{
+				$tim->absen_day2 = $sekarang;
+				
+
+			}
+			else if(strpos($sessions->kegiatan,'3') !== false)
+			{
+				$tim->absen_day3 = $sekarang;
+				
+				
+			}
+			if ($tim->save())
+			{
+				DB::commit();
+				return response()->json(array(
+					'status'=>'sudah',
+					'msg'=>'Absensi Berhasil!'
+				),200);
+			}
+			else
+			{
+				DB::rollback();
+				return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
+			}
+		} catch (\Throwable $th) {
+			return response()->json(array(
+				'status'=>'error',
+				'msg'=>'Absensi Gagal!'
+			),200);
+		}
+		
+	}
+
+	public function absen1(Request $request)
+	{
 		try{
 			DB::beginTransaction();
 			$idUser = $request->get('idUser');
@@ -239,19 +294,23 @@ class MainController extends Controller
 					$tim->save();
 					
 				}
-				if ($tim->save())
-				{
-					DB::commit();
-					return response()->json(array(
-						'status'=>'sudah',
-						'msg'=>'Absensi Berhasil!'
-					),200);
-				}
-				else
-				{
-					DB::rollback();
-					return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
-				}
+				return response()->json(array(
+							'status'=>'sudah',
+							'msg'=>'Absensi Berhasil!'
+						),200);
+				// if ($tim->save())
+				// {
+				// 	DB::commit();
+				// 	return response()->json(array(
+				// 		'status'=>'sudah',
+				// 		'msg'=>'Absensi Berhasil!'
+				// 	),200);
+				// }
+				// else
+				// {
+				// 	DB::rollback();
+				// 	return redirect()->back()->with('error', 'Terdapat error saat melakukan absensi!');
+				// }
 				
 			}
 		catch (\Throwable $th) {
