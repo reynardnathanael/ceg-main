@@ -174,9 +174,9 @@
 
 						<div class="timeline-info">
 
-							<h3><span>End of Early Bird Registration</span></h3>
+							<h3><span>Normal Registration</span></h3>
 
-							<small>11 Februari 2022</small>
+							<small>12 Februari 2022</small>
 
 							<p><b>Normal : Rp90.000,00/tim atau Rp245.000,00/3 tim</b></p>
 
