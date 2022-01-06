@@ -88,7 +88,7 @@
 
                 <h1 class="h1-responsive font-weight-bold wow fadeInLeft" data-wow-delay="0.3s">Get To Know CEG 2022 !</h1>
 
-                <p class="wow fadeInLeft" data-wow-delay="0.3s">Chemical Engineering Games 2022 is BACK! Tahun ini CEG mengambil tema PROTOPIA" yaitu Polymer Production Through the Application of Green Industry. CEG 2022 akan dikemas dalam games yang seru dan menarik lho! Let’s join and get ready to be the CHAMPION !!</p>
+                <p class="wow fadeInLeft" data-wow-delay="0.3s">Chemical Engineering Games 2022 is BACK! Tahun ini CEG mengambil tema <b>"PROTOPIA"</b> yaitu Polymer Production Through the Application of Green Industry. CEG 2022 akan dikemas dalam games yang seru dan menarik lho! Let’s join and get ready to be the CHAMPION !!</p>
 
               </div>
 
