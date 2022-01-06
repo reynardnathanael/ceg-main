@@ -24,24 +24,23 @@
 		<div class="accordion mx-4">
 			<div class="accordion-item" id="question1">
 				<a class="accordion-link" href="#question1">
-					<p class="ask">Apa itu CEG 2022?</p>
+					<p class="ask">Pendaftaran dapat dilakukan hingga kapan?</p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Chemical Engineering Games merupakan lomba tahunan yang diadakan oleh Jurusan Teknik Kimia Universitas Surabaya yang ditujukan untuk siswa/i SMA/sederajat Se-Indonesia yang dikemas dalam bentuk <i>games</i> yang seru dan unik.
-</p>
+					<p>Pendaftaran sudah dibuka mulai tanggal 11 Januari 2022 hingga 8 April 2022. Untuk periode early bird dari 11 Januari 2022 hingga tanggal 11 Februari 2022.</p>
 				</div>
 			</div>
 
 			<div class="accordion-item" id="question2">
 				<a class="accordion-link" href="#question2">
-					<p class="ask">Apakah CEG 2022 akan diadakan secara <i>online</i> atau <i>offline</i>?</p>
+					<p class="ask">Bagaimana cara mendaftar menjadi peserta CEG 2022? </p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>CEG 2022 akan dilaksanakan secara <i>online</i>.</p>
+					<p>Pendaftaran CEG dapat dilakukan di website cegubaya2022.com .</p>
 				</div>
 			</div>
 
@@ -61,47 +60,45 @@
 
 			<div class="accordion-item" id="question4">
 				<a class="accordion-link" href="#question4">
-					<p class="ask">Apa saja tahap dalam CEG 2022?</p>
+					<p class="ask">Untuk pendaftaran 3 tim terdapat potongan untuk harga pendaftaran. Kalau misal mendaftar 6 tim (atau kelipatan 3 lainnya), apakah tetap berlaku? </p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>CEG 2022 mempunyai 4 babak yaitu <i>Rally games</i>, <i>Game</i> besar, Semi Final, dan Final. Selain itu terdapat juga babak <i>Pre-Event</i>.
-</p>
+					<p>Tetap berlaku, namun harus mendaftar sebanyak kelipatannya pada website karena hanya ada opsi mendaftar 1, 2, atau 3 tim saja </p>
 				</div>
 			</div>
 
 			<div class="accordion-item" id="question5">
 				<a class="accordion-link" href="#question5">
-					<p class="ask">Apakah CEG 2022 bersifat akademis (seperti mengerjakan soal-soal pelajaran)?</p>
+					<p class="ask">Jika sebelum hari perlombaan CEG 2022, ingin membatalkan pendaftaran apakah uang pendaftaran akan kembali? </p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>CEG 2022 bersifat akademis namun dikemas dalam game yang menarik.</p>
+					<p>Untuk kasus tersebut, perwakilan tim dapat mengontak salah satu CP yang tertera pada poster untuk mengurus pembatalan pendaftaran. Uang pendaftaran dapat dikembalikan namun dengan syarat dan ketentuan yang berlaku .</p>
 				</div>
 			</div>
 
 			<div class="accordion-item" id="question6">
 				<a class="accordion-link" href="#question6">
-					<p class="ask">Apakah pelajaran yang diujikan hanya tentang kimia?</p>
+					<p class="ask">Jika sudah memasuki hari perlombaan CEG 2022 dan secara mendadak terdapat salah satu anggota berhalangan dan ingin mengundurkan diri, apakah uang pendaftaran dapat dikembalikan setengahnya? </p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Pelajaran yang diujikan tidak hanya tentang kimia, tetapi ada juga tentang matematika, fisika,
-					kimia, biologi, dan pengetahuan umum yang sesuai dengan pengetahuan siswa/i SMA/sederajat.</p>
+					<p>Setelah melewati hari perlombaan (baik dari hari pertama hingga hari ketiga), uang pendaftaran tidak akan dikembalikan jika ada tim yang ingin mengundurkan diri secara mendadak. </p>
 				</div>
 			</div>
 
 			<div class="accordion-item" id="question7">
 				<a class="accordion-link" href="#question7">
-					<p class="ask">Bagaimana saya dapat mendaftar menjadi peserta CEG 2022?</p>
+					<p class="ask">Apakah keterlambatan tim peserta dalam mengikuti setiap babak dapat mempengaruhi nilai keseluruhan? </p>
 					<ion-icon name="add-outline" class="add"></ion-icon>
 					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
 				</a>
 				<div class="answer">
-					<p>Mekanisme dan persyaratan pendaftaran CEG 2022 dapat di lihat pada cegubaya.com dan instagram: &commat;ceg.ubaya</p>
+					<p>Tidak, untuk keterlambatan hanya akan mendapatkan konsekuensi tim peserta tersebut akan ketinggalan penjelasan terkait babak pada hari itu. </p>
 				</div>
 			</div>
 
