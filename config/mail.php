@@ -85,7 +85,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'no-reply@cegubaya.com'),
-        'name' => env('MAIL_FROM_NAME', 'CEG 2021 Information System'),
+        'name' => env('MAIL_FROM_NAME', 'CEG 2022 Information System'),
     ],
 
     /*

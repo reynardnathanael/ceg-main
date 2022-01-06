@@ -4,7 +4,7 @@
 
 @section('title')
 
-	CEG 2021 - Home
+	CEG 2022 - Home
 
 @endsection
 

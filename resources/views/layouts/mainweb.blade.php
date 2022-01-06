@@ -44,7 +44,16 @@
 
     <link rel="stylesheet" href="{{asset('mainweb/css/article.css')}}">
 
-    <link rel="stylesheet" href="{{asset('mainweb/css/parallax.css')}}">
+    <style>
+        #particles-js{
+            width: 100%;
+            height: 120vh;
+            position: fixed;
+            top: -10%;
+            z-index: -2;
+            overflow: hidden;
+        }
+    </style>
 
     
 
@@ -450,52 +459,32 @@ https://www.tooplate.com/view/2115-marvel
         </div>
     </nav>
 
-    <div class="parallax">
-        <img src="{{asset('mainweb/images/background/1.png')}}" data-speed="-5" class="layer">
-        <img src="{{asset('mainweb/images/background/2.png')}}" data-speed="5" class="layer">
-        <img src="{{asset('mainweb/images/background/3.png')}}" data-speed="2" class="layer">
-        <img src="{{asset('mainweb/images/background/4.png')}}" data-speed="6" class="layer">
-        <img src="{{asset('mainweb/images/background/5.png')}}" data-speed="8" class="layer">
-        <img src="{{asset('mainweb/images/background/6.png')}}" data-speed="-2" class="layer">
-        <img src="{{asset('mainweb/images/background/7.png')}}" data-speed="4" class="layer">
-        <img src="{{asset('mainweb/images/background/8.png')}}" data-speed="-9" class="layer">
-        <img src="{{asset('mainweb/images/background/9.png')}}" data-speed="6" class="layer">
-        <img src="{{asset('mainweb/images/background/10.png')}}" data-speed="-7" class="layer">
-        <img src="{{asset('mainweb/images/background/11.png')}}" data-speed="5" class="layer">
-        <img src="{{asset('mainweb/images/background/12.png')}}" data-speed="-5" class="layer">
-        <img src="{{asset('mainweb/images/background/13.png')}}" data-speed="6" class="layer">
-        <img src="{{asset('mainweb/images/background/14.png')}}" data-speed="2" class="layer">
-      </div>
-
+    <div id="particles-js"></div>
     @yield('content')
 
     <!-- FOOTER -->
 
-     <footer class="footer py-3" style="margin-top:auto;">
+    <footer class="footer py-3" style="margin-top:auto;">
 
-          <div class="container">
+        <div class="container">
 
-               <div class="row">
+            <div class="row">
 
+                <div class="col-lg-12 col-12">                                
 
+                    <p class="copyright-text text-center">Copyright &copy; 2022 CEG UBAYA 2022 Committee. All rights reserved</p>
 
-                    <div class="col-lg-12 col-12">                                
+                    <p class="copyright-text text-center">Developed by <a rel="nofollow" href="mailto:si.cegubaya@gmail.com" class="copyright">CEG 2022 Information System</a></p>
 
-                        <p class="copyright-text text-center">Copyright &copy; 2020 CEG UBAYA 2021 Committee . All rights reserved</p>
+                 </div>   
 
-                        <p class="copyright-text text-center">Developed by <a rel="nofollow" href="mailto:si.cegubaya@gmail.com" class="copyright">CEG 2021 Information System</a></p>
+            </div>
 
-                    </div>
+        </div>
 
-                    
+    </footer>
 
-               </div>
-
-          </div>
-
-     </footer>
-
-
+    
 
     <script src="{{asset('mainweb/js/jquery-3.5.1.min.js')}}"></script>
 
@@ -517,7 +506,9 @@ https://www.tooplate.com/view/2115-marvel
 
     <script src="https://unpkg.com/ionicons@5.2.3/dist/ionicons.js"></script>
 
-    <script src="{{asset('mainweb/js/parallax.js')}}"></script>
+    <script src="{{asset('mainweb/js/particles.js')}}"></script>
+
+    <script src="{{asset('mainweb/js/app.js')}}"></script>
 
     @yield('script')
 

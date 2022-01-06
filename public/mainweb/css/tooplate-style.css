@@ -77,7 +77,7 @@ b, strong {
   font-weight: bold;
 }
 
-.readmore1, .readmore2 {
+.readmore1, .readmore2, .readmore3 {
   color:#01934c !important;
 }
 
@@ -503,6 +503,7 @@ b, strong {
 @media (max-width: 991px) {
   .full-screen {
     padding-bottom: 4rem;
+    padding-top: 4rem;
   }
 
   .color-mode {
@@ -515,7 +516,7 @@ b, strong {
 
   .mobile-mt-2,
   .contact-form {
-    margin-top: 2em;
+    margin-top: 0;
   }
 
   .contact-info {

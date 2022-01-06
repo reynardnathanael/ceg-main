@@ -1,7 +1,7 @@
 @extends('layouts.mainweb')
 
 @section('title')
-	CEG 2021 - Coming Soon
+	CEG 2022 - Coming Soon
 @endsection
 
 @section('style')

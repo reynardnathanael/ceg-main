@@ -1,7 +1,7 @@
 @extends('layouts.mainweb')
 
 @section('title')
-	CEG 2021 - About Us
+	CEG 2022 - About Us
 @endsection
 
 @section('content')

@@ -1,5 +1,9 @@
 @extends('layouts.mainweb')
 
+@section('title')
+	CEG 2022 - Login	
+@endsection
+
 @section('style')
 <link rel="stylesheet" href="{{asset('mainweb/css/registration.css')}}">
 @endsection
