@@ -1,6 +1,7 @@
 .jumbotron {
     /*background: url("#") no-repeat center;*/
-    background-image:linear-gradient(to bottom right, #001e12 , #120e25);
+    background-color: transparent;
+    max-height: 60vh;
 }
 .faq-section,
 .faq-section::before,
@@ -8,6 +9,10 @@
     margin: 0;
     padding: 0;
     box-sizing: inherit;
+}
+
+.faq-text{
+    margin-top: 5em;
 }
 
 .wavy{
@@ -73,7 +78,8 @@ section{
 .accordion .contentBx .label p {
     max-width: 92%;
     text-align: justify;
-    color: #000;
+    color: #cfe9d9;
+    font-weight: bold;
 }
 .accordion .contentBx .label::before
 {
@@ -102,7 +108,8 @@ section{
 .accordion .contentBx .content p{
     margin: 10px 20px;
     text-align: justify;
-    color: #000;
+    color: #02773f;
+    font-weight: bold;
 }
 .accordion .contentBx.active .content
 {

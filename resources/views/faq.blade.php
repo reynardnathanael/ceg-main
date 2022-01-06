@@ -42,7 +42,7 @@
                         <p>Bagaimana cara mendaftar menjadi peserta CEG 2022?</p>
                     </div>
                     <div class="content">
-                       <p>Pendaftaran CEG dapat dilakukan di website cegubaya2022.com </p> 
+                       <p>Pendaftaran CEG dapat dilakukan di website cegubaya.com </p> 
                     </div>
                 </div>
                 <div class="contentBx">
