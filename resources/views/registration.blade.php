@@ -104,7 +104,7 @@
 									</div>
 									<div class="col">
 										<p>Pembayaran dilakukan via transfer ke <b>rekening BCA 5060320464 a/n Laura Lingguina Sugianto</b>. <br> 
-											Bukti pembayaran dapat di <i>rename</i> dengan <i>format</i> : <b>BuktiCEG2022_NamaTim_NamaRekeningPembayaran</b>.</p>
+											Bukti pembayaran dapat di <i>rename</i> dengan <i>format</i> : <b>BuktiCEG2022_Nama Tim_Nama Rekening Pembayaran</b>.</p>
 									</div>
 								  </div>
 								  <div class="row">
@@ -196,7 +196,7 @@
 										<p>5.</p>
 									</div>
 									<div class="col">
-										<p>Bukti pembayaran dapat di rename dengan format: <b>BuktiCEG2022_NamaTim_NamaRekeningPembayaran</b></p>
+										<p>Bukti pembayaran dapat di rename dengan format: <b>BuktiCEG2022_Nama Tim_Nama Rekening Pembayaran</b></p>
 									</div>
 								</div>
 								<div class="row">
@@ -209,9 +209,9 @@
 												<div class="col">
 													<p style="margin-bottom: 0">- Peserta memilih opsi pendaftaran 3 tim, dimana peserta akan langsung mengisi data diri anggota 3 tim dan <i>mengupload</i> 
 														lampiran masing-masing tim menjadi 3 <i>folder</i> berbeda (dapat di <i>rename</i> berdasarkan nama ketua tim). Lampiran 3 tim digabungkan ke bentuk 
-														<i>zip</i> dengan <i>format</i> penamaan sebagai berikut: <b>LampiranCEG2022_NamaTim1_NamaTim2_NamaTim3</b>.</p>
+														<i>zip</i> dengan <i>format</i> penamaan sebagai berikut: <b>LampiranCEG2022_Nama Tim1_Nama Tim2_Nama Tim3</b>.</p>
 													<p style="margin-bottom: 0">- Pembayaran dilakukan hanya <span class="text-danger"><b>1 kali dengan harga paket 3 tim</b></span> dan <i>mengupload</i> bukti pembayaran dengan <i>format</i>:
-														<b>BuktiCEG2022_NamaTim1_NamaTim2_NamaTim3_NamaRekeningPembayaran</b>
+														<b>BuktiCEG2022_Nama Tim1_Nama Tim2_Nama Tim3_Nama Rekening Pembayaran</b>
 													</p>
 												</div>
 											</div>
