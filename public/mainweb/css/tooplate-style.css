@@ -503,6 +503,7 @@ b, strong {
 @media (max-width: 991px) {
   .full-screen {
     padding-bottom: 4rem;
+    padding-top: 4rem;
   }
 
   .color-mode {
