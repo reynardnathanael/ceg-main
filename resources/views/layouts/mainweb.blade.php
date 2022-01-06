@@ -472,7 +472,7 @@ https://www.tooplate.com/view/2115-marvel
 
                 <div class="col-lg-12 col-12">                                
 
-                    <p class="copyright-text text-center">Copyright &copy; 2022 CEG UBAYA 2022 Committee . All rights reserved</p>
+                    <p class="copyright-text text-center">Copyright &copy; 2022 CEG UBAYA 2022 Committee. All rights reserved</p>
 
                     <p class="copyright-text text-center">Developed by <a rel="nofollow" href="mailto:si.cegubaya@gmail.com" class="copyright">CEG 2022 Information System</a></p>
 
