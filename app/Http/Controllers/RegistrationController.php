@@ -157,7 +157,8 @@ class RegistrationController extends Controller
 					Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
 				});
 			} catch (\Throwable $th) {
-				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
+				DB::rollBack();
+				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data! ' . $th);
 			}
 		} else {
 			for ($i = 1; $i < 4; $i++) {
