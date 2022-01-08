@@ -92,74 +92,69 @@ class RegistrationController extends Controller
 
 		if ($request->get('stat') == '1tim') {
 
-			try {
-				$request->validate([
-					'zip' => 'required|mimes:zip',
+			$request->validate([
+				'zip' => 'required|mimes:zip',
+			]);
+
+			for ($j = 1; $j < 4; $j++) {
+				$validator = Validator::make($request->all(), [
+					'p' . $j . 'whatsapp' => 'required|starts_with:08|digits_between:10,13|min:0',
+				]);
+				if ($validator->fails()) {
+					return redirect()->back()->withInput($request->except('p' . $j . 'whatsapp'))->with('error', 'Mohon masukkan nomor Whatsapp yang benar. Diawali dengan 08, minimal 10 digit, dan maksimal 13 digit.');
+				}
+			}
+			$password = $this->generatePassword();
+
+			DB::transaction(function () use ($request, $password) {
+				User::create([
+					'name' => $request->get('tname'),
+					'email' => $request->get('p1email'),
+					'password' => Hash::make($password),
+					'role' => 'peserta',
 				]);
 
-				for ($j = 1; $j < 4; $j++) {
-					$validator = Validator::make($request->all(), [
-						'p' . $j . 'whatsapp' => 'required|starts_with:08|digits_between:10,13|min:0',
-					]);
-					if ($validator->fails()) {
-						return redirect()->back()->withInput($request->except('p' . $j . 'whatsapp'))->with('error', 'Mohon masukkan nomor Whatsapp yang benar. Diawali dengan 08, minimal 10 digit, dan maksimal 13 digit.');
+				$ext = $request->file('zip')->getClientOriginalExtension();
+				$fileName = 'CEG_2021_' . $request->get('tname') . "." . $ext;
+				$path = $request->file('zip')->move('file_zip', $fileName);
+				$file_zip = new FileZip();
+				$file_zip->nama = $fileName;
+				$file_zip->save();
+
+
+				$tim = new Tim();
+				$tim->nama = $request->get('tname');
+				$tim->sekolah = $request->get('sname');
+				$tim->alamat_sekolah = $request->get('saddress');
+				$tim->tiga_tim = null;
+				$tim->status = 'pending';
+				$tim->status_file = 'pending';
+				$tim->kab_kota_id = $request->get('city');
+				$user = User::where('name', $request->get('tname'))->where('email', $request->get('p1email'))->first();
+				$tim->users_id = $user->id;
+				$zip = FileZip::where('nama', $fileName)->first();
+				$tim->file_zip_id = $zip->id;
+				$tim->save();
+
+				$get_tim = Tim::where('nama', $request->get('tname'))->where('sekolah', $request->get('sname'))->where('users_id', $user->id)->first();
+
+				for ($i = 1; $i < 4; $i++) {
+					$peserta = new Peserta();
+					$peserta->tim_id = $get_tim->id;
+					if ($i == 1) {
+						$peserta->role = 'ketua';
+					} else {
+						$peserta->role = 'anggota';
 					}
+					$peserta->nama = $request->get('p' . $i . 'name');
+					$peserta->whatsapp = $request->get('p' . $i . 'whatsapp');
+					$peserta->line = $request->get('p' . $i . 'line');
+					$peserta->email = $request->get('p' . $i . 'email');
+					$peserta->alamat = $request->get('p' . $i . 'address');
+					$peserta->save();
 				}
-				$password = $this->generatePassword();
-
-				DB::transaction(function () use ($request, $password) {
-					User::create([
-						'name' => $request->get('tname'),
-						'email' => $request->get('p1email'),
-						'password' => Hash::make($password),
-						'role' => 'peserta',
-					]);
-
-					$ext = $request->file('zip')->getClientOriginalExtension();
-					$fileName = 'CEG_2021_' . $request->get('tname') . "." . $ext;
-					$path = $request->file('zip')->move('file_zip', $fileName);
-					$file_zip = new FileZip();
-					$file_zip->nama = $fileName;
-					$file_zip->save();
-
-
-					$tim = new Tim();
-					$tim->nama = $request->get('tname');
-					$tim->sekolah = $request->get('sname');
-					$tim->alamat_sekolah = $request->get('saddress');
-					$tim->tiga_tim = null;
-					$tim->status = 'pending';
-					$tim->status_file = 'pending';
-					$tim->kab_kota_id = $request->get('city');
-					$user = User::where('name', $request->get('tname'))->where('email', $request->get('p1email'))->first();
-					$tim->users_id = $user->id;
-					$zip = FileZip::where('nama', $fileName)->first();
-					$tim->file_zip_id = $zip->id;
-					$tim->save();
-
-					$get_tim = Tim::where('nama', $request->get('tname'))->where('sekolah', $request->get('sname'))->where('users_id', $user->id)->first();
-
-					for ($i = 1; $i < 4; $i++) {
-						$peserta = new Peserta();
-						$peserta->tim_id = $get_tim->id;
-						if ($i == 1) {
-							$peserta->role = 'ketua';
-						} else {
-							$peserta->role = 'anggota';
-						}
-						$peserta->nama = $request->get('p' . $i . 'name');
-						$peserta->whatsapp = $request->get('p' . $i . 'whatsapp');
-						$peserta->line = $request->get('p' . $i . 'line');
-						$peserta->email = $request->get('p' . $i . 'email');
-						$peserta->alamat = $request->get('p' . $i . 'address');
-						$peserta->save();
-					}
-					Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
-				});
-			} catch (\Throwable $th) {
-				DB::rollBack();
-				return redirect()->back()->with('error', 'Terdapat error saat memasukkan data! ' . $th);
-			}
+				Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
+			});
 		} else {
 			for ($i = 1; $i < 4; $i++) {
 				$request->validate([
