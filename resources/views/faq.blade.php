@@ -107,11 +107,11 @@
                         <p>Di mana saya dapat memperoleh informasi terkait CEG 2022?</p>
                     </div>
                     <div class="content">
-                       <p>Informasi terkait CEG 2022 akan dibagikan melalui instagram @ceg.ubaya dan website: cegubaya.com 
-                     Untuk informasi lebih lanjut, para peserta juga dapat menghubungi CP:
-                     OA Line: @bgt6574p
-                    Kevin: 087780882836 (WA)
-                    Clarissa: 089699768576 (WA)
+                       <p>Informasi terkait CEG 2022 akan dibagikan melalui instagram @ceg.ubaya dan <p> website: cegubaya.com </p>
+                     <p>Untuk informasi lebih lanjut, para peserta juga dapat menghubungi CP:</p>
+                     <p>OA Line: @bgt6574p</p>
+                    <p>Kevin: 087780882836 (WA)</p>
+                    <p>Clarissa: 089699768576 (WA)</p>
                     </p> 
                     </div>
                 </div>
