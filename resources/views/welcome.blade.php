@@ -328,7 +328,7 @@
 
 			  <h3 class="mb-3 footer-text">Contact Person(CP)</h3>
 
-			  <p class="footer-text mb-0"><b>Caren:</b>082281347064 <b>Yenni:</b>081934692608</p>
+			  <p class="footer-text mb-0"><b>Kevin : </b>087780882836 <br> <b>Clarissa : </b>089699768576</p>
 
 			</div>
 
