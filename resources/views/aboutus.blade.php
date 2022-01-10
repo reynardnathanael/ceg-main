@@ -70,7 +70,7 @@
 					<h3>Rp. 500.000</h3> -->
 			</div>
 			<div class="col-sm-12 col-md-4 col-12 my-3">
-				<img src="{{asset('mainweb/images/logo/most_creative.png')}}" class="img-fluid piala" alt="svg image">
+				<!--<img src="{{asset('mainweb/images/logo/most_creative.png')}}" class="img-fluid piala" alt="svg image">-->
 				<h2 class="juara">Total Hadiah</h2>
 				<h3>Rp. 1.500.000</h3>
 			</div>
