@@ -30,51 +30,113 @@
             <div class="accordion">
                 <div class="contentBx">
                     <div class="label">
-                        <p>Pendaftaran dapat dilakukan hingga kapan?</p> 
+                        <p>Apa itu CEG 2022?</p> 
                     </div>
                     <div class="content">
-                       <p> Pendaftaran sudah dibuka mulai tanggal 11 Januari 2022 hingga 8 April 2022. Untuk periode early bird dari 11 Januari 2022 hingga tanggal 11 Februari 2022.
+                       <p> Chemical Engineering Games merupakan lomba tahunan yang diadakan oleh program studi Teknik Kimia Universitas Surabaya yang ditujukan untuk siswa/i SMA/sederajat se-Indonesia yang dikemas dalam bentuk games yang seru dan unik.
                     </p> 
                     </div>
                 </div>
                 <div class="contentBx">
                     <div class="label"> 
-                        <p>Bagaimana cara mendaftar menjadi peserta CEG 2022?</p>
+                        <p>CEG 2022 akan diadakan secara offline atau online?</p>
                     </div>
                     <div class="content">
-                       <p>Pendaftaran CEG dapat dilakukan di website cegubaya.com </p> 
+                       <p>CEG 2022 akan dilaksanakan secara online. </p> 
                     </div>
                 </div>
                 <div class="contentBx">
                     <div class="label">
-                        <p>Untuk pendaftaran 3 tim terdapat potongan untuk harga pendaftaran. Kalau misal mendaftar 6 tim (atau kelipatan 3 lainnya), apakah tetap berlaku? </p>
+                        <p>Apa saja babak dalam CEG 2022? </p>
                     </div>
                     <div class="content">
-                       <p>Tetap berlaku, namun harus mendaftar sebanyak kelipatannya pada website karena hanya ada opsi mendaftar 1, 2, atau 3 tim saja </p> 
+                       <p>CEG 2022 terdiri dari empat babak yaitu Rally Games, Game besar, Semi Final, dan Final. Selain itu terdapat pula babak Pre-Event</p> 
                     </div>
                 </div>
                 <div class="contentBx">
                     <div class="label">
-                        <p>Jika sebelum hari perlombaan CEG 2022, ingin membatalkan pendaftaran apakah uang pendaftaran akan kembali?</p>
+                        <p>Apakah CEG 2022 merupakan lomba yang bersifat akademis (seperti mengerjakan soal-soal pelajaran)?</p>
                     </div>
                     <div class="content">
-                       <p>Untuk kasus tersebut, perwakilan tim dapat mengontak salah satu CP yang tertera pada poster untuk mengurus pembatalan pendaftaran. Uang pendaftaran dapat dikembalikan namun dengan syarat dan ketentuan yang berlaku </p> 
+                       <p>CEG 2022 bersifat akademis namun dikemas dalam permainan yang seru dan menarik. </p> 
                     </div>
                 </div>
                 <div class="contentBx">
                     <div class="label">
-                        <p>Jika sudah memasuki hari perlombaan CEG 2022 dan secara mendadak terdapat salah satu anggota berhalangan dan ingin mengundurkan diri, apakah uang pendaftaran dapat dikembalikan setengahnya?</p>
+                        <p>Apakah pelajaran yang diujikan hanya mengenai pelajaran kimia?</p>
                     </div>
                     <div class="content">
-                       <p>Setelah melewati hari perlombaan (baik dari hari pertama hingga hari ketiga), uang pendaftaran tidak akan dikembalikan jika ada tim yang ingin mengundurkan diri secara mendadak.  </p> 
+                       <p>Pelajaran yang diujikan tidak hanya tentang kimia saja, tetapi juga mengenai matematika, fisika, biologi, teknik kimia, dan pengetahuan umum yang sesuai dengan pengetahuan siswa/i SMA/sederajat.  </p> 
                     </div>
                 </div>
                 <div class="contentBx">
                     <div class="label">
-                        <p>Apakah keterlambatan tim peserta dalam mengikuti setiap babak dapat mempengaruhi nilai keseluruhan?</p>
+                        <p>Bagaimana saya dapat mendaftar menjadi peserta CEG 2022?</p>
                     </div>
                     <div class="content">
-                       <p>Tidak, untuk keterlambatan hanya akan mendapatkan konsekuensi tim peserta tersebut akan ketinggalan penjelasan terkait babak pada hari itu.  </p> 
+                       <p>Mekanisme dan persyaratan pendaftaran CEG 2022 dapat dilihat di website; cegubaya.com dan instagram; @ceg.ubaya  </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Kapan lomba CEG 2022 dilaksanakan?</p>
+                    </div>
+                    <div class="content">
+                       <p>Technical Meeting    : 16 April 2022
+                        Main Event        : 22-24 April 2022 </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Apa saja yang perlu disiapkan untuk mengikuti CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Masing–masing peserta CEG 2021 harus mempunyai minimal 1 laptop/komputer dan 1 gadget (smartphone/tablet/laptop/komputer/dan lainnya) yang memiliki kamera  dan mempunyai koneksi internet yang cukup serta memadai. </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Apakah terdapat batasan jumlah tim yang diperbolehkan untuk mendaftar (dari setiap sekolah)?</p>
+                    </div>
+                    <div class="content">
+                       <p>Tidak ada batasan tim yang diperbolehkan untuk mendaftar dari setiap sekolah </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Di mana saya dapat memperoleh informasi terkait CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Informasi terkait CEG 2022 akan dibagikan melalui instagram @ceg.ubaya dan website: cegubaya.com 
+                     Untuk informasi lebih lanjut, para peserta juga dapat menghubungi CP:
+                     OA Line: @bgt6574p
+                    Kevin: 087780882836 (WA)
+                    Clarissa: 089699768576 (WA)
+                    </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Dimana saya dapat melihat kisi-kisi perlombaan CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Untuk kisi-kisi CEG 2022, dapat dilihat di instagram dan website CEG 2022 setelah Technical Meeting dilaksanakan. </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Apakah wajib mengikuti Technical Meeting?</p>
+                    </div>
+                    <div class="content">
+                       <p>Setiap tim wajib mengirimkan satu perwakilan saat Technical Meeting berlangsung. Akan tetapi, seluruh anggota diperbolehkan untuk hadir </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Kapan batas akhir pendaftaran lomba CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Pendaftaran CEG 2022 dibuka dari 11 Januari 2022 hingga 8 April 2022 </p> 
                     </div>
                 </div>
             </div>
