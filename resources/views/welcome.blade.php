@@ -313,7 +313,7 @@
 			<p>Potongan 50% USP, UPP 1 semester + e-sertifikat </p>
 		</div>
 		<div class="col-lg-10 mx-auto">
-			<p><b>Note : Potongan pada USP dan UPP hanya berlaku jika peserta mendaftar di Program Studi Teknik Kimia Universitas Surabaya</b></p>
+			<p><b>Note : Potongan pada USP dan UPP hanya berlaku pada Program Studi Teknik Kimia Universitas Surabaya</b></p>
 		</div>
 		<div class="col-lg-10 mx-auto">
 			<p>&nbsp;</p>
