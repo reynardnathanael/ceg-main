@@ -21,7 +21,7 @@
       autoplay:true,
       autoplaySpeed:1000,
       smartSpeed:1500,
-      autoplayTimeout:3000,
+      autoplayTimeout:5000,
       autoplayHoverPause:true
   });
 
