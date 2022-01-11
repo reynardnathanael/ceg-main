@@ -21,7 +21,7 @@
 
 @media (max-width: 425px) {
    #project {
-      padding-top: 1rem !important;
+      padding-top: 0rem !important;
    }
 }
 
