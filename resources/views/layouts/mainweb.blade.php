@@ -81,7 +81,7 @@ https://www.tooplate.com/view/2115-marvel
 
     <!-- MENU -->
 
-    <nav id="navbar-main" class="navbar navbar-expand-sm navbar-light" style="background-color:#5cc990; border:none">
+    <nav id="navbar-main" class="navbar navbar-expand-sm navbar-light shadow" style="background-color:#b8ffc9; border:none">
 
         <div class="container">
 
@@ -89,7 +89,7 @@ https://www.tooplate.com/view/2115-marvel
 
                 <a href="{{url('/')}}"><img style="max-height: 60px; margin-right:10px" src="{{asset("mainweb/images/logo/ubaya_color.png")}}"></a>
 
-                <a href="{{url('/')}}"><img style="max-height: 80px;" src="{{asset("mainweb/images/logo/ceg_color_white.png")}}"></a>
+                <a href="{{url('/')}}"><img style="max-height: 80px;" src="{{asset("mainweb/images/logo/ceg_color_black.png")}}"></a>
 
             </div>
 
