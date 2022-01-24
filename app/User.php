@@ -41,4 +41,8 @@ class User extends Authenticatable
     {
         return $this->hasOne(Tim::class, 'users_id');
     }
+
+    public function pos(){
+        return $this->hasOne(Pos::class, 'idposes');
+    }
 }

@@ -55,5 +55,11 @@ class PanitiaPolicy
                 : Response::deny('Anda Tidak Memiliki Akses Untuk Fitur Ini'));
     }
 
+    public function penpos(User $user)
+    {
+        return ($user->role == 'acara' || $user->role == 'admin' || $user->role == 'penpos'
+                ? Response::allow()
+                : Response::deny('Anda Tidak Memiliki Akses Untuk Fitur Ini'));
+    }
 
 }

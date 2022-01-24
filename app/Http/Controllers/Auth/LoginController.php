@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Auth;
+
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
@@ -30,26 +31,30 @@ class LoginController extends Controller
     public function redirectTo()
     {
         $role = Auth::user()->role;
-        switch($role){
+        switch ($role) {
             case 'admin':
                 return '/admin/dashboard';
-            break; 
+                break;
 
             case 'bph':
                 return '/admin/dashboard';
-            break;
+                break;
 
             case 'pubreg':
                 return '/admin/dashboard';
-            break;
+                break;
+
+            case 'penpos':
+                return '/penpos';
+                break;
 
             case 'peserta':
                 return '/';
-            break;
+                break;
 
             default:
-            return '/';
-        break;
+                return '/';
+                break;
         }
     }
     /**

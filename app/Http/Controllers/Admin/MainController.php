@@ -261,4 +261,9 @@ class MainController extends Controller
 		$ganti_anggota = GantiAnggota::all();
 		return view('admin.kodeVerifikasi', compact('ganti_anggota'));
 	}
+
+	public function monopoly()
+	{
+		$this->authorize('');
+	}
 }

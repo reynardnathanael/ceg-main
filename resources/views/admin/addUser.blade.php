@@ -83,6 +83,8 @@
 								<label for='member'>Pubreg</label><br>
 								<input type='radio' id='member' name='role' required value='keamanan'>
 								<label for='member'>Keamanan</label><br>
+								<input type='radio' id='pegawai' name='role' required value='penpos'>
+								<label for='member'>Penpos</label><br>
 							</div>
 						</div>
 

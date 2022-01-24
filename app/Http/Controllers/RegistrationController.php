@@ -105,56 +105,53 @@ class RegistrationController extends Controller
 				}
 			}
 			$password = $this->generatePassword();
+			User::create([
+				'name' => $request->get('tname'),
+				'email' => $request->get('p1email'),
+				'password' => Hash::make($password),
+				'role' => 'peserta',
+			]);
 
-			DB::transaction(function () use ($request, $password) {
-				User::create([
-					'name' => $request->get('tname'),
-					'email' => $request->get('p1email'),
-					'password' => Hash::make($password),
-					'role' => 'peserta',
-				]);
-
-				$ext = $request->file('zip')->getClientOriginalExtension();
-				$fileName = 'CEG_2021_' . $request->get('tname') . "." . $ext;
-				$path = $request->file('zip')->move('file_zip', $fileName);
-				$file_zip = new FileZip();
-				$file_zip->nama = $fileName;
-				$file_zip->save();
+			$ext = $request->file('zip')->getClientOriginalExtension();
+			$fileName = 'CEG_2021_' . $request->get('tname') . "." . $ext;
+			$path = $request->file('zip')->move('file_zip', $fileName);
+			$file_zip = new FileZip();
+			$file_zip->nama = $fileName;
+			$file_zip->save();
 
 
-				$tim = new Tim();
-				$tim->nama = $request->get('tname');
-				$tim->sekolah = $request->get('sname');
-				$tim->alamat_sekolah = $request->get('saddress');
-				$tim->tiga_tim = null;
-				$tim->status = 'pending';
-				$tim->status_file = 'pending';
-				$tim->kab_kota_id = $request->get('city');
-				$user = User::where('name', $request->get('tname'))->where('email', $request->get('p1email'))->first();
-				$tim->users_id = $user->id;
-				$zip = FileZip::where('nama', $fileName)->first();
-				$tim->file_zip_id = $zip->id;
-				$tim->save();
+			$tim = new Tim();
+			$tim->nama = $request->get('tname');
+			$tim->sekolah = $request->get('sname');
+			$tim->alamat_sekolah = $request->get('saddress');
+			$tim->tiga_tim = null;
+			$tim->status = 'pending';
+			$tim->status_file = 'pending';
+			$tim->kab_kota_id = $request->get('city');
+			$user = User::where('name', $request->get('tname'))->where('email', $request->get('p1email'))->first();
+			$tim->users_id = $user->id;
+			$zip = FileZip::where('nama', $fileName)->first();
+			$tim->file_zip_id = $zip->id;
+			$tim->save();
 
-				$get_tim = Tim::where('nama', $request->get('tname'))->where('sekolah', $request->get('sname'))->where('users_id', $user->id)->first();
+			$get_tim = Tim::where('nama', $request->get('tname'))->where('sekolah', $request->get('sname'))->where('users_id', $user->id)->first();
 
-				for ($i = 1; $i < 4; $i++) {
-					$peserta = new Peserta();
-					$peserta->tim_id = $get_tim->id;
-					if ($i == 1) {
-						$peserta->role = 'ketua';
-					} else {
-						$peserta->role = 'anggota';
-					}
-					$peserta->nama = $request->get('p' . $i . 'name');
-					$peserta->whatsapp = $request->get('p' . $i . 'whatsapp');
-					$peserta->line = $request->get('p' . $i . 'line');
-					$peserta->email = $request->get('p' . $i . 'email');
-					$peserta->alamat = $request->get('p' . $i . 'address');
-					$peserta->save();
+			for ($i = 1; $i < 4; $i++) {
+				$peserta = new Peserta();
+				$peserta->tim_id = $get_tim->id;
+				if ($i == 1) {
+					$peserta->role = 'ketua';
+				} else {
+					$peserta->role = 'anggota';
 				}
-				Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
-			});
+				$peserta->nama = $request->get('p' . $i . 'name');
+				$peserta->whatsapp = $request->get('p' . $i . 'whatsapp');
+				$peserta->line = $request->get('p' . $i . 'line');
+				$peserta->email = $request->get('p' . $i . 'email');
+				$peserta->alamat = $request->get('p' . $i . 'address');
+				$peserta->save();
+			}
+			Mail::to($request->get('p1email'))->send(new SendAccountInfoPeserta($user->email, $password, $tim->nama));
 		} else {
 			for ($i = 1; $i < 4; $i++) {
 				$request->validate([
