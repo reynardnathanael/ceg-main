@@ -68,4 +68,6 @@ Route::middleware(['auth'])->group(function () {
 	Route::get('/announcement/article/{id}', 'MainController@article_page')->name('article_page');
 	Route::get('/activesession', 'MainController@active_session');
 	Route::post('/activesession', 'MainController@absen')->name('absen');
+	
 });
+Route::get('/monopoly', 'MonopolyController@index')->name('/monopoly/index');
