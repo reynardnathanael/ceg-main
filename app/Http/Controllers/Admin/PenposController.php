@@ -7,6 +7,7 @@ use App\History;
 use App\Pos;
 use Illuminate\Http\Request;
 use App\Tim;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class PenposController extends Controller
@@ -21,10 +22,21 @@ class PenposController extends Controller
     public function monopoly()
     {
         $this->authorize('PintuPenpos');
+
         $data = Tim::all();
-        $detail = Pos::where('id', Auth::user()->idposes)->first();
         $array['data'] = $data;
-        $array['detail'] = $detail;
+        $array['detail'] = null;
+        $array['history'] = null;
+        $array['pos'] = null;
+        if (Auth::user()->role == 'acara') {
+            $pos = Pos::all();
+            $history = History::all();
+            $array['history'] = $history;
+            $array['pos'] = $pos;
+        } else {
+            $detail = Pos::where('id', Auth::user()->idposes)->first();
+            $array['detail'] = $detail;
+        }
 
         return view('admin.monopoly', compact('array'));
     }
@@ -35,6 +47,16 @@ class PenposController extends Controller
         $history = new History();
         $history->tim_id = $request->get('idtim');
         $history->poses_id = $request->get('idpos');
+        $history->points = $request->get('point');
+        $history->save();
+
+        return redirect()->route('penpos.monopoly');
+    }
+
+    public function changepoint(Request $request)
+    {
+        $this->authorize('PintuPenposSuper');
+        $history = History::where('id', $request->get('id'))->first();
         $history->points = $request->get('point');
         $history->save();
 
@@ -66,6 +88,8 @@ class PenposController extends Controller
 
         return redirect()->route('penpos.monopoly');
     }
+
+
 
     public function quiz()
     {

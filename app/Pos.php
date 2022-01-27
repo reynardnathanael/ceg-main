@@ -13,4 +13,9 @@ class Pos extends Model
     {
         return $this->belongsTo('App\User', 'idposes', 'id');
     }
+
+    public function history()
+    {
+        return $this->hasMany('App\History', 'poses_id', 'id');
+    }
 }

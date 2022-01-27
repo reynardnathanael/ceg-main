@@ -8,6 +8,7 @@ class History extends Model
 {
     protected $table = "histories";
     public $timestamps = false;
+
     public function Tim()
     {
         return $this->belongsTo('App\Tim', 'tim_id', 'id');

@@ -30,5 +30,6 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('PintuPanitia', 'App\Policies\PanitiaPolicy@panitia');
         Gate::define('PintuKeamanan', 'App\Policies\PanitiaPolicy@keamanan');
         Gate::define('PintuPenpos', 'App\Policies\PanitiaPolicy@penpos');
+        Gate::define('PintuPenposSuper', 'App\Policies\PanitiaPolicy@penposSuper');
     }
 }
