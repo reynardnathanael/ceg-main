@@ -71,3 +71,6 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/activesession', 'MainController@absen')->name('absen');
 });
 Route::get('/monopoly', 'MonopolyController@index')->name('/monopoly/index');
+Route::get('/quiz',function(){
+return view('quiz');
+});
