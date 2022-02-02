@@ -5,6 +5,16 @@
 @endsection
 
 @section('content')
+<br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
 @php
     $data = $array['data'];
     
@@ -46,7 +56,7 @@
         <input type="hidden" name="idpos" value="{{Auth::user()->idposes}}">
         @endif
         
-        <label for="">point</label> <input type="text" name="point"><br>
+        <label for="">point</label> <input type="text" name="point" required><br>
         <button type="submit">Submit</button>
     </form>
 
@@ -79,18 +89,22 @@
                 <td>Poin</td>
                 <td>Aksi</td>
             </tr>
-            <form action="{{route('penpos.changepoint')}}" method="post">
-                @csrf
+            
+               
                 @foreach ($history as $h)
+                <form action="{{route('penpos.changepoint')}}" method="post">
+                @csrf
                 <tr>
                     <input type="hidden" name="id" value="{{$h->id}}">
+                    {{-- <input type="hidden" name="poses_id" value="{{$h->poses_id}}"> --}}
                     <td>{{$h->Tim->nama}}</td>
                     <td>{{$h->Pos->nama}}</td>
                     <td><input name="point" value={{$h->points}}></td>
                     <td><button type="submit">Ubah</button></td>
                 </tr>
+                </form>
                 @endforeach
-            </form>
+            
         </table>
     @endif
 </div>

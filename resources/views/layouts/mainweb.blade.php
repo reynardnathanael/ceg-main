@@ -188,6 +188,12 @@ https://www.tooplate.com/view/2115-marvel
 
                     </li>
 
+                    <li class="nav-item">
+
+                        <a href="{{url('/monopoly')}}" class="nav-link"><span data-hover="Monopoly">Monopoly</span></a>
+
+                    </li>
+
                     @if(Auth::user()->tim->status_peserta != 'inactive')
                         <li class="nav-item">
     
@@ -326,6 +332,109 @@ https://www.tooplate.com/view/2115-marvel
 
             </div>
 
+            @elseif(Auth::user()->role == 'acara')
+
+            <div class="collapse navbar-collapse" id="navbarNav" style="background-color: transparent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+
+                        <a href="{{url('/penpos/monopoly')}}" class="nav-link"><span data-hover="Penpos">Penpos</span></a>
+
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
+
+                            <span data-hover="Logout">{{ __('Logout') }}</span>
+
+                        </a>
+
+
+
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+
+                            @csrf
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+
+
+            </div>
+
+            @elseif(Auth::user()->role == 'acara')
+
+            <div class="collapse navbar-collapse" id="navbarNav" style="background-color: transparent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+
+                        <a href="{{url('/penpos/monopoly')}}" class="nav-link"><span data-hover="Penpos">Penpos</span></a>
+
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
+
+                            <span data-hover="Logout">{{ __('Logout') }}</span>
+
+                        </a>
+
+
+
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+
+                            @csrf
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            @elseif(Auth::user()->role == 'penpos')
+
+            <div class="collapse navbar-collapse" id="navbarNav" style="background-color: transparent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+
+                        <a href="{{url('/penpos/monopoly')}}" class="nav-link"><span data-hover="Penpos">Penpos</span></a>
+
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
+
+                            <span data-hover="Logout">{{ __('Logout') }}</span>
+
+                        </a>
+
+
+
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+
+                            @csrf
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+            </div>
             @elseif(Auth::user()->role == 'bph')
 
             <div class="collapse navbar-collapse" id="navbarNav" style="background-color: transparent">

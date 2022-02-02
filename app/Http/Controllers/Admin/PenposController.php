@@ -43,14 +43,21 @@ class PenposController extends Controller
 
     public function addpoint(Request $request)
     {
+        try {
         $this->authorize('PintuPenpos');
         $history = new History();
         $history->tim_id = $request->get('idtim');
         $history->poses_id = $request->get('idpos');
         $history->points = $request->get('point');
         $history->save();
-
         return redirect()->route('penpos.monopoly');
+        } catch (\Throwable $th) {
+            //error
+            return redirect()->route('penpos.monopoly')->with('error', 'Oops, ada error nih! Data point sudah ada! Silahkan update data point daripada menambah data point baru!');
+        }
+        
+
+        
     }
 
     public function changepoint(Request $request)
@@ -59,7 +66,7 @@ class PenposController extends Controller
         $history = History::where('id', $request->get('id'))->first();
         $history->points = $request->get('point');
         $history->save();
-
+        //DB::table('histories')->where('tim_id', $request->get('tim_id'))->where('poses_id', $request->get('poses_id'))->update(['points' => $request->get('point')]);
         return redirect()->route('penpos.monopoly');
     }
 
@@ -71,6 +78,11 @@ class PenposController extends Controller
         $pos->landmark = $request->get('idtim');
         $pos->save();
 
+        $history = new History();
+        $history->tim_id = $request->get('idtim');
+        $history->poses_id = $request->get('idpos');
+        $history->points = 50000;
+        $history->save();
         return redirect()->route('penpos.monopoly');
     }
 
