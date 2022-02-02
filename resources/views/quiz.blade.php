@@ -15,33 +15,39 @@
   
     </div>
 </header>
-    <div class="container  ">
+    <div class="container">
+    <div class="row justify-content-end">
+    <div class="col-1">
+    <div class="container" style="background: #5cc990; border: 2px solid #8fe3ae; border-radius: 100px;">
+     <h3 style="color: #cfe9d9">10</h3>
+    </div>
+    </div>
+  </div> 
        <div class="row">
            <div class="col-12">
-               <div class="container rounded my-3 shadow p-3 ">
-                   <h3>Q: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
-
+               <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
+                   <h3 style="color: #cfe9d9">Q: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
                </div>
            </div>
            <div class="col-md-6">
-           <div class="container rounded my-3 shadow p-3">
+           <div class="container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px; ">
                    <h5>A: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
 
                </div>
            </div>
            <div class="col-md-6">
-           <div class="container rounded my-3 shadow p-3">
+           <div class="container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;">
                    <h5>B: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
 
                </div>
            </div>
            <div class="col-md-6">
-           <div class="container rounded my-3 shadow p-3">
+           <div class="container my-3 shadow p-5" style="background: #8fe3ae; border: 2px solid #8fe3ae;border-radius: 100px;">
                    <h5>C: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
                </div>
            </div>
            <div class="col-md-6">
-           <div class="container rounded my-3 shadow p-3">
+           <div class="container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;">
                    <h5>D: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
                </div>
            </div>
