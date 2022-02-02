@@ -14,5 +14,4 @@ class MonopolyController extends Controller
         $poses = Pos::get();
         return view('monopoly', compact('poses'));
     }
-
 }

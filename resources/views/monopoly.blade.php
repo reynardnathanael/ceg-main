@@ -19,6 +19,10 @@
             <div class="col text-center fs-1">CEG 2022</div>
         </div>
         <div class="row">
+            <label for="">Nama Tim: {{Auth::user()->tim->nama}}</label>
+            <label for="">Poin Tim: {{Auth::user()->tim->history->sum('points')}}</label>
+        </div>
+        <div class="row">
             <div class="col"></div>
             <div class="col-8 bg-primary text-center">
                 <span class="fs-2">LAND 1</span>
