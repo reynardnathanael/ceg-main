@@ -344,6 +344,12 @@ https://www.tooplate.com/view/2115-marvel
 
                     </li>
 
+                    <li class="nav-item">
+
+                        <a href="{{url('/quiz')}}" class="nav-link"><span data-hover="Gamebes">Gamebes</span></a>
+
+                    </li>
+
                     <li class="nav-item dropdown">
 
                         <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
@@ -414,6 +420,12 @@ https://www.tooplate.com/view/2115-marvel
 
                     </li>
 
+                    <li class="nav-item">
+
+                        <a href="{{url('/quiz')}}" class="nav-link"><span data-hover="Gamebes">Gamebes</span></a>
+
+                    </li>
+                    
                     <li class="nav-item dropdown">
 
                         <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">

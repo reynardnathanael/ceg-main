@@ -15,58 +15,124 @@
   
     </div>
 </header>
+   
     <div class="container">
+        <div class="row">
+            
+            @foreach ($soals as $s)
+            <div class="col">
+            <form action="{{route('quiz.getSoal')}}">
+            @csrf
+            <input type="hidden" name="nomorSoal" value="{{$s->id}}">
+            <button class="btn btn-primary" type="submit">{{$s->id}}</button>
+            </form>
+            </div>
+            @endforeach
+            
+        </div>
+        
     <div class="row justify-content-end">
     <div class="col-1">
-    <div class="container" style="background: #5cc990; border: 2px solid #8fe3ae; border-radius: 100px;">
-     <h3 id="timer" style="color: #cfe9d9">10</h3>
+    {{-- <div class="container" style="background: #5cc990; border: 2px solid #8fe3ae; border-radius: 100px;"> --}}
+     {{-- <h3 id="timer" style="color: #cfe9d9">10</h3> --}}
+     <h3 class="timer"> <span class="min"></span>:<span class="sec"></span>
+
+        <button type="button" class="btn btn-light" id="timerToggle">Start/Stop</button>
+     </h3>
+     {{-- <button type="button" class="btn btn-light" id="timerStart">Start</button>
+     <button type="button" class="btn btn-light" id="timerStop">Stop</button> --}}
     </div>
-    </div>
+    {{-- </div> --}}
   </div> 
-       <div class="row">
-           <div class="col-12">
-               <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
-                   <h3 style="color: #cfe9d9">Q: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
-               </div>
-           </div>
-           <div class="col-md-6">
-           <div id="A" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('A', 'B')">
-                   <h5>A: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
+  @if ($load_soal == 'yes')
+    <div class="row">
+    <div class="col-12">
+        <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
+            <h3 style="color: #cfe9d9">Q: {{$soal_sekarang->soal}}</h4>
+        </div>
+    </div>
+    {{-- @foreach ($jawaban_sekarang as $js)
+        <div class="col-md-6">
+            <div id="A" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$js->id}}', '{{$jawaban_benar->id}}')">
+                <h5>A: {{$js->jawaban}}</h4>
+            </div>
+        </div>
+    @endforeach --}}
 
-               </div>
-           </div>
-           <div class="col-md-6">
-           <div id="B" class="answer container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('B', 'B')">
-                   <h5>B: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
+    <div class="col-md-6">
+        <div id="{{$jawaban_sekarang[0]->id}}" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$jawaban_sekarang[0]->id}}', '{{$jawaban_benar->id}}')">
+            <h5>A: {{$jawaban_sekarang[0]->jawaban}}</h4>
+        </div>
+    </div>
+    <div class="col-md-6">
+    <div id="{{$jawaban_sekarang[1]->id}}" class="answer container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$jawaban_sekarang[1]->id}}', '{{$jawaban_benar->id}}')">
+            <h5>B: {{$jawaban_sekarang[1]->jawaban}}</h4>
 
-               </div>
-           </div>
-           <div class="col-md-6">
-           <div id="C" class="container my-3 shadow p-5" style="background: #8fe3ae; border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('C', 'B')">
-                   <h5>C: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
-               </div>
-           </div>
-           <div class="col-md-6">
-           <div id="D" class="container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('D', 'B')">
-                   <h5>D: Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae molestiae earum quam ducimus eveniet dolorem voluptatum voluptates fugit aperiam voluptatibus.</h4>
-               </div>
-           </div>
-       </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+    <div id="{{$jawaban_sekarang[2]->id}}" class="container my-3 shadow p-5" style="background: #8fe3ae; border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$jawaban_sekarang[2]->id}}', '{{$jawaban_benar->id}}')">
+            <h5>C: {{$jawaban_sekarang[2]->jawaban}}</h4>
+        </div>
+    </div>
+    <div class="col-md-6">
+    <div id="{{$jawaban_sekarang[3]->id}}" class="container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$jawaban_sekarang[3]->id}}', '{{$jawaban_benar->id}}')">
+            <h5>D: {{$jawaban_sekarang[3]->jawaban}}</h4>
+        </div>
+    </div>
+    </div>
+  @endif
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script>
         $( document ).ready(function() {
-            function readyFn(  ) 
-            {
-                const stopwatch = document.getElementById("timer");
-                if(Number(stopwatch.innerText) > 0)
-                {
-                    const temp = Number(stopwatch.innerText) - 1;
-                    stopwatch.innerText = temp
-                }
-            }
-            setInterval(readyFn, 1000);
+            // $('#timerStart').click(function(){
+            //     alert('test');
+            // });
+            // function readyFn(  ) 
+            // {
+            //     const stopwatch = document.getElementById("timer");
+            //     if(Number(stopwatch.innerText) > 0)
+            //     {
+            //         const temp = Number(stopwatch.innerText) - 1;
+            //         stopwatch.innerText = temp
+            //     }
+            // }
+            // setInterval(readyFn, 1000);
             
+
+        });
+
+        var timer = $('.timer');
+        var leadingZero = function(n){
+            if(n<10&&n>=0) return '0' + n;
+            else return n;
+        }
+        var minutes = 0;
+        var seconds = 30;
+        var clicked = true;
+        var counter;
+
+        $('#timerToggle').click(function(){
+           if(clicked){
+               counter = setInterval(function(){
+                   var m = $('.min', timer),
+                   s = $('.sec', timer);
+                   if(seconds === 0){
+                       alert('Waktu habis!')
+                       seconds = 30;
+                       clearInterval(counter);
+                   }
+                   else{
+                       seconds--
+                   }
+                   m.text(minutes);
+                   s.text(leadingZero(seconds));
+               }, 1000);
+           } else{
+               clearInterval(counter);
+           }
+           clicked = !clicked;
         });
         function answerQuestion (option, RightAnswer){
                 if(option == RightAnswer){
