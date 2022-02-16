@@ -4,11 +4,31 @@
     box-sizing: border-box;
 }
 
+body {
+    background-color: #DCFFE4 !important;
+}
+
+.title {
+    background-color: #B8FFC9;
+}
+
+.team-name {
+    background-color: #8FE3AE;
+}
+
+.land-name {
+    background-color: #01934C;
+    border-radius: 50px;
+    color: #fff;
+}
+
 .kotak-monopoli {
     border: .5px solid black;
     height: 100px;
-    background-color: #fff;
     position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, .2);
 }
 
 .nama-pos {
@@ -17,6 +37,10 @@
     height: 100%;
     border: none;
     background-color: lightblue;
+}
+
+.nama-pos.waiting {
+    background-color: lightyellow;
 }
 
 .nama-pos:disabled {

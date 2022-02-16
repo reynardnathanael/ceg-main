@@ -15,16 +15,20 @@
 
 <body>
     <div class="container-fluid">
-        <div class="row bg-danger">
+        <div class="row title">
             <div class="col text-center fs-1">CEG 2022</div>
         </div>
-        <div class="row">
-            <label for="">Nama Tim: {{Auth::user()->tim->nama}}</label>
-            <label for="">Poin Tim: {{Auth::user()->tim->history->sum('points')}}</label>
+        <div class="row py-3 team-name">
+            <div class="col text-center fs-3">
+                <label for="">Nama Tim: {{Auth::user()->tim->nama}}</label>
+            </div>
+            <div class="col text-center fs-3">
+                <label for="">Poin Tim: {{Auth::user()->tim->history->sum('points')}}</label>
+            </div>
         </div>
         <div class="row">
             <div class="col"></div>
-            <div class="col-8 bg-primary text-center">
+            <div class="col-4 text-center py-2 land-name">
                 <span class="fs-2">LAND 1</span>
             </div>
             <div class="col"></div>
@@ -81,8 +85,10 @@
         </div>
         <div class="row">
             <div class="col-2">
-                <div class="row bg-success">
-                    <div class="col-3 fs-2 text-center align-self-center text-white">L<br>A<br>N<br>D<br><br>5</div>
+                <div class="row">
+                    <div class="col-3 fs-2 text-center align-self-center py-5 land-name">
+                        L<br>A<br>N<br>D<br><br>5
+                    </div>
                     <div class="col-9">
                         <div class="row">
                             <div class="col-12 kotak-monopoli text-center">
@@ -133,7 +139,7 @@
             </div>
             <div class="col-8"></div>
             <div class="col-2">
-                <div class="row bg-secondary">
+                <div class="row">
                     <div class="col-9">
                         <div class="row">
                             <div class="col-12 kotak-monopoli text-center">
@@ -180,7 +186,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-3 fs-2 text-center align-self-center text-white">L<br>A<br>N<br>D<br><br>2</div>
+                    <div class="col-3 fs-2 text-center align-self-center py-5 land-name">
+                        L<br>A<br>N<br>D<br><br>2
+                    </div>
                 </div>
             </div>
         </div>
@@ -307,10 +315,10 @@
         </div>
         <div class="row">
             <div class="col-2"></div>
-            <div class="col bg-warning text-center">
+            <div class="col text-center py-2 land-name">
                 <span class="fs-2">LAND 4</span>
             </div>
-            <div class="col bg-info text-center">
+            <div class="col text-center py-2 land-name">
                 <span class="fs-2">LAND 3</span>
             </div>
             <div class="col-2"></div>
@@ -321,11 +329,11 @@
         <div class="modal fade" id="modalPos{{$pos->id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
-                    <div class="modal-header">
+                    <div class="modal-header" style="background-color: #B8FFC9">
                         <h5 class="modal-title" id="exampleModalLabel">{{$pos->nama}}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body">
+                    <div class="modal-body" style="background-color: #DCFFE4">
                         <div class="row">
                             <!-- <div class="col-4">Nama Penjaga Pos</div>
                             <div class="col-8"> : Jesslyne Chenia</div> -->
@@ -340,7 +348,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer" style="background-color: #8FE3AE">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
