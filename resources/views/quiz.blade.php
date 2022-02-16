@@ -44,6 +44,12 @@
     </div>
     {{-- </div> --}}
   </div> 
+  <div class="container">
+    <div class="row">
+        <p>LIFE</p>
+        <div id="hati" style="white-space: nowrap"></div>
+     </div>
+  </div>
   @if ($load_soal == 'yes')
     <div class="row">
     <div class="col-12">
@@ -109,7 +115,7 @@
             else return n;
         }
         var minutes = 0;
-        var seconds = 30;
+        var seconds = 25;
         var clicked = true;
         var counter;
 
@@ -134,12 +140,27 @@
            }
            clicked = !clicked;
         });
+        var n = {{ $poinquizs->poin }}
         function answerQuestion (option, RightAnswer){
-                if(option == RightAnswer){
-                    $("#" + option).css('background', 'green');
-                }else{
-                    $("#" + option).css('background', 'red');
+            if(option == RightAnswer){
+                $("#" + option).css('background', 'green');
+            }else{
+                $("#" + option).css('background', 'red');
+                n-=1
+                var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+                var awal = ''
+                for (i = 0; i < n; ++i) {
+                    awal += b
                 }
+                $("#hati").html(awal);
+            }
         }
+
+        var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+        var awal = ''
+        for (i = 0; i < n; ++i) {
+            awal += b
+        }
+        $("#hati").html(awal);
     </script>
 @endsection
