@@ -21,11 +21,14 @@
             
             @foreach ($soals as $s)
             <div class="col">
-            <form action="{{route('quiz.getSoal')}}">
-            @csrf
-            <input type="hidden" name="nomorSoal" value="{{$s->id}}">
-            <button class="btn btn-primary" type="submit">{{$s->id}}</button>
-            </form>
+            
+            {{-- <form action="{{route('quiz.getSoal')}}">
+            @csrf  --}}
+            
+            {{-- <input type="hidden" name="nomorSoal" value="{{$s->id}}"> --}}
+            {{-- <button class="btn btn-primary" type="submit" >{{$s->id}}</button> --}}
+            {{-- </form> --}}
+                <a href="#" onclick="dapatSoal('{{$s->id}}')" class="btn btn-success btn-soal">{{$s->id}}</a>
             </div>
             @endforeach
             
@@ -91,6 +94,28 @@
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script>
+        function dapatSoal(id) {
+            console.log(id)
+            $.ajax({
+                type: 'GET',
+                url: "{{ route('quiz.getSoal') }}"
+                data:{
+                    'soals': $soals,
+                    'jawabans': $jawabans,
+                    'soal_sekarang': $soal_sekarang,
+                    'jawaban_sekarang': $jawaban_sekarang,
+                    'jawaban_benar': $jawaban_benar,
+                    'load_soal': $load_soal,
+                },
+            })
+        }
+        // $('.btn-soal').on('click', function(){
+        //     console.log($(this).data('id'))
+
+        //     $.ajax({
+        //         url: "{{route('quiz.getSoal')}}"
+        //     })
+        // })
         $( document ).ready(function() {
             // $('#timerStart').click(function(){
             //     alert('test');
@@ -140,27 +165,27 @@
            }
            clicked = !clicked;
         });
-        var n = {{ $poinquizs->poin }}
+        // var n = 3
         function answerQuestion (option, RightAnswer){
             if(option == RightAnswer){
                 $("#" + option).css('background', 'green');
             }else{
                 $("#" + option).css('background', 'red');
-                n-=1
-                var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
-                var awal = ''
-                for (i = 0; i < n; ++i) {
-                    awal += b
-                }
-                $("#hati").html(awal);
+                // n-=1
+                // var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+                // var awal = ''
+                // for (i = 0; i < n; ++i) {
+                //     awal += b
+                // }
+                // $("#hati").html(awal);
             }
         }
 
-        var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
-        var awal = ''
-        for (i = 0; i < n; ++i) {
-            awal += b
-        }
-        $("#hati").html(awal);
+        // var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+        // var awal = ''
+        // for (i = 0; i < n; ++i) {
+        //     awal += b
+        // }
+        // $("#hati").html(awal);
     </script>
 @endsection
