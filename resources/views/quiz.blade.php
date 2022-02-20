@@ -28,7 +28,8 @@
             {{-- <input type="hidden" name="nomorSoal" value="{{$s->id}}"> --}}
             {{-- <button class="btn btn-primary" type="submit" >{{$s->id}}</button> --}}
             {{-- </form> --}}
-                <a href="#" onclick="dapatSoal('{{$s->id}}')" class="btn btn-success btn-soal">{{$s->id}}</a>
+                <button onclick="dapatSoal({{$s->id}})" class="btn btn-primary">{{$s->id}}</button>
+                {{-- <a href="" onclick="dapatSoal('{{$s->id}}')" class="btn btn-dark btn-soal">{{$s->id}}</a> --}}
             </div>
             @endforeach
             
@@ -53,12 +54,17 @@
         <div id="hati" style="white-space: nowrap"></div>
      </div>
   </div>
-  @if ($load_soal == 'yes')
+  {{-- @if ($load_soal == 'yes') --}}
     <div class="row">
-    <div class="col-12">
-        <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
-            <h3 style="color: #cfe9d9">Q: {{$soal_sekarang->soal}}</h4>
+        <div class="col-12">
+            <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
+                <h3 id="soal-ditampilkan" style="color: white"></h3>
+            </div>
         </div>
+    </div>
+
+    <div id="jawaban" class="row">
+
     </div>
     {{-- @foreach ($jawaban_sekarang as $js)
         <div class="col-md-6">
@@ -66,7 +72,7 @@
                 <h5>A: {{$js->jawaban}}</h4>
             </div>
         </div>
-    @endforeach --}}
+    @endforeach
 
     <div class="col-md-6">
         <div id="{{$jawaban_sekarang[0]->id}}" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$jawaban_sekarang[0]->id}}', '{{$jawaban_benar->id}}')">
@@ -88,25 +94,39 @@
     <div id="{{$jawaban_sekarang[3]->id}}" class="container my-3 shadow p-5" style="background: #8fe3ae;border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('{{$jawaban_sekarang[3]->id}}', '{{$jawaban_benar->id}}')">
             <h5>D: {{$jawaban_sekarang[3]->jawaban}}</h4>
         </div>
-    </div>
-    </div>
-  @endif
+    </div> --}}
+    
+  {{-- @endif --}}
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script>
         function dapatSoal(id) {
-            console.log(id)
             $.ajax({
-                type: 'GET',
-                url: "{{ route('quiz.getSoal') }}"
+                type: 'POST',
+                url: "{{ route('quiz.postSoal') }}",
                 data:{
-                    'soals': $soals,
-                    'jawabans': $jawabans,
-                    'soal_sekarang': $soal_sekarang,
-                    'jawaban_sekarang': $jawaban_sekarang,
-                    'jawaban_benar': $jawaban_benar,
-                    'load_soal': $load_soal,
+                    '_token': $('meta[name="csrf-token"]').attr('content'),
+                    'id' : id,
                 },
+                success: function(data) {
+                    $("#soal-ditampilkan").html(data.soal_sekarang.soal);
+                    let colJawaban = "";
+                    let index = 0;
+                    let pilihanJawaban = "";
+                    $.each(data.jawabans, (key, jawaban) => {
+                        colJawaban += `<div class="col-md-6">`;
+                        colJawaban += `<div id="${jawaban.id}" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('${jawaban.id}', '${data.jawaban_benar.id}')">`;
+                        if (index==0) pilihanJawaban = "A";
+                        if (index==1) pilihanJawaban = "B";
+                        if (index==2) pilihanJawaban = "C";
+                        if (index==3) pilihanJawaban = "D";
+                        colJawaban += `<h5>` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        colJawaban += `</div>`;
+                        colJawaban += `</div>`;
+                        index++;
+                    })
+                    $("#jawaban").html(colJawaban);
+                }
             })
         }
         // $('.btn-soal').on('click', function(){
@@ -116,23 +136,23 @@
         //         url: "{{route('quiz.getSoal')}}"
         //     })
         // })
-        $( document ).ready(function() {
-            // $('#timerStart').click(function(){
-            //     alert('test');
-            // });
-            // function readyFn(  ) 
-            // {
-            //     const stopwatch = document.getElementById("timer");
-            //     if(Number(stopwatch.innerText) > 0)
-            //     {
-            //         const temp = Number(stopwatch.innerText) - 1;
-            //         stopwatch.innerText = temp
-            //     }
-            // }
-            // setInterval(readyFn, 1000);
+        // $( document ).ready(function() {
+        //     // $('#timerStart').click(function(){
+        //     //     alert('test');
+        //     // });
+        //     // function readyFn(  ) 
+        //     // {
+        //     //     const stopwatch = document.getElementById("timer");
+        //     //     if(Number(stopwatch.innerText) > 0)
+        //     //     {
+        //     //         const temp = Number(stopwatch.innerText) - 1;
+        //     //         stopwatch.innerText = temp
+        //     //     }
+        //     // }
+        //     // setInterval(readyFn, 1000);
             
 
-        });
+        // });
 
         var timer = $('.timer');
         var leadingZero = function(n){
@@ -171,21 +191,21 @@
                 $("#" + option).css('background', 'green');
             }else{
                 $("#" + option).css('background', 'red');
-                // n-=1
-                // var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
-                // var awal = ''
-                // for (i = 0; i < n; ++i) {
-                //     awal += b
-                // }
-                // $("#hati").html(awal);
+                n-=1
+                var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+                var awal = ''
+                for (i = 0; i < n; ++i) {
+                    awal += b
+                }
+                $("#hati").html(awal);
             }
         }
 
-        // var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
-        // var awal = ''
-        // for (i = 0; i < n; ++i) {
-        //     awal += b
-        // }
-        // $("#hati").html(awal);
+        var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+        var awal = ''
+        for (i = 0; i < n; ++i) {
+            awal += b
+        }
+        $("#hati").html(awal);
     </script>
 @endsection
