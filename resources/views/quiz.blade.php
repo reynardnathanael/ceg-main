@@ -12,7 +12,6 @@
 		<span style="--i:3;">I</span>
         <span style="--i:4;">Z</span>
 		</div>
-  
     </div>
 </header>
    
@@ -28,7 +27,7 @@
             {{-- <input type="hidden" name="nomorSoal" value="{{$s->id}}"> --}}
             {{-- <button class="btn btn-primary" type="submit" >{{$s->id}}</button> --}}
             {{-- </form> --}}
-                <button onclick="dapatSoal({{$s->id}})" class="btn btn-primary">{{$s->id}}</button>
+                <button onclick="dapatSoal({{$s->id}})" class="btn custom-btn custom-btn-bg custom-btn-link" style="color:white !important">{{$s->id}}</button>
                 {{-- <a href="" onclick="dapatSoal('{{$s->id}}')" class="btn btn-dark btn-soal">{{$s->id}}</a> --}}
             </div>
             @endforeach
@@ -39,9 +38,10 @@
     <div class="col-1">
     {{-- <div class="container" style="background: #5cc990; border: 2px solid #8fe3ae; border-radius: 100px;"> --}}
      {{-- <h3 id="timer" style="color: #cfe9d9">10</h3> --}}
-     <h3 class="timer"> <span class="min"></span>:<span class="sec"></span>
-
-        <button type="button" class="btn btn-light" id="timerToggle">Start/Stop</button>
+     <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span>
+        <br>
+        <button type="button" class="btn btn-light" id="timerToggle" style="white-space: nowrap; display:inline-block">Start/Stop</button>
+        <button type="button" class="btn btn-light" id="timerRefresh" style="white-space: nowrap; display:inline-block">Refresh</button>
      </h3>
      {{-- <button type="button" class="btn btn-light" id="timerStart">Start</button>
      <button type="button" class="btn btn-light" id="timerStop">Stop</button> --}}
@@ -49,9 +49,10 @@
     {{-- </div> --}}
   </div> 
   <div class="container">
-    <div class="row">
-        <p>LIFE</p>
-        <div id="hati" style="white-space: nowrap"></div>
+    <div class="row" style="white-space: nowrap">
+        <div id="hati" style="white-space: nowrap; display:inline-block"></div>
+        <button id="total" class="btn custom-btn custom-btn-link my-3" 
+        style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" disabled></button>
      </div>
   </div>
   {{-- @if ($load_soal == 'yes') --}}
@@ -100,6 +101,9 @@
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script>
+        var kode = 0;
+        var jumlah = 0;
+        
         function dapatSoal(id) {
             $.ajax({
                 type: 'POST',
@@ -113,6 +117,7 @@
                     let colJawaban = "";
                     let index = 0;
                     let pilihanJawaban = "";
+                    kode = id;
                     $.each(data.jawabans, (key, jawaban) => {
                         colJawaban += `<div class="col-md-6">`;
                         colJawaban += `<div id="${jawaban.id}" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('${jawaban.id}', '${data.jawaban_benar.id}')">`;
@@ -153,7 +158,7 @@
             
 
         // });
-
+            
         var timer = $('.timer');
         var leadingZero = function(n){
             if(n<10&&n>=0) return '0' + n;
@@ -171,7 +176,7 @@
                    s = $('.sec', timer);
                    if(seconds === 0){
                        alert('Waktu habis!')
-                       seconds = 30;
+                       seconds = 25;
                        clearInterval(counter);
                    }
                    else{
@@ -185,27 +190,91 @@
            }
            clicked = !clicked;
         });
-        // var n = 3
+        
+        $('#timerRefresh').click(function(){
+            if(clicked){
+               counter = setInterval(function(){
+                   var m = $('.min', timer),
+                   s = $('.sec', timer);
+                   seconds = 25;
+                   clearInterval(counter);
+                   m.text(minutes);
+                   s.text(leadingZero(seconds));
+                   
+               }, 1000);
+           } else{
+               clearInterval(counter);
+           }
+           
+        });
+        var n = 3;
+        
         function answerQuestion (option, RightAnswer){
             if(option == RightAnswer){
                 $("#" + option).css('background', 'green');
+                if (kode==1 || kode==11 || kode==21)
+                {
+                    jumlah+=50;
+                }
+                if (kode==2 || kode==12 || kode==22)
+                {
+                    jumlah+=75;
+                }
+                if (kode==3 || kode==13 || kode==23)
+                {
+                    jumlah+=100;
+                }
+                if (kode==4 || kode==14 || kode==24)
+                {
+                    jumlah+=125;
+                }
+                if (kode==5 || kode==15 || kode==25)
+                {
+                    jumlah+=150;
+                }
+                if (kode==6 || kode==16 || kode==26)
+                {
+                    jumlah+=175;
+                }
+                if (kode==7 || kode==17 || kode==27)
+                {
+                    jumlah+=200;
+                }
+                if (kode==8 || kode==18 || kode==28)
+                {
+                    jumlah+=225;
+                }
+                if (kode==9 || kode==19 || kode==29)
+                {
+                    jumlah+=250;
+                }
+                if (kode==10 || kode==20 || kode==30)
+                {
+                    jumlah+=300;
+                }
+                $("#total").html(jumlah);
             }else{
                 $("#" + option).css('background', 'red');
                 n-=1
-                var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+                var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
                 var awal = ''
                 for (i = 0; i < n; ++i) {
                     awal += b
                 }
                 $("#hati").html(awal);
+                if(n==0)
+                {
+                    alert("Game Over!");
+                }
             }
         }
 
-        var b = '<h1 style="white-space: nowrap">&hearts;</h1>'
+        var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
         var awal = ''
         for (i = 0; i < n; ++i) {
             awal += b
         }
         $("#hati").html(awal);
+        $("#total").html(jumlah);
     </script>
 @endsection
