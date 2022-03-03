@@ -27,6 +27,7 @@ body {
 }
 .container{
   width: 100%;
+  padding:0px !important;
 }
 ul {
   margin: 0;

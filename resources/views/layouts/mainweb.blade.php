@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="{{ asset('mainweb/css/announcement.css') }}">
     <link rel="stylesheet" href="{{ asset('mainweb/css/article.css') }}">
 
+
+
     <style>
         #particles-js {
             width: 100%;
