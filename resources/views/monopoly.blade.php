@@ -12,9 +12,6 @@
 @section('content')
 <br>
 <div class="container-fluid" >
-    <div class="row title">
-        <div class="col text-center fs-1 title-text">CEG 2022</div>
-    </div>
     <div class="row py-3 team-name title-text">
         <div class="col text-center fs-3">
             <label for="">Nama Tim: {{Auth::user()->tim->nama}}</label>
