@@ -137,7 +137,18 @@
                     </div>
                 </div>
             </div>
-            <div class="col-8"></div>
+            {{-- Keterangan Game --}}
+            <div class="col-8 d-flex justify-content-center align-items-center">
+                <div class="row text-center">
+                    <div class="col-10 ">
+                        <div class="">
+                            <span class="box box-green"> Kosong </span>
+                            <span class="box box-yellow"> Menunggu Lawan </span>
+                            <span class="box box-red"> Penuh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="col-2">
                 <div class="row">
                     <div class="col-9">

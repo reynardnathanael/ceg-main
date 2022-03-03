@@ -25,8 +25,20 @@ body {
     color: #fff;
 }
 
+.box{
+    width: 400px;
+    height: 100px;
+    display: block;
+    padding-top: 25px;
+    margin:5px;
+    font-size: 30px;
+    font-weight: bold;
+    border-radius: 10px;
+    /* box-shadow: 5px 5px 5px rgba(0, 0, 0, .2); */
+}
+
 .kotak-monopoli {
-    border: .5px solid black;
+    border: .5px solid#33ad6d;
     height: 100px;
     position: relative;
     border-radius: 15px;
@@ -39,15 +51,27 @@ body {
     width: 100%;
     height: 100%;
     border: none;
+<<<<<<< Updated upstream
     background-color: lightblue;
     color: #01934c;
+=======
+    background-color: #5cc990;
 }
 
-.nama-pos.waiting {
-    background-color: lightyellow;
+.box-green{
+    background-color: #5cc990;
 }
 
-.nama-pos:disabled {
+.box-red{
+    background-color: lightcoral;
+>>>>>>> Stashed changes
+}
+
+.nama-pos.waiting , .box-yellow{
+    background-color: rgb(255, 241, 162);
+}
+
+.nama-pos:disabled{
     cursor: not-allowed;
     background-color: lightcoral;
 }
