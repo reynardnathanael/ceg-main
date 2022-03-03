@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    <div class="container-fluid">
+    <div class="container-fluid" style="color: #01934c">
         <div class="row title">
             <div class="col text-center fs-1">CEG 2022</div>
         </div>
@@ -348,9 +348,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer" style="background-color: #8FE3AE">
+                    {{-- <div class="modal-footer" style="background-color: #8FE3AE">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>
