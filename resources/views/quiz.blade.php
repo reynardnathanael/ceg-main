@@ -58,8 +58,8 @@
   {{-- @if ($load_soal == 'yes') --}}
     <div class="row">
         <div class="col-12">
-            <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
-                <h3 id="soal-ditampilkan" style="color: white"></h3>
+            <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 30px;">
+                <h3 id="soal-ditampilkan" style="color: white; padding-left:16px; padding-top:2px;"></h3>
             </div>
         </div>
     </div>
@@ -125,7 +125,7 @@
                         if (index==1) pilihanJawaban = "B";
                         if (index==2) pilihanJawaban = "C";
                         if (index==3) pilihanJawaban = "D";
-                        colJawaban += `<h5>` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        colJawaban += `<h5 style="padding-left: 15px; padding-top: 5px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
                         colJawaban += `</div>`;
                         colJawaban += `</div>`;
                         index++;
