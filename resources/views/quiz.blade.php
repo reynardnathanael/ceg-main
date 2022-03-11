@@ -3,8 +3,23 @@
 @section('title')
 	CEG 2022 - quiz
 @endsection
+
+@section('style')
+    <style>
+        .btn-start-restart {
+            white-space: nowrap;
+            display: inline-block;
+            margin-top: 30px;
+            border-radius: 10px;
+            background-color: #b8ffc9;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, .2);
+            border: none;
+        }
+    </style>
+@endsection
+
 @section('content')
-<header class="full-screen d-lg-flex jumbotron jumbotron-fluid" style="padding-top: 4.5rem;">
+<header class="full-screen d-lg-flex jumbotron jumbotron-fluid" style="padding-top: 2.5rem;">
     <div class="container-fluid text-center"> 
 		<div class="wavy">
 		<span style="--i:1;">Q</span>
@@ -35,18 +50,20 @@
         </div>
         
     <div class="row justify-content-end">
-    <div class="col-1">
+    <div class="col-1 mt-3">
     {{-- <div class="container" style="background: #5cc990; border: 2px solid #8fe3ae; border-radius: 100px;"> --}}
      {{-- <h3 id="timer" style="color: #cfe9d9">10</h3> --}}
      <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span>
         <br>
-        <button type="button" class="btn btn-light" id="timerToggle" style="white-space: nowrap; display:inline-block">Start/Stop</button>
-        <button type="button" class="btn btn-light" id="timerRefresh" style="white-space: nowrap; display:inline-block">Refresh</button>
+        <div style="margin-left: -100px">
+            <button type="button" class="btn btn-light btn-start-restart" id="timerToggle">Start/Stop</button>
+            <button type="button" class="btn btn-light btn-start-restart" id="timerRefresh">Refresh</button>    
+        </div>
      </h3>
      {{-- <button type="button" class="btn btn-light" id="timerStart">Start</button>
      <button type="button" class="btn btn-light" id="timerStop">Stop</button> --}}
-    </div>
     {{-- </div> --}}
+    </div>
   </div> 
   <div class="container">
     <div class="row" style="white-space: nowrap">
@@ -59,7 +76,7 @@
     <div class="row">
         <div class="col-12">
             <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
-                <h3 id="soal-ditampilkan" style="color: white; padding:25px 65px; text-align:justify;"></h3>
+                <h4 id="soal-ditampilkan" style="color: white; padding:25px 65px; text-align:justify;"></h4>
             </div>
         </div>
     </div>
