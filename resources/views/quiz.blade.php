@@ -4,7 +4,7 @@
 	CEG 2022 - quiz
 @endsection
 @section('content')
-<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
+<header class="full-screen d-lg-flex jumbotron jumbotron-fluid" style="padding-top: 4.5rem;">
     <div class="container-fluid text-center"> 
 		<div class="wavy">
 		<span style="--i:1;">Q</span>
@@ -15,11 +15,11 @@
     </div>
 </header>
    
-    <div class="container">
-        <div class="row">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
             
             @foreach ($soals as $s)
-            <div class="col">
+            <div class="col-1 mt-1">
             
             {{-- <form action="{{route('quiz.getSoal')}}">
             @csrf  --}}
@@ -58,13 +58,13 @@
   {{-- @if ($load_soal == 'yes') --}}
     <div class="row">
         <div class="col-12">
-            <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 30px;">
-                <h3 id="soal-ditampilkan" style="color: white; padding-left:16px; padding-top:2px;"></h3>
+            <div class="container my-3 shadow p-5 " style="background: #5cc990; border: 2px solid #8fe3ae;border-radius: 100px;">
+                <h3 id="soal-ditampilkan" style="color: white; padding:25px 65px; text-align:justify;"></h3>
             </div>
         </div>
     </div>
 
-    <div id="jawaban" class="row">
+    <div id="jawaban" class="row mb-5">
 
     </div>
     {{-- @foreach ($jawaban_sekarang as $js)
@@ -125,7 +125,7 @@
                         if (index==1) pilihanJawaban = "B";
                         if (index==2) pilihanJawaban = "C";
                         if (index==3) pilihanJawaban = "D";
-                        colJawaban += `<h5 style="padding-left: 15px; padding-top: 5px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
                         colJawaban += `</div>`;
                         colJawaban += `</div>`;
                         index++;
