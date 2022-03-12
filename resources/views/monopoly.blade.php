@@ -337,7 +337,7 @@
             <div class="modal-content">
                 <div class="modal-header" style="background-color: #B8FFC9">
                     <h5 class="modal-title" id="exampleModalLabel">{{$pos->nama}}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="display: inline-block; background: transparent; border: none;">X</button>
                 </div>
                 <div class="modal-body" style="background-color: #DCFFE4">
                     <div class="row">
@@ -360,6 +360,7 @@
             </div>
         </div>
     </div>
+    
     @endif
 @endforeach
 
