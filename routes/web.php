@@ -74,4 +74,6 @@ Route::middleware(['auth'])->group(function () {
 	Route::get('/quiz', 'QuizController@index')->name('quiz.index');
 	Route::get('/quiz/getSoal', 'QuizController@getSoal')->name('quiz.getSoal');
 	Route::post('/quiz/getSoal', 'QuizController@postSoal')->name('quiz.postSoal');
+
+	Route::get('/redeemcode', 'MainController@redeemCode')->name('redeemcode');
 });

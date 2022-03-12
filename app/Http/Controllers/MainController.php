@@ -15,6 +15,8 @@ use Carbon\Carbon;
 use App\Pelanggaran;
 use App\ListPelanggaran;
 use DB;
+use App\GantiAnggota;
+use App\KodeVideo;
 class MainController extends Controller
 {
     // public function test() {
@@ -250,5 +252,29 @@ class MainController extends Controller
 				'msg'=>'Absensi Gagal!'
 			),200);
 		}
+	}
+	public function redeemCode(Request $request){
+		$kode = $request->kode_video;
+		$sekarang = Carbon::now();
+		$sessions = ActiveSession::where('mulai','<=',$sekarang)->where('selesai','>=',$sekarang)->first();
+		if($sessions == null)
+		{
+			$sessions = ActiveSession::where('tipe',"kosong")->first();
+			$link = "";
+		}
+		$kepastian = false;
+		$user = Auth::user();
+
+		$validatorKode = KodeVideo::where('kode', $kode)->where('status', 'valid')->first();
+		if($validatorKode == null){
+			return redirect()->back()->with('error', 'Redeem kode video gagal!');
+		}
+		
+		else{
+			return view('activesession', compact('validatorKode', 'sessions', 'sekarang', 'kepastian', 'user'));
+			//dd($validatorKode);
+			//return redirect()->back()->with('success', 'Redeem kode video berhasil!', compact('validatorKode'));
+		}
+		
 	}
 }
