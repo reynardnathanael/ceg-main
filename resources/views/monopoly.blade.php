@@ -331,6 +331,7 @@
 </div>
 
 @foreach ($poses as $pos)
+    @if ($pos->status!="Unavailable")
     <div class="modal fade" id="modalPos{{$pos->id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -359,6 +360,7 @@
             </div>
         </div>
     </div>
+    @endif
 @endforeach
 
 
@@ -369,19 +371,24 @@
 src="https://code.jquery.com/jquery-3.6.0.js"
 integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="
 crossorigin="anonymous"></script>
+
+
     
 @endsection
 
+@section('script')
+    @foreach ($poses as $pos)
+        @if ($pos->status=="Unavailable")
+            <script type="text/javascript">
+                $('#pos{{$pos->id}}').prop('disabled', true);
+            </script>
+        @endif
+        @if ($pos->landmark!=0)
+            <script type="text/javascript">
+                $('#rowPos{{$pos->id}}').append("<div class='landmark owned'></div>")
+            </script>
+        @endif
+    @endforeach
+@endsection
 
-@foreach ($poses as $pos)
-    @if ($pos->status=="Unavailable")
-        <script type="text/javascript">
-            $('#pos{{$pos->id}}').prop('disabled', true);
-        </script>
-    @endif
-    @if ($pos->landmark!=0)
-        <script type="text/javascript">
-            $('#rowPos{{$pos->id}}').append("<div class='landmark owned'></div>")
-        </script>
-    @endif
-@endforeach
+

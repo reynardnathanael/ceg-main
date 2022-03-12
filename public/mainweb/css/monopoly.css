@@ -51,7 +51,6 @@ body {
     width: 100%;
     height: 100%;
     border: none;
-    background-color: lightblue;
     color: black;
     background-color: #5cc990;
 }
@@ -74,9 +73,8 @@ body {
 }
 
 .landmark {
-    width: 30px !important;
-    height: 30px;
-    background-color: lightseagreen;
+    width: 25px !important;
+    height: 40px;
     display: none;
 }
 
@@ -86,4 +84,7 @@ body {
     top: 5px;
     right: 5px;
     z-index: 2;
+    background-image: url("../images/icon/landmark.png");
+    background-size: contain;
+    background-repeat: no-repeat;
 }
