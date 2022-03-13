@@ -1,7 +1,7 @@
 @extends('layouts.mainweb')
 
 @section('title')
-	CEG 2021 - FAQ
+	CEG 2022 - FAQ
 @endsection
 @section('content')
 <!-- TITLE SECTION -->
@@ -20,165 +20,136 @@
 <!-- FAQ SECTION -->
 <div class="faq-section">
 <section>
-    <div class="container-fluid">
-		<div class="accordion mx-4">
-			<div class="accordion-item" id="question1">
-				<a class="accordion-link" href="#question1">
-					<p class="ask">Apa itu CEG 2022?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Chemical Engineering Games merupakan lomba tahunan yang diadakan oleh Jurusan Teknik Kimia Universitas Surabaya yang ditujukan untuk siswa/i SMA/sederajat Se-Indonesia yang dikemas dalam bentuk <i>games</i> yang seru dan unik.
-</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question2">
-				<a class="accordion-link" href="#question2">
-					<p class="ask">Apakah CEG 2022 akan diadakan secara <i>online</i> atau <i>offline</i>?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>CEG 2022 akan dilaksanakan secara <i>online</i>.</p>
-				</div>
-			</div>
-
-			<!-- <div class="accordion-item" id="question3">
-				<a class="accordion-link" href="#question3">
-					<p class="ask">Persyaratan untuk menjadi peserta CEG 2021?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<ion-icon name="remove-outline" class="remove"></ion-icon>
-				</a>
-				<div class="answer">
-					<p>Peserta CEG 2021 harus membentuk tim yang terdiri dari 3 orang, dapat berasal dari
-						jurusan yang berbeda, angkatan yang berbeda namun berasal di sekolah yang sama.</p>
-						<p>Masing – masing perserta CEG 2021 harus mempunyai min. 2 gadget, dan mempunyai
-							koneksi internet</p>
-				</div>
-			</div> -->
-
-			<div class="accordion-item" id="question4">
-				<a class="accordion-link" href="#question4">
-					<p class="ask">Apa saja tahap dalam CEG 2022?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>CEG 2022 mempunyai 4 babak yaitu <i>Rally games</i>, <i>Game</i> besar, Semi Final, dan Final. Selain itu terdapat juga babak <i>Pre-Event</i>.
-</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question5">
-				<a class="accordion-link" href="#question5">
-					<p class="ask">Apakah CEG 2022 bersifat akademis (seperti mengerjakan soal-soal pelajaran)?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>CEG 2022 bersifat akademis namun dikemas dalam game yang menarik.</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question6">
-				<a class="accordion-link" href="#question6">
-					<p class="ask">Apakah pelajaran yang diujikan hanya tentang kimia?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Pelajaran yang diujikan tidak hanya tentang kimia, tetapi ada juga tentang matematika, fisika,
-					kimia, biologi, dan pengetahuan umum yang sesuai dengan pengetahuan siswa/i SMA/sederajat.</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question7">
-				<a class="accordion-link" href="#question7">
-					<p class="ask">Bagaimana saya dapat mendaftar menjadi peserta CEG 2022?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Mekanisme dan persyaratan pendaftaran CEG 2022 dapat di lihat pada cegubaya.com dan instagram: &commat;ceg.ubaya</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question8">
-				<a class="accordion-link" href="#question8">
-					<p class="ask">Kapan lomba diadakan?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					
-					<p><i>Technical Meeting</i>: 16 April 2022.</p>
-					<p><i>Main Event</i>: 22-24 April 2022.</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question9">
-				<a class="accordion-link" href="#question9">
-					<p class="ask">Apakah terdapat batasan jumlah tim yang mendaftar (dari tiap sekolah)?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Tidak terdapat batasan jumlah tim.</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question10">
-				<a class="accordion-link" href="#question10">
-					<p class="ask">Dimana saya dapat memperoleh infomasi terkait CEG 2022?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Info CEG 2022 akan dibagikan di instagram &commat;ceg.ubaya, cegubaya.com, selain itu juga
-						dapat menghubungi CP:</p>
-						<p>OA line: &commat;bgt6574p</p>
-						<p>Caren: 082281347064 (WA)</p>
-						<p>Yenni: 081934692608 (WA)</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question11">
-				<a class="accordion-link" href="#question11">
-					<p class="ask">Dimana saya dapat melihat kisi-kisi perlombaan?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Untuk kisi-kisi dapat dilihat di Instagram dan website CEG 2022 setelah TM berlangsung.</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question12">
-				<a class="accordion-link" href="#question12">
-					<p class="ask">Apakah wajib mengikuti <i>Technical Meeting</i>?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Setiap Tim wajib mengirimkan minimal 1 perwakilan saat <i>Technical Meeting</i>.</p>
-				</div>
-			</div>
-
-			<div class="accordion-item" id="question13">
-				<a class="accordion-link" href="#question13">
-					<p class="ask">Batas pendaftaran CEG hingga kapan?</p>
-					<ion-icon name="add-outline" class="add"></ion-icon>
-					<!-- <ion-icon name="remove-outline" class="remove"></ion-icon> -->
-				</a>
-				<div class="answer">
-					<p>Pendaftaran CEG dibuka dari 11 Januari 2022 hingga 8 April 2022. </p>
-				</div>
-			</div>
-
-		</div>
-    </div>
+<html>
+    <head>
+        <title> FAQ</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+        <div class="acordion-container">
+            <div class="accordion">
+                <div class="contentBx">
+                    <div class="label">
+                        <p>Apa itu CEG 2022?</p> 
+                    </div>
+                    <div class="content">
+                       <p> Chemical Engineering Games merupakan lomba tahunan yang diadakan oleh program studi Teknik Kimia Universitas Surabaya yang ditujukan untuk siswa/i SMA/sederajat se-Indonesia yang dikemas dalam bentuk games yang seru dan unik.
+                    </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>CEG 2022 akan diadakan secara offline atau online?</p>
+                    </div>
+                    <div class="content">
+                       <p>CEG 2022 akan dilaksanakan secara online. </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label">
+                        <p>Apa saja babak dalam CEG 2022? </p>
+                    </div>
+                    <div class="content">
+                       <p>CEG 2022 terdiri dari empat babak yaitu Rally Games, Game besar, Semi Final, dan Final. Selain itu terdapat pula babak Pre-Event</p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label">
+                        <p>Apakah CEG 2022 merupakan lomba yang bersifat akademis (seperti mengerjakan soal-soal pelajaran)?</p>
+                    </div>
+                    <div class="content">
+                       <p>CEG 2022 bersifat akademis namun dikemas dalam permainan yang seru dan menarik. </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label">
+                        <p>Apakah pelajaran yang diujikan hanya mengenai pelajaran kimia?</p>
+                    </div>
+                    <div class="content">
+                       <p>Pelajaran yang diujikan tidak hanya tentang kimia saja, tetapi juga mengenai matematika, fisika, biologi, teknik kimia, dan pengetahuan umum yang sesuai dengan pengetahuan siswa/i SMA/sederajat.  </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label">
+                        <p>Bagaimana saya dapat mendaftar menjadi peserta CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Mekanisme dan persyaratan pendaftaran CEG 2022 dapat dilihat di website; cegubaya.com dan instagram; @ceg.ubaya  </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Kapan lomba CEG 2022 dilaksanakan?</p>
+                    </div>
+                    <div class="content">
+                       <p>Technical Meeting    : 16 April 2022
+                        Main Event        : 22-24 April 2022 </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Apa saja yang perlu disiapkan untuk mengikuti CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Masing–masing peserta CEG 2021 harus mempunyai minimal 1 laptop/komputer dan 1 gadget (smartphone/tablet/laptop/komputer/dan lainnya) yang memiliki kamera  dan mempunyai koneksi internet yang cukup serta memadai. </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Apakah terdapat batasan jumlah tim yang diperbolehkan untuk mendaftar (dari setiap sekolah)?</p>
+                    </div>
+                    <div class="content">
+                       <p>Tidak ada batasan tim yang diperbolehkan untuk mendaftar dari setiap sekolah </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Di mana saya dapat memperoleh informasi terkait CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                      <p>Informasi terkait CEG 2022 akan dibagikan melalui instagram @ceg.ubaya dan <p> website: cegubaya.com </p>
+                     <p>Untuk informasi lebih lanjut, para peserta juga dapat menghubungi CP:</p>
+                     <p>OA Line: @bgt6574p</p>
+                    <p>Kevin: 087780882836 (WA)</p>
+                    <p>Clarissa: 089699768576 (WA)</p>
+                    </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Dimana saya dapat melihat kisi-kisi perlombaan CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Untuk kisi-kisi CEG 2022, dapat dilihat di instagram dan website CEG 2022 setelah Technical Meeting dilaksanakan. </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Apakah wajib mengikuti Technical Meeting?</p>
+                    </div>
+                    <div class="content">
+                       <p>Setiap tim wajib mengirimkan satu perwakilan saat Technical Meeting berlangsung. Akan tetapi, seluruh anggota diperbolehkan untuk hadir </p> 
+                    </div>
+                </div>
+                <div class="contentBx">
+                    <div class="label"> 
+                        <p>Kapan batas akhir pendaftaran lomba CEG 2022?</p>
+                    </div>
+                    <div class="content">
+                       <p>Pendaftaran CEG 2022 dibuka dari 11 Januari 2022 hingga 8 April 2022 </p> 
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+           const accordion = document.getElementsByClassName('contentBx');
+           for (i = 0; i <accordion.length; i++){
+               accordion[i].addEventListener('click', function() {this.classList.toggle('active')
+            })
+           }
+        </script>
+    </body>
+</html>
 </section>
 </div>
 <!-- FAQ SECTION -->

@@ -34,14 +34,14 @@ Route::get('/comingsoon', 'MainController@coming_soon_page');
 
 Route::get('/FAQ', 'MainController@faq_page');
 
-Route::middleware(['auth'])->group(function(){
-	Route::resource('/admin/dashboard','Admin\MainController');
-	Route::get('/admin/adduser','Admin\MainController@adduser')->name('regis.add');
-	Route::get('/admin/add-pelanggaran','Admin\MainController@addpelanggaran')->name('pelanggaran.add');
-	Route::post('/admin/save-pelanggaran','Admin\MainController@savepelanggaran')->name('pelanggaran.save');
-	Route::post('/admin/get_anggota','Admin\MainController@get_anggota')->name('pelanggaran.get_anggota');
-	Route::post('/admin/get_pelanggaran_by_type','Admin\MainController@get_pelanggaran_by_type')->name('pelanggaran.get_pelanggaran_by_type');
-	Route::post('/admin/create_pelanggaran','Admin\MainController@create_pelanggaran')->name('pelanggaran.create_pelanggaran');
+Route::middleware(['auth'])->group(function () {
+	Route::resource('/admin/dashboard', 'Admin\MainController');
+	Route::get('/admin/adduser', 'Admin\MainController@adduser')->name('regis.add');
+	Route::get('/admin/add-pelanggaran', 'Admin\MainController@addpelanggaran')->name('pelanggaran.add');
+	Route::post('/admin/save-pelanggaran', 'Admin\MainController@savepelanggaran')->name('pelanggaran.save');
+	Route::post('/admin/get_anggota', 'Admin\MainController@get_anggota')->name('pelanggaran.get_anggota');
+	Route::post('/admin/get_pelanggaran_by_type', 'Admin\MainController@get_pelanggaran_by_type')->name('pelanggaran.get_pelanggaran_by_type');
+	Route::post('/admin/create_pelanggaran', 'Admin\MainController@create_pelanggaran')->name('pelanggaran.create_pelanggaran');
 	Route::get('/admin/peserta', 'Admin\MainController@lihatpeserta')->name('admin.peserta');
 	Route::post('/admin/detailpeserta/', 'Admin\MainController@detailpeserta')->name('admin.detailpeserta');
 	Route::post('/admin/detailpeserta2/', 'Admin\MainController@detailpeserta2')->name('admin.detailpeserta2');
@@ -49,10 +49,16 @@ Route::middleware(['auth'])->group(function(){
 	Route::post('/admin/peserta/edit/{id}', 'Admin\MainController@editpeserta')->name('admin.editpeserta');
 	Route::post('/regis/save', 'Admin\MainController@save_form')->name('regis.save');
 	Route::post('/password/generate', 'Admin\MainController@password_generate')->name('password.generate');
-	Route::get('/admin/rekapan','Admin\MainController@view_rekapan')->name('admin.rekapan');
+	Route::get('/admin/rekapan', 'Admin\MainController@view_rekapan')->name('admin.rekapan');
 	Route::get('/admin/rekapan/export', 'Admin\MainController@export_pelanggaran')->name('admin.export');
 	Route::get('/admin/kode_verifikasi', 'Admin\MainController@showKodeVerifikasi')->name('admin.kode_verifikasi');
 	Route::post('/admin/kode_verifikasi/generate', 'Admin\MainController@generateKodeVerifikasi')->name('admin.generate_kode');
+	Route::get('/penpos', 'Admin\PenposController@index')->name('admin.gamepenpos');
+	Route::get('/penpos/monopoly', 'Admin\PenposController@monopoly')->name('penpos.monopoly');
+	Route::post('/penpos/addpoint', 'Admin\PenposController@addpoint')->name('penpos.addpoint');
+	Route::post('/penpos/addlandmark', 'Admin\PenposController@addlandmark')->name('penpos.addlandmark');
+	Route::post('/penpos/updatestatus', 'Admin\PenposController@updatestatus')->name('penpos.updatestatus');
+	Route::post('/penpos/changepoint', 'Admin\PenposController@changepoint')->name('penpos.changepoint');
 
 	Route::get('/announcement', 'MainController@announcement_page')->name('announcement');
 	Route::get('/profile', 'MainController@profile_page')->name('profile');
@@ -63,4 +69,11 @@ Route::middleware(['auth'])->group(function(){
 	Route::get('/announcement/article/{id}', 'MainController@article_page')->name('article_page');
 	Route::get('/activesession', 'MainController@active_session');
 	Route::post('/activesession', 'MainController@absen')->name('absen');
+
+	Route::get('/monopoly', 'MonopolyController@index')->name('/monopoly/index');
+	Route::get('/quiz', 'QuizController@index')->name('quiz.index');
+	Route::get('/quiz/getSoal', 'QuizController@getSoal')->name('quiz.getSoal');
+	Route::post('/quiz/getSoal', 'QuizController@postSoal')->name('quiz.postSoal');
+
+	Route::get('/redeemcode', 'MainController@redeemCode')->name('redeemcode');
 });

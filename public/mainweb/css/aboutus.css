@@ -19,6 +19,12 @@
    color: #1ec27a;
 }
 
+@media (max-width: 425px) {
+   #project {
+      padding-top: 0rem !important;
+   }
+}
+
 @media(max-width:320px){
    .about-text p{
       margin: -5px 0;

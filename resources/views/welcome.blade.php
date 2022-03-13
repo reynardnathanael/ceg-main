@@ -4,7 +4,7 @@
 
 @section('title')
 
-	CEG 2021 - Home
+	CEG 2022 - Home
 
 @endsection
 
@@ -88,7 +88,7 @@
 
                 <h1 class="h1-responsive font-weight-bold wow fadeInLeft" data-wow-delay="0.3s">Get To Know CEG 2022 !</h1>
 
-                <p class="wow fadeInLeft" data-wow-delay="0.3s">Chemical Engineering Games 2022 is BACK! Tahun ini CEG mengambil tema PROTOPIA" yaitu Polymer Production Through the Application of Green Industry. CEG 2022 akan dikemas dalam games yang seru dan menarik lho! Let’s join and get ready to be the CHAMPION !!</p>
+                <p class="wow fadeInLeft" data-wow-delay="0.3s">Chemical Engineering Games 2022 is BACK! Tahun ini CEG mengambil tema <b>"PROTOPIA"</b> yaitu Polymer Production Through the Application of Green Industry. CEG 2022 akan dikemas dalam games yang seru dan menarik lho! Let’s join and get ready to be the CHAMPION !!</p>
 
               </div>
 
@@ -99,8 +99,8 @@
             <div class="col-lg-5 col-md-12 col-12 wow fadeIn">
 
               <div class="embed-responsive embed-responsive-16by9 wow fadeInRight">
-
-                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/0iPW3NhrFzg"
+				
+                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/RoDJLZEazeA"
 
                   allowfullscreen></iframe>
 
@@ -174,9 +174,9 @@
 
 						<div class="timeline-info">
 
-							<h3><span>End of Early Bird Registration</span></h3>
+							<h3><span>Normal Registration</span></h3>
 
-							<small>11 Februari 2022</small>
+							<small>12 Februari 2022</small>
 
 							<p><b>Normal : Rp90.000,00/tim atau Rp245.000,00/3 tim</b></p>
 
@@ -288,6 +288,55 @@
 
 <!-- end timeline -->
 
+<!-- GIFT INFO SECTION -->
+<div class="container padding mb-5">
+	<div class="row text-center">
+		<div class="col-lg-10 mx-auto">
+			<h1>HADIAH PEMENANG</h1>
+			</div>
+		<div class="col-sm-12 col-md-4 col-12 my-3">
+				<img src="{{asset('mainweb/images/logo/juara1.png')}}" class="img-fluid piala" alt="svg image">
+				<h1 class="juara">Juara 1</h1>
+				<h3>Rp. 8.000.000</h3>
+				<p>Potongan 100% USP, UPP 1 semester + e-sertifikat </p>
+		</div>
+		<div class="col-sm-12 col-md-4 col-12 my-3">
+			<img src="{{asset('mainweb/images/logo/juara2.png')}}" class="img-fluid piala" alt="svg image">
+			<h1 class="juara">Juara 2</h1>
+			<h3>Rp. 5.500.000</h3>
+			<p>Potongan 75% USP, UPP 1 semester + e-sertifikat </p>
+		</div>
+		<div class="col-sm-12 col-md-4 col-12 my-3">
+			<img src="{{asset('mainweb/images/logo/juara3.png')}}" class="img-fluid piala" alt="svg image">
+			<h1 class="juara">Juara 3</h1>
+			<h3>Rp. 3.000.000</h3>
+			<p>Potongan 50% USP, UPP 1 semester + e-sertifikat </p>
+		</div>
+		<div class="col-lg-10 mx-auto">
+			<p><b>Note : Potongan pada USP dan UPP hanya berlaku pada Program Studi Teknik Kimia Universitas Surabaya</b></p>
+		</div>
+		<div class="col-lg-10 mx-auto">
+			<p>&nbsp;</p>
+			<H2 class="pre-event"><b>Pre-event:</b></H2>
+		</div>
+			<div class="col-sm-12 col-md-4 col-12 my-3">
+				<!-- <img src="{{asset('mainweb/images/logo/best_product.png')}}" class="img-fluid piala" alt="svg image">
+				<h2 class="juara">Best Product</h2>
+				<h3>Rp. 500.000</h3> -->
+		</div>
+		<div class="col-sm-12 col-md-4 col-12 my-3">
+			<!--<img src="{{asset('mainweb/images/logo/most_creative.png')}}" class="img-fluid piala" alt="svg image">-->
+			<h2 class="juara">Total Hadiah</h2>
+			<h3>Rp. 1.500.000</h3>
+		</div>
+		<div class="col-sm-12 col-md-4 col-12 my-3">
+			<!-- <img src="{{asset('mainweb/images/logo/most_favourite.png')}}" class="img-fluid piala" alt="svg image">
+			<h2 class="juara">Most Favourite Product</h2>
+			<h3>Rp. 400.000</h3> -->
+		</div>
+	</div>
+</div>
+<!-- CLOSE GIFT INFO SECTION -->
 
 
 <!-- CONTACT -->
@@ -314,7 +363,7 @@
 
 			<div class="contact-info-item">
 
-			  <h3 class="mb-3 footer-text">Info Jurusan</h3>
+			  <h3 class="mb-3 footer-text">Info Program Studi</h3>
 
 			  <p class="footer-text mb-0">Program Studi Teknik Kimia.
 
@@ -328,7 +377,7 @@
 
 			  <h3 class="mb-3 footer-text">Contact Person(CP)</h3>
 
-			  <p class="footer-text mb-0"><b>Caren:</b>082281347064 <b>Yenni:</b>081934692608</p>
+			  <p class="footer-text mb-0"><b>Kevin : </b>087780882836 <br> <b>Clarissa : </b>089699768576</p>
 
 			</div>
 

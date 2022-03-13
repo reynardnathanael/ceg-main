@@ -1,7 +1,7 @@
 @extends('layouts.mainweb')
 
 @section('title')
-CEG 2021 - Active Session
+CEG 2022 - Active Session
 @endsection
 
 @section('style')
@@ -12,6 +12,26 @@ CEG 2021 - Active Session
 @endsection
 
 @section('content')
+<br><br><br>
+@if (session('success'))
+		<div class="col-12">
+			<div class="alert alert-success alert-dismissible fade show" role="alert">
+				{{session('success')}}
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+		</div>
+	@elseif(session('error'))
+		<div class="col-12">
+			<div class="alert alert-danger alert-dismissible fade show" role="alert">
+				{{session('error')}}
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+		</div>
+	@endif
 	<div id="sesi">
 		{{-- Ini kondisi untuk Absensi --}}
 		@if($sessions->tipe == 'absen')
@@ -307,9 +327,44 @@ CEG 2021 - Active Session
 						<span style="--i:4;">2</span>
 						<span style="--i:5;">0</span>
 						<span style="--i:6;">2</span>
-						<span style="--i:7;">1</span>
+						<span style="--i:7;">2</span>
 					</div>
-					<p class="lead pb-4 textket">Tidak Ada Sesi Berlangsung</p>
+					<p class="lead pb-4 textket">Tidak ada sesi berlangsung!</p>
+
+					<form action="redeemcode">
+						@csrf
+						<h2>Input Kode : </h2>
+						<input type="text" name="kode_video">
+						<button type="submit">Submit</button>
+					</form>
+					@if ($validatorKode != null)
+					<a target="blank" rel="noopener" href="{{$validatorKode->link}}">Klik untuk mendapat video!</a>
+					@else
+					<h2>kode tidak valid</h2>
+					@endif
+					
+					
+				    {{-- <h4>Registrasi Day 3 akan dimulai pukul <span class='text-white'>08.00 WIB</span>, mohon <i>refresh page</i> ini pada jam tersebut. </h4><br>
+					<h4>Pada halaman <span class="text-white">"Pengumuman"</span> terdapat link Form Kendala yang dapat diisi peserta jika mengalami kendala teknis selama acara CEG 2021 hari ini. Mohon memperhatikan syarat dan ketentuan yang diminta.</h4> --}}
+				</div>
+			</header>
+		@endif
+
+		@if($sessions->tipe == "simul")
+			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
+				<div class="container-fluid text-center"> 
+					<div class="wavsemifinal">
+						<span style="--i:1;">C</span>
+						<span style="--i:2;">E</span>
+						<span style="--i:3;">G</span>
+						<span style="--i:4;">2</span>
+						<span style="--i:5;">0</span>
+						<span style="--i:6;">2</span>
+						<span style="--i:7;">2</span>
+					</div>
+					<p class="lead pb-4 textket">Sesi Simulasi</p>
+					<p class="lead pb-4 textket">Link GForm : <a href="https://tinyurl.com/BabakPraktikumCEG2022" target="_blank" rel="noopener noreferrer">Klik Disini</a></p>
+					<p class="lead pb-4 textket">Modul : <a href="https://drive.google.com/file/d/1JLzO3oEBY10_HncwB-BRsAjtfMhpdFUD/view?usp=sharing" target="_blank" rel="noopener noreferrer">Klik Disini</a></p>
 				    {{-- <h4>Registrasi Day 3 akan dimulai pukul <span class='text-white'>08.00 WIB</span>, mohon <i>refresh page</i> ini pada jam tersebut. </h4><br>
 					<h4>Pada halaman <span class="text-white">"Pengumuman"</span> terdapat link Form Kendala yang dapat diisi peserta jika mengalami kendala teknis selama acara CEG 2021 hari ini. Mohon memperhatikan syarat dan ketentuan yang diminta.</h4> --}}
 				</div>

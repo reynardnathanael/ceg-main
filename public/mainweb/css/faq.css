@@ -1,6 +1,7 @@
 .jumbotron {
     /*background: url("#") no-repeat center;*/
-    background-image:linear-gradient(to bottom right, #001e12 , #120e25);
+    background-color: transparent;
+    max-height: 60vh;
 }
 .faq-section,
 .faq-section::before,
@@ -8,6 +9,10 @@
     margin: 0;
     padding: 0;
     box-sizing: inherit;
+}
+
+.faq-text{
+    margin-top: 5em;
 }
 
 .wavy{
@@ -43,111 +48,138 @@ section{
     align-items: center;
     justify-content: center;
 }
-.container-fluid{
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 .5rem;
-}
-.accordion-item{
-    background-color: #1ec27a;
-    border-radius: .4rem;
-    margin-bottom: 1rem;
-    padding:0.5rem;
-    box-shadow: .5rem 2px .5rem  #102f27;
-}
 
-.accordion-link{
-    font-size: 1.2rem;
-    color:  #102f27;
-    text-decoration: none;
-    background-color:#1ec27a;
-    width: 100%;
+
+
+.acordion-container
+{
+    margin-top: 25px;
     display: flex;
-    align-items:center;
-    justify-content: space-between;
-    padding: 0.5rem 0;
+    justify-content: center;
 }
-.accordion-link ion-icon{
-    color: #102f27;
-    padding: .5rem;
+.accordion
+{
+    max-width: 80%;
 }
-
-.accordion-link .remove{
-    display: none;
-}
-
-.accordion-link p{
-    color: #102f27 !important;
-    font-weight: bold;
-    padding: 0;
-    margin: 0;
-}
-
-.answer{
-    max-height:0;
-    overflow: hidden;
+.accordion .contentBx
+{
     position: relative;
-    background-color: #001e12;
-    font-size: 0.5rem;
-    transition: max-height 650ms;
+    margin: 10px 20px;
 }
-
-.answer::before{
-    content:"";
-    position: absolute;
-    width: .5rem;
-    height:90%;
-    background-color: #3ffbbfe1;
-    top: 50%;
-    left: 10;
-    transform: translateY(-50%);
-}
-.answer p{
-    font-size:1.2rem;
-    padding: 0 3rem;
-    padding-top: 1rem;
-}
-
-.accordion-item:target .answer{
-    max-height: 100rem;
-
-}
-
-.accordion-item:target .accordion-link .add
+.accordion .contentBx .label
 {
-    display:none;
+    position: relative;
+    padding: 10px;
+    background: #5cc990;
+    color:#8fe3ae ;
+    cursor: pointer;
+    border-radius: 15px 15px 10px 10px;
 }
-.accordion-item:target .accordion-link .remove
-{
-    display:block;
-}
-.faq-text{
-    color: #3ffbbfe1 !important;
-    margin-top:1em;
-    font-size: 2em;
+.accordion .contentBx .label p {
+    max-width: 92%;
+    text-align: justify;
+    color: #cfe9d9;
     font-weight: bold;
 }
+.accordion .contentBx .label::before
+{
+    content: '+';
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    font-size: 1cm;
+}
+.accordion .contentBx.active .label::before
+{
+    content: '-';
+}
+.accordion .contentBx .content
+{
+    position:relative ;
+    background:#8fe3ae ;
+    height: 0;
+    overflow: hidden;
+    transition: 0.5%;
+    overflow-y: auto;
+    border-radius: 10px 10px 15px 15px;
+    transition: all 0.3s ease-in-out;
+}
+.accordion .contentBx .content p{
+    margin: 10px 20px;
+    text-align: justify;
+    color: #02773f;
+    font-weight: bold;
+}
+.accordion .contentBx.active .content
+{
+    height: 100px;
+}
 
-@media(max-width:430px){
-    .accordion-link p{
-        font-size: 1rem !important;
-        width:20rem;
+@media (max-width: 768px) {
+    .accordion
+    {
+        max-width: 90%;
     }
-    .accordion-link ion-icon{
-        color: #102f27;
-        width:30px;
-        height:30px;
-        padding: 0;
-        margin:10px;
-    }
-    .answer p{
-        font-size:1rem;
+    .accordion .contentBx.active .content
+    {
+        height: 120px;
     }
 }
-@media(max-width:380px){
-    .faq-text{
-        color: #3ffbbfe1 !important;
-        margin-top:3em;
-        font-size: 1.5em;
+@media (max-width: 576px) {
+    .accordion .contentBx.active .content
+    {
+        height: 155px;
+    }
+}
+@media (max-width: 426px) {
+    .accordion .contentBx.active .content
+    {
+        height: 190px;
+    }
+    .accordion .contentBx .label p {
+        max-width: 85%;
+        font-size: 1rem;
+    }
+    .accordion .contentBx .content p{
+        font-size: 1rem;
+    }
+}
+@media (max-width: 376px) {
+    .acordion-container
+    {
+        margin-top: 15px;
+    }
+    .accordion .contentBx.active .content
+    {
+        height: 200px;
+    }
+    .accordion .contentBx .label p {
+        max-width: 90%;
+    }
+    .accordion .contentBx .content p{
+        margin: 10px 10px;
+    }
+    .accordion .contentBx .label::before
+    {
+        right: 10px;
+    }
+}
+@media (max-width: 321px) {
+    .accordion .contentBx.active .content
+    {
+        height: 180px;
+    }
+    .accordion .contentBx .label p {
+        max-width: 95%;
+        font-size: .9rem;
+    }
+    .accordion .contentBx .content p{
+        font-size: .9rem;
+    }
+    .accordion .contentBx .label::before
+    {
+        right: 5px;
+        font-size: .5cm;
     }
 }

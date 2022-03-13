@@ -1,14 +1,21 @@
 .parallax {
-    position: absolute;
-	width: 100%;
-	/* min-height: 100vh; */
-	overflow: hidden;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: -25%;
     z-index: -1;
+    overflow: hidden;
+}
+
+.parallax .img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .parallax img {
-    position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
+    position: fixed;
+    top: 0;
+    left: -10%;
+    width: 120%;
 }
