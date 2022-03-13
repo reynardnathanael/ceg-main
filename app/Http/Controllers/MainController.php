@@ -271,7 +271,7 @@ class MainController extends Controller
 		}
 		
 		else{
-			return view('activesession', compact('validatorKode', 'sessions', 'sekarang', 'kepastian', 'user'));
+			return view('link_kode', compact('validatorKode', 'sessions', 'sekarang', 'kepastian', 'user'));
 			//dd($validatorKode);
 			//return redirect()->back()->with('success', 'Redeem kode video berhasil!', compact('validatorKode'));
 		}
