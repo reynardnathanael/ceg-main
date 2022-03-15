@@ -61,7 +61,12 @@
                 <input type="hidden" name="idpos" value="{{Auth::user()->idposes}}">
                 @endif
                 
-                <label for="">point</label> <input type="text" name="point" required><br>
+                <label for="">point</label> 
+                <select name="point" id="">
+                    <option value="100">Win</option>
+                    <option value="50">Lose</option>
+                </select>
+                <br>
                 <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" type="submit">Submit</button>
             </form>
         </div>

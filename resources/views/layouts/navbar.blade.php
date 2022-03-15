@@ -187,6 +187,9 @@
                 <li class="nav-item">
                     <a href="{{url('/quiz')}}" class="nav-link"><span data-hover="Gamebes">Gamebes</span></a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{url('/monopoly')}}" class="nav-link"><span data-hover="Monopoly">Monopoly</span></a>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link" onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
                         <span data-hover="Logout">{{ __('Logout') }}</span>
@@ -196,6 +199,7 @@
                         @csrf
                     </form>
                 </li>
+                
             </ul>
         </div>
         @elseif(Auth::user()->role == 'bph')
