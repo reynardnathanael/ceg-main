@@ -130,11 +130,21 @@
                     'id' : id,
                 },
                 success: function(data) {
-                    $("#soal-ditampilkan").html(data.soal_sekarang.soal);
+                    
+                    console.log(data.soal_sekarang.id);
+                    if (data.soal_sekarang.id == 3 || data.soal_sekarang.id == 5 || data.soal_sekarang.id == 7 || data.soal_sekarang.id == 8
+                    || data.soal_sekarang.id == 9 || data.soal_sekarang.id == 19 || data.soal_sekarang.id == 20) {
+                        $("#soal-ditampilkan").html(`<center><img src="{{asset("mainweb/images/quizz/` + data.soal_sekarang.id + `.jpeg")}}"></center>`);
+                    }
+                    else {
+                        $("#soal-ditampilkan").html(data.soal_sekarang.soal);
+                    }
+                    
                     let colJawaban = "";
                     let index = 0;
                     let pilihanJawaban = "";
                     kode = id;
+                    let gambar = 21;
                     $.each(data.jawabans, (key, jawaban) => {
                         colJawaban += `<div class="col-md-6">`;
                         colJawaban += `<div id="${jawaban.id}" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('${jawaban.id}', '${data.jawaban_benar.id}')">`;
@@ -142,7 +152,13 @@
                         if (index==1) pilihanJawaban = "B";
                         if (index==2) pilihanJawaban = "C";
                         if (index==3) pilihanJawaban = "D";
-                        colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        if (data.soal_sekarang.id == 19) {
+                            colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. <img style="padding-left:50px; max-height:200px" src="{{asset("mainweb/images/quizz/` + gambar + `.jpg")}}"></h5>`;
+                            gambar += 1;
+                        }
+                        else {
+                            colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        }
                         colJawaban += `</div>`;
                         colJawaban += `</div>`;
                         index++;
