@@ -177,7 +177,7 @@
                         <div class="col-12 kotak-monopoli text-center">
                             <div id="rowPos19" class="row align-items-center" style="height: 100%;">
                                 <button id="pos19" class="fs-3 nama-pos" data-bs-toggle="modal"
-                                    data-bs-target="#modalPos19">Tick Tack Toe</button>
+                                    data-bs-target="#modalPos19">Tic Tac Toe</button>
                             </div>
                             <div class="landmark"></div>
                         </div>
