@@ -108,7 +108,7 @@
                         <div class="col-12 kotak-monopoli text-center">
                             <div id="rowPos15" class="row align-items-center" style="height: 100%;">
                                 <button id="pos15" class="fs-3 nama-pos" data-bs-toggle="modal"
-                                    data-bs-target="#modalPos15">Magic Square</button>
+                                    data-bs-target="#modalPos15">Hashi Puzzle</button>
                             </div>
                             <div class="landmark"></div>
                         </div>
@@ -177,7 +177,7 @@
                         <div class="col-12 kotak-monopoli text-center">
                             <div id="rowPos19" class="row align-items-center" style="height: 100%;">
                                 <button id="pos19" class="fs-3 nama-pos" data-bs-toggle="modal"
-                                    data-bs-target="#modalPos19">Tick Tack Toe</button>
+                                    data-bs-target="#modalPos19">Tic Tac Toe</button>
                             </div>
                             <div class="landmark"></div>
                         </div>
@@ -301,7 +301,7 @@
                 <div class="col-2 kotak-monopoli text-center">
                     <div id="rowPos27" class="row align-items-center" style="height: 100%;">
                         <button id="pos27" class="fs-3 nama-pos" data-bs-toggle="modal"
-                            data-bs-target="#modalPos27">Out of Topic</button>
+                            data-bs-target="#modalPos27">Find the Path</button>
                     </div>
                     <div class="landmark"></div>
                 </div>
