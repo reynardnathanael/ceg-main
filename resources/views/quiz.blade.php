@@ -56,6 +56,7 @@
      <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span>
         <br>
         <div style="margin-left: -100px">
+            <button style="background-color:red; color:white" type="button" class="btn btn-light btn-start-restart" onclick="kurangi()">Minus</button>
             <button type="button" class="btn btn-light btn-start-restart" id="timerToggle">Start/Stop</button>
             <button type="button" class="btn btn-light btn-start-restart" id="timerRefresh">Refresh</button>    
         </div>
@@ -70,7 +71,7 @@
         <div id="hati" style="white-space: nowrap; display:inline-block"></div>
         <button id="total" class="btn custom-btn custom-btn-link my-3" 
         style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" disabled></button>
-     </div>
+    </div>
   </div>
   {{-- @if ($load_soal == 'yes') --}}
     <div class="row">
@@ -241,6 +242,20 @@
            
         });
         var n = 3;
+
+        function kurangi (){
+            n-=1
+            var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
+            var awal = ''
+            for (i = 0; i < n; ++i) {
+                awal += b
+            }
+            $("#hati").html(awal);
+            if(n==0)
+            {
+                alert("Game Over!");
+            }
+        }
         
         function answerQuestion (option, RightAnswer){
             if(option == RightAnswer){
