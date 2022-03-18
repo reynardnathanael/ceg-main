@@ -30,7 +30,7 @@
             <h2><label for="">Status = {{ $detail->status }} </label></h2>
             <form action="{{route('penpos.updatestatus')}}" method="post">
                 @csrf
-                <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" name="idpos" type="submit" value="{{Auth::user()->idposes}}">@if ($detail->status == "Available")Available @else Unavailable
+                <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" name="idpos" type="submit" value="{{Auth::user()->idposes}}">@if ($detail->status == "Available")Available @elseif ($detail->status == "Waiting") Waiting @else Unavailable
                     
                 @endif</button>
             </form>

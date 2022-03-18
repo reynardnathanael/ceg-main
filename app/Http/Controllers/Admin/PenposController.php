@@ -92,10 +92,16 @@ class PenposController extends Controller
         $pos = Pos::where('id', $request->get('idpos'))->first();
         $status = $pos->status;
         if ($status == 'Available')
+        {
             $pos->status = "Unavailable";
-        else
+        }
+            
+        else if($status == 'Unavailable'){
+            $pos->status = "Waiting";
+        }
+        else{
             $pos->status = "Available";
-
+        }
         $pos->save();
 
         return redirect()->route('penpos.monopoly');

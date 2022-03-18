@@ -389,6 +389,10 @@ crossorigin="anonymous"></script>
             <script type="text/javascript">
                 $('#pos{{$pos->id}}').prop('disabled', true);
             </script>
+        @elseif ($pos->status=="Waiting")
+            <script type="text/javascript">
+                $('#pos{{$pos->id}}').addClass('waiting');
+            </script>
         @endif
         @if ($pos->landmark!=0)
             <script type="text/javascript">

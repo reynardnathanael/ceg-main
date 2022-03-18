@@ -262,43 +262,43 @@
                 $("#" + option).css('background', 'green');
                 if (kode==1 || kode==11 || kode==21)
                 {
-                    jumlah+=50;
+                    jumlah+=20;
                 }
                 if (kode==2 || kode==12 || kode==22)
                 {
-                    jumlah+=75;
+                    jumlah+=40;
                 }
                 if (kode==3 || kode==13 || kode==23)
                 {
-                    jumlah+=100;
+                    jumlah+=60;
                 }
                 if (kode==4 || kode==14 || kode==24)
                 {
-                    jumlah+=125;
+                    jumlah+=80;
                 }
                 if (kode==5 || kode==15 || kode==25)
                 {
-                    jumlah+=150;
+                    jumlah+=100;
                 }
                 if (kode==6 || kode==16 || kode==26)
                 {
-                    jumlah+=175;
+                    jumlah+=120;
                 }
                 if (kode==7 || kode==17 || kode==27)
                 {
-                    jumlah+=200;
+                    jumlah+=140;
                 }
                 if (kode==8 || kode==18 || kode==28)
                 {
-                    jumlah+=225;
+                    jumlah+=160;
                 }
                 if (kode==9 || kode==19 || kode==29)
                 {
-                    jumlah+=250;
+                    jumlah+=180;
                 }
                 if (kode==10 || kode==20 || kode==30)
                 {
-                    jumlah+=300;
+                    jumlah+=200;
                 }
                 $("#total").html(jumlah);
             }else{
