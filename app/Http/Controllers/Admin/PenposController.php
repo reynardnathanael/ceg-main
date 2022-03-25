@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use App\Tim;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-
+use App\Inventoris;
 class PenposController extends Controller
 {
     public function index()
@@ -112,5 +112,14 @@ class PenposController extends Controller
     public function quiz()
     {
         $this->authorize('PintuPenpos');
+    }
+
+    public function bazaar($status = null)
+	{
+		if ($status == null) {
+			$invent = Inventoris::all();
+			return view('admin.bazaar', compact('invent'));
+	    
+        }
     }
 }
