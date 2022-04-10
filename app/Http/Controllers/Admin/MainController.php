@@ -179,6 +179,9 @@ class MainController extends Controller
 			$listPelanggaran->anggota_id = $request['anggota'];
 			$listPelanggaran->pelanggaran_id = $pelanggaran_id;
 			$listPelanggaran->user_id_inputer = $request['user_id_inputer'];
+			// $screenshot = $request->file('screenshot');
+			// $url = $screenshot->storeAs("mainweb/images/pelanggaran/", "{$listPelanggaran->id}.{$screenshot->extension()}");
+			// $listPelanggaran->screenshot = $url;
 			$listPelanggaran->keterangan = $request['keterangan'];
 			$listPelanggaran->created_at = $request['dtime'];
 			$listPelanggaran->updated_at = now();
