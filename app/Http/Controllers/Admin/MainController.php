@@ -154,12 +154,13 @@ class MainController extends Controller
 				$pelanggaran = new Pelanggaran();
 				$pelanggaran->pelanggaran = $request['new_pelanggaran'];
 				$pelanggaran->jenis = $request['new_pelanggaran_type'];
+				
 				if ($pelanggaran->save()) {
 					DB::commit();
 					$pelanggaran_id = $pelanggaran->id;
 				} else {
 					DB::rollBack();
-					return redirect()->back()->with('error', 'Terdapat error saat memasukkan data!');
+					return redirect()->back()->with('error', 'Terdapat error saat memasukkan data pelanggaran baru!');
 				}
 			} else
 				$pelanggaran_id = $request['pelanggaran'];
@@ -185,7 +186,7 @@ class MainController extends Controller
 			$listPelanggaran->keterangan = $request['keterangan'];
 			$listPelanggaran->created_at = $request['dtime'];
 			$listPelanggaran->updated_at = now();
-
+			
 			if ($listPelanggaran->save()) {
 				DB::commit();
 				return redirect()->back()->with('success', 'Pelanggaran berhasil dimasukkan !');
