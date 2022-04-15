@@ -110,7 +110,8 @@ class MainController extends Controller
 						$pelanggarannya = array(
 							'pelanggaran' => $plg->pelanggaran,
 							'jenis' => $plg->jenis,
-							'created_at' => $key->created_at
+							'created_at' => $key->created_at,
+							'screenshot' => $key->screenshot
 						);
 						array_push($pelanggarans, $pelanggarannya);
 					}

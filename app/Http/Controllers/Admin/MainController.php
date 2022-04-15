@@ -180,9 +180,13 @@ class MainController extends Controller
 			$listPelanggaran->anggota_id = $request['anggota'];
 			$listPelanggaran->pelanggaran_id = $pelanggaran_id;
 			$listPelanggaran->user_id_inputer = $request['user_id_inputer'];
-			// $screenshot = $request->file('screenshot');
-			// $url = $screenshot->storeAs("mainweb/images/pelanggaran/", "{$listPelanggaran->id}.{$screenshot->extension()}");
-			// $listPelanggaran->screenshot = $url;
+			// $request->file('screenshot');
+			$ext = $request->file('screenshot')->getClientOriginalExtension();
+			$nama = ListPelanggaran::max('id') + 1;
+			$fileName = $nama.".".$ext;
+			$path = $request->file('screenshot')->move('mainweb/images/pelanggaran', $fileName);
+			// $url = $screenshot->storeAs("mainweb/images/pelanggaran", "{$nama}.{$screenshot->extension()}");
+			$listPelanggaran->screenshot = 'mainweb/images/pelanggaran/'. $fileName;
 			$listPelanggaran->keterangan = $request['keterangan'];
 			$listPelanggaran->created_at = $request['dtime'];
 			$listPelanggaran->updated_at = now();
