@@ -7,9 +7,9 @@ use App\History;
 use App\Pos;
 use Illuminate\Http\Request;
 use App\Tim;
+use App\Inventoris;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use App\Inventoris;
 use App\User;
 
 class PenposController extends Controller
@@ -58,7 +58,7 @@ class PenposController extends Controller
             $user->saldo += $request->get('point');
             $user->update();
 
-            return redirect()->route('penpos.monopoly');
+            return redirect()->route('penpos.monopoly')->with('success', 'poin sebesar ' . $request->get('point') . ' berhasil ditambahkan ke tim ' . $tim->nama);
         } catch (\Throwable $th) {
             //error
             return redirect()->route('penpos.monopoly')->with('error', 'Oops, ada error nih! Data point sudah ada! Silahkan update data point daripada menambah data point baru!');
@@ -103,6 +103,7 @@ class PenposController extends Controller
         } else {
             $pos->status = "Available";
         }
+
         $pos->save();
 
         return redirect()->route('penpos.monopoly');
