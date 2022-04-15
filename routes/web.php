@@ -76,4 +76,11 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/quiz/getSoal', 'QuizController@postSoal')->name('quiz.postSoal');
 
 	Route::get('/redeemcode', 'MainController@redeemCode')->name('redeemcode');
+
+	Route::get('/shop/{status?}', 'MainController@bazaar')->name('bazaar');
+	Route::post('/bazaar/jualbeli/submit', 'MainController@bazaar_post')->name('bazaar.post');
+	Route::post('/bazaar/getPrice', 'MainController@bazaar_getPrice')->name('bazaar.getPrice');
+
+	Route::get('/shop_penpos/{status?}', 'Admin\PenposController@bazaar')->name('bazaar');
+	
 });

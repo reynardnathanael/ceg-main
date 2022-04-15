@@ -60,10 +60,15 @@
 			</select>
 		</div>
 		<div class="form-group">
+			<label for="">Bukti Screenshot</label> <br>
+			<input type="file" name="screenshot">
+    	</div>
+		<div class="form-group">
 			<label for="">Keterangan (optional)</label>
 			<input type="text" class="form-control" name="keterangan">
     	</div>
 		<div class="form-group">
+			<input type="hidden" class="form-control" name="user_id_inputer" value="{{Auth::user()->id}}">
 			<button class="btn btn-primary">Submit</button>
 		</div>
 	</form>

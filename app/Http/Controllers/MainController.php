@@ -17,6 +17,10 @@ use App\ListPelanggaran;
 use DB;
 use App\GantiAnggota;
 use App\KodeVideo;
+use App\Barang;
+use App\Inventoris;
+use App\User;
+
 class MainController extends Controller
 {
     // public function test() {
@@ -106,7 +110,8 @@ class MainController extends Controller
 						$pelanggarannya = array(
 							'pelanggaran' => $plg->pelanggaran,
 							'jenis' => $plg->jenis,
-							'created_at' => $key->created_at
+							'created_at' => $key->created_at,
+							'screenshot' => $key->screenshot
 						);
 						array_push($pelanggarans, $pelanggarannya);
 					}
@@ -276,5 +281,95 @@ class MainController extends Controller
 			//return redirect()->back()->with('success', 'Redeem kode video berhasil!', compact('validatorKode'));
 		}
 		
+	}
+
+	public function bazaar($status = 'beli')
+	{
+		
+		if ($status != null && ($status != 'beli' && $status != 'jual')) {
+			return redirect()->back();
+		}
+		$location = 'bazaar';
+		if ($status == 'beli') {
+			$barang = Barang::where('jenis', '<>', 'produk')->get();
+			return view('bazaar', compact('location', 'barang', 'status'));
+		} 
+		 elseif ($status == null) {
+			$history = HistoryBazaar::where('users_id', Auth::user()->id)->orderBy('created_at', 'desc')->get();
+			return view('bazaar', compact('location', 'status', 'history'));
+		}
+	}
+
+	public function bazaar_post(Request $request)
+	{
+		
+		if ($request->status == 'beli') {
+			$total = 0;
+			foreach ($request->arr_id as $key => $value) {
+				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
+					$barang = Barang::find($value);
+					$total += $barang->harga_beli * $request->arr_qty[$key];
+				}
+			}
+			if ($total <= Auth::user()->saldo) {
+				$now = date('H:i:s');
+				
+				foreach ($request->arr_id as $key => $value) {
+					if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0) {
+						$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
+						if ($old != null) {
+							$old->tdk_terpakai += $request->arr_qty[$key];
+							$old->save();
+						} else {
+							$new = new Inventoris;
+							$new->users_id = Auth::user()->id;
+							$new->barang_id = $value;
+							$new->tdk_terpakai = $request->arr_qty[$key];
+							$new->save();
+						}
+						$barang = Barang::find($value);
+					}
+				}
+				$user = User::find(Auth::user()->id);
+				$user->saldo -= $total;
+				$user->save();
+			} else {
+				return redirect()->back()->with('error', 'Saldo sekarang tidak mencukupi ! Total pembelian : ' . number_format($total));
+			}
+			return redirect()->back()->with('success', 'Barang berhasil dibeli ! Cek Inventori sekarang');
+		} else {
+			$total = 0;
+			$now = date('H:i:s');
+			
+			foreach ($request->arr_id as $key => $value) {
+				$old = Inventoris::where('users_id', Auth::user()->id)->where('barang_id', $value)->first();
+				if ($request->arr_qty[$key] != null && $request->arr_qty[$key] > 0 && $request->arr_qty[$key] <= $old->tdk_terpakai) {
+					if ($old != null) {
+						$old->tdk_terpakai -= $request->arr_qty[$key];
+						$old->terpakai += $request->arr_qty[$key];
+						$old->save();
+					}
+					$barang = Barang::find($value);
+					$total += $barang->harga_jual * $request->arr_qty[$key];
+				} else {
+					return redirect()->back()->with('error', 'Gagal jual produk');
+				}
+			}
+			$user = User::find(Auth::user()->id);
+			$user->saldo += $total;
+			$user->save();
+
+			return redirect()->back()->with('success', 'Barang berhasil dijual ! Cek Inventori sekarang');
+		}
+	}
+
+	public function bazaar_getPrice(Request $request)
+	{
+		$barang = Barang::find($request->id);
+		$temp_price = $barang->harga_beli * (int)$request->qty;
+		$price = number_format($temp_price);
+		return response()->json(array(
+			'msg' => $price,
+		), 200);
 	}
 }

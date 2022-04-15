@@ -56,6 +56,7 @@
      <h3 class="timer" style="white-space: nowrap; display:inline-block"> <span class="min"></span>:<span class="sec"></span>
         <br>
         <div style="margin-left: -100px">
+            <button style="background-color:red; color:white" type="button" class="btn btn-light btn-start-restart" onclick="kurangi()">Minus</button>
             <button type="button" class="btn btn-light btn-start-restart" id="timerToggle">Start/Stop</button>
             <button type="button" class="btn btn-light btn-start-restart" id="timerRefresh">Refresh</button>    
         </div>
@@ -70,7 +71,7 @@
         <div id="hati" style="white-space: nowrap; display:inline-block"></div>
         <button id="total" class="btn custom-btn custom-btn-link my-3" 
         style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" disabled></button>
-     </div>
+    </div>
   </div>
   {{-- @if ($load_soal == 'yes') --}}
     <div class="row">
@@ -130,11 +131,21 @@
                     'id' : id,
                 },
                 success: function(data) {
-                    $("#soal-ditampilkan").html(data.soal_sekarang.soal);
+                    
+                    console.log(data.soal_sekarang.id);
+                    if (data.soal_sekarang.id == 3 || data.soal_sekarang.id == 5 || data.soal_sekarang.id == 7 || data.soal_sekarang.id == 8
+                    || data.soal_sekarang.id == 9 || data.soal_sekarang.id == 19 || data.soal_sekarang.id == 20) {
+                        $("#soal-ditampilkan").html(`<center><img src="{{asset("mainweb/images/quizz/` + data.soal_sekarang.id + `.jpeg")}}"></center>`);
+                    }
+                    else {
+                        $("#soal-ditampilkan").html(data.soal_sekarang.soal);
+                    }
+                    
                     let colJawaban = "";
                     let index = 0;
                     let pilihanJawaban = "";
                     kode = id;
+                    let gambar = 21;
                     $.each(data.jawabans, (key, jawaban) => {
                         colJawaban += `<div class="col-md-6">`;
                         colJawaban += `<div id="${jawaban.id}" class="answer container my-3 shadow p-5 "  style="background: #8fe3ae;  border: 2px solid #8fe3ae;border-radius: 100px;" onclick="answerQuestion('${jawaban.id}', '${data.jawaban_benar.id}')">`;
@@ -142,7 +153,13 @@
                         if (index==1) pilihanJawaban = "B";
                         if (index==2) pilihanJawaban = "C";
                         if (index==3) pilihanJawaban = "D";
-                        colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        if (data.soal_sekarang.id == 19) {
+                            colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. <img style="padding-left:50px; max-height:200px" src="{{asset("mainweb/images/quizz/` + gambar + `.jpg")}}"></h5>`;
+                            gambar += 1;
+                        }
+                        else {
+                            colJawaban += `<h5 style="padding: 10px 25px;">` + pilihanJawaban + `. ${jawaban.jawaban}</h5>`;
+                        }
                         colJawaban += `</div>`;
                         colJawaban += `</div>`;
                         index++;
@@ -225,49 +242,63 @@
            
         });
         var n = 3;
+
+        function kurangi (){
+            n-=1
+            var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
+            var awal = ''
+            for (i = 0; i < n; ++i) {
+                awal += b
+            }
+            $("#hati").html(awal);
+            if(n==0)
+            {
+                alert("Game Over!");
+            }
+        }
         
         function answerQuestion (option, RightAnswer){
             if(option == RightAnswer){
                 $("#" + option).css('background', 'green');
                 if (kode==1 || kode==11 || kode==21)
                 {
-                    jumlah+=50;
+                    jumlah+=20;
                 }
                 if (kode==2 || kode==12 || kode==22)
                 {
-                    jumlah+=75;
+                    jumlah+=40;
                 }
                 if (kode==3 || kode==13 || kode==23)
                 {
-                    jumlah+=100;
+                    jumlah+=60;
                 }
                 if (kode==4 || kode==14 || kode==24)
                 {
-                    jumlah+=125;
+                    jumlah+=80;
                 }
                 if (kode==5 || kode==15 || kode==25)
                 {
-                    jumlah+=150;
+                    jumlah+=100;
                 }
                 if (kode==6 || kode==16 || kode==26)
                 {
-                    jumlah+=175;
+                    jumlah+=120;
                 }
                 if (kode==7 || kode==17 || kode==27)
                 {
-                    jumlah+=200;
+                    jumlah+=140;
                 }
                 if (kode==8 || kode==18 || kode==28)
                 {
-                    jumlah+=225;
+                    jumlah+=160;
                 }
                 if (kode==9 || kode==19 || kode==29)
                 {
-                    jumlah+=250;
+                    jumlah+=180;
                 }
                 if (kode==10 || kode==20 || kode==30)
                 {
-                    jumlah+=300;
+                    jumlah+=200;
                 }
                 $("#total").html(jumlah);
             }else{
