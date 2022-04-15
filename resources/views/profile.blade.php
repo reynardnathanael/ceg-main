@@ -205,20 +205,46 @@
 		<div class="row d-flex align-items-center justify-content-center">
 			<div class="col-10 mt-2 text-center">
 				<h5>History Pelanggaran</h5>
-				<table class="table table-sm text-center text-white">
+				<table class="table table-sm text-center">
 					<tr>
 						<th>No.</th>
 						<th>Pelanggaran</th>
 						<th>Jenis</th>
 						<th>Waktu</th>
+						<th>Bukti</th>
 					</tr>
-					@if(count($pelanggarans)>1)
+					@if(count($pelanggarans)>=1)
 					@for($i=0; $i<=count($pelanggarans)-1; $i++)
 					<tr>
 						<td>{{$i+1}}</td>
 						<td>{{$pelanggarans[$i]['pelanggaran']}}</td>
 						<td>{{ucfirst($pelanggarans[$i]['jenis'])}}</td>
 						<td>{{date('d-m-Y H:i:s', strtotime($pelanggarans[$i]['created_at']))}}</td>
+						<td>
+							<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+								Bukti Pelanggaran
+							</button>
+							<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-dialog-centered modal-xl">
+							<div class="modal-content">
+								<div class="modal-header">
+								<h5 class="modal-title" id="exampleModalLabel">Bukti Pelanggaran</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+								</div>
+								<div class="modal-body">
+									<img src="{{$pelanggarans[$i]['screenshot']}}" class="img-responsive" style="max-height:470px;">
+								</div>
+								<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+								</div>
+							</div>
+							</div>
+							</div>
+						</td>
+						
+						{{-- <td><img src="{{$pelanggarans[$i]['screenshot']}}"></td> --}}
 					</tr>
 					@endfor
 					@else
