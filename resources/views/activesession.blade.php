@@ -12,32 +12,12 @@ CEG 2022 - Active Session
 @endsection
 
 @section('content')
-<br><br><br>
-@if (session('success'))
-		<div class="col-12">
-			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				{{session('success')}}
-				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
-			</div>
-		</div>
-	@elseif(session('error'))
-		<div class="col-12">
-			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				{{session('error')}}
-				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
-			</div>
-		</div>
-	@endif
 	<div id="sesi">
 		{{-- Ini kondisi untuk Absensi --}}
 		@if($sessions->tipe == 'absen')
 			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
 				<div class="container-fluid text-center"> 
-					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2021</h3> --}}
+					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2022</h3> --}}
 					<p class="lead faq-text">ABSENSI</p>
 					@if ($sessions->keterangan == "TM")
 						@php
@@ -91,7 +71,7 @@ CEG 2022 - Active Session
 					</p>
 					@endif --}}
 					<p class="lead py-4">
-						Selamat Datang Peserta CEG 2021.
+						Selamat Datang Peserta CEG 2022.
 					</p>
 				</div>
 			</header>
@@ -101,7 +81,7 @@ CEG 2022 - Active Session
 		@if($sessions->tipe == "kuesioner")
 			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
 				<div class="container-fluid text-center"> 
-					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2021</h3> --}}
+					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2022</h3> --}}
 					<p class="lead faq-text">KUESIONER</p>
 					@if($sessions->keterangan == "TM")
 					    @php
@@ -134,7 +114,7 @@ CEG 2022 - Active Session
 					</p>
 					<p class="lead py-4">
 						<b>Kuesioner WAJIB diisi oleh SELURUH PESERTA DALAM TIM (Ketua & Anggota)</b><br>
-						Terima Kasih Peserta CEG 2021.
+						Terima Kasih Peserta CEG 2022.
 					</p>
 				</div>
 			</header>
@@ -144,7 +124,7 @@ CEG 2022 - Active Session
 		@if($sessions->tipe == "acara")
 			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
 				<div class="container-fluid text-center"> 
-					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2021</h3> --}}
+					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2022</h3> --}}
 					@php
 						$arr_judul = str_split(strtoupper($sessions->kegiatan));
 					@endphp
@@ -180,7 +160,7 @@ CEG 2022 - Active Session
 			<div class="xop-section">
 				<div class="linkgambes">
 					<div class="container-fluid text-center"> 
-						{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2021</h3> --}}
+						{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2022</h3> --}}
 						@php
 							$arr_judul = str_split("SURVIVAL ISLAND");
 						@endphp
@@ -329,44 +309,9 @@ CEG 2022 - Active Session
 						<span style="--i:6;">2</span>
 						<span style="--i:7;">2</span>
 					</div>
-					<p class="lead pb-4 textket">Tidak ada sesi berlangsung!</p>
-
-					<form action="redeemcode">
-						@csrf
-						<h2>Input Kode : </h2>
-						<input type="text" name="kode_video">
-						<button type="submit">Submit</button>
-					</form>
-					@if ($validatorKode != null)
-					<a target="blank" rel="noopener" href="{{$validatorKode->link}}">Klik untuk mendapat video!</a>
-					@else
-					<h2>kode tidak valid</h2>
-					@endif
-					
-					
+					<p class="lead pb-4 textket">Tidak Ada Sesi Berlangsung</p>
 				    {{-- <h4>Registrasi Day 3 akan dimulai pukul <span class='text-white'>08.00 WIB</span>, mohon <i>refresh page</i> ini pada jam tersebut. </h4><br>
-					<h4>Pada halaman <span class="text-white">"Pengumuman"</span> terdapat link Form Kendala yang dapat diisi peserta jika mengalami kendala teknis selama acara CEG 2021 hari ini. Mohon memperhatikan syarat dan ketentuan yang diminta.</h4> --}}
-				</div>
-			</header>
-		@endif
-
-		@if($sessions->tipe == "simul")
-			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
-				<div class="container-fluid text-center"> 
-					<div class="wavsemifinal">
-						<span style="--i:1;">C</span>
-						<span style="--i:2;">E</span>
-						<span style="--i:3;">G</span>
-						<span style="--i:4;">2</span>
-						<span style="--i:5;">0</span>
-						<span style="--i:6;">2</span>
-						<span style="--i:7;">2</span>
-					</div>
-					<p class="lead pb-4 textket">Sesi Simulasi</p>
-					<p class="lead pb-4 textket">Link GForm : <a href="https://tinyurl.com/BabakPraktikumCEG2022" target="_blank" rel="noopener noreferrer">Klik Disini</a></p>
-					<p class="lead pb-4 textket">Modul : <a href="https://drive.google.com/file/d/1JLzO3oEBY10_HncwB-BRsAjtfMhpdFUD/view?usp=sharing" target="_blank" rel="noopener noreferrer">Klik Disini</a></p>
-				    {{-- <h4>Registrasi Day 3 akan dimulai pukul <span class='text-white'>08.00 WIB</span>, mohon <i>refresh page</i> ini pada jam tersebut. </h4><br>
-					<h4>Pada halaman <span class="text-white">"Pengumuman"</span> terdapat link Form Kendala yang dapat diisi peserta jika mengalami kendala teknis selama acara CEG 2021 hari ini. Mohon memperhatikan syarat dan ketentuan yang diminta.</h4> --}}
+					<h4>Pada halaman <span class="text-white">"Pengumuman"</span> terdapat link Form Kendala yang dapat diisi peserta jika mengalami kendala teknis selama acara CEG 2022 hari ini. Mohon memperhatikan syarat dan ketentuan yang diminta.</h4> --}}
 				</div>
 			</header>
 		@endif
@@ -375,7 +320,7 @@ CEG 2022 - Active Session
 		@if($sessions->tipe == "semifinal")
 			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
 				<div class="container-fluid text-center"> 
-					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2021</h3> --}}
+					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2022</h3> --}}
 					@php
 						$arr_judul = str_split("SESI PRAKTIKUM");
 					@endphp
@@ -475,7 +420,7 @@ CEG 2022 - Active Session
 						<div class="row">
 							<div class="col-4">
 								<div class="my-4 custom-num">1</div>
-								<h5 class="text-white">Klik tombol <font style="color:yellow">"Website Factory Rush"</font> untuk mengakses website babak Final CEG 2021.</h5>
+								<h5 class="text-white">Klik tombol <font style="color:yellow">"Website Factory Rush"</font> untuk mengakses website babak Final CEG 2022.</h5>
 							</div>
 							<div class="col-4">
 								<div class="my-4 custom-num">2</div>
@@ -483,7 +428,7 @@ CEG 2022 - Active Session
 							</div>
 							<div class="col-4">
 								<div class="my-4 custom-num">3</div>
-								<h5 class="text-white">Akses website babak Final CEG 2021 <font style="color:yellow">hanya  boleh dilakukan oleh 1 orang</font>.</h5>
+								<h5 class="text-white">Akses website babak Final CEG 2022 <font style="color:yellow">hanya  boleh dilakukan oleh 1 orang</font>.</h5>
 							</div>
 						</div>
 					</div>
@@ -503,7 +448,7 @@ CEG 2022 - Active Session
 		@if($sessions->tipe == "ishoma")
 			<header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
 				<div class="container-fluid text-center"> 
-					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2021</h3> --}}
+					{{-- <h3 id="cnd" class="h1-responsive font-weight-bold wow fadeInLeft" >CEG 2022</h3> --}}
 					@php
 						$arr_judul = str_split("ISHOMA");
 					@endphp

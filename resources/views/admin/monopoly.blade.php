@@ -71,7 +71,7 @@
             </form>
         </div>
 
-        <div class="col-sm"><h2><label for="">Add Point Double</label></h2>
+        <div class="col-sm"><h2><label for="">Add Point Battle</label></h2>
             <form action="{{route('penpos.addpoint')}}" method="post">
                 @csrf
                 <h5><label for="">Pilih Tim</label></h5>
@@ -104,7 +104,8 @@
             </form>
         </div>
         
-        <div class="col-sm">@if($array['history']==null)
+        
+        <div class="col-sm">
             <h2><label for="">Landmark</label></h2>
             <form action="{{route('penpos.addlandmark')}}" method="post">
                 @csrf
@@ -117,12 +118,48 @@
                 <input type="hidden" name="idpos" value="{{Auth::user()->idposes}}">
                 <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" type="submit">Submit</button>
             </form>
-            @endif
-        
+           
+            <div class="row">
+                <div class="col-sm"></div>
+                <div class="col-sm"><h2><label for="">Add Point Gamebes</label></h2>
+                <form action="{{route('penpos.addpoint')}}" method="post">
+                    @csrf
+                    <h5><label for="">Pilih Tim</label></h5>
+                    <select name="idtim" id="">
+                        @foreach ($data as $d)
+                            <option value="{{ $d->id }}">{{$d->nama}}</option>
+                        @endforeach
+                    </select>
+                    @if ($array['pos'])
+                    @php
+                        $pos = $array['pos'];
+                    @endphp
+                        <select name="idpos" id="">
+                        @foreach ($pos as $p)
+                            <option value="{{ $p->id }}">{{$p->nama}}</option>
+                        @endforeach
+                    </select>
+                    @else
+                    <input type="hidden" name="idpos" value="{{Auth::user()->idposes}}">
+                    @endif
+                    
+                    <label for="">point</label> 
+                    <input type="text" name="point">
+                    <br>
+                    <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" type="submit">Submit</button>
+                </form>
+                <div class="col-sm"></div>
+            </div>
+            </div>
+        </div>
+            
             @if ($array['history'] != null)
                 @php
                     $history = $array['history'];
                 @endphp
+                <div class="row">
+                    <div class="col-sm"></div>
+                    <div class="col-sm">
                 <table class="table table-bordered">
                     <tr>
                         <td>Nama Tim</td>
@@ -131,7 +168,7 @@
                         <td>Aksi</td>
                     </tr>
                     
-                       
+                    
                         @foreach ($history as $h)
                         <form action="{{route('penpos.changepoint')}}" method="post">
                         @csrf
@@ -147,8 +184,12 @@
                         @endforeach
                     
                 </table>
+                </div>
+                <div class="col-sm"></div>
+                </div>
             @endif</div>
-    </div>
+            
+        
     
     <br>
     <br>
