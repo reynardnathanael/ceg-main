@@ -10,6 +10,8 @@ use App\Tim;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Inventoris;
+use App\User;
+
 class PenposController extends Controller
 {
     public function index()
@@ -44,20 +46,23 @@ class PenposController extends Controller
     public function addpoint(Request $request)
     {
         try {
-        $this->authorize('PintuPenpos');
-        $history = new History();
-        $history->tim_id = $request->get('idtim');
-        $history->poses_id = $request->get('idpos');
-        $history->points = $request->get('point');
-        $history->save();
-        return redirect()->route('penpos.monopoly');
+            $this->authorize('PintuPenpos');
+            $history = new History();
+            $history->tim_id = $request->get('idtim');
+            $history->poses_id = $request->get('idpos');
+            $history->points = $request->get('point');
+            $history->save();
+
+            $tim = Tim::find($request->get('idtim'));
+            $user = User::find($tim->users_id);
+            $user->saldo += $request->get('point');
+            $user->update();
+
+            return redirect()->route('penpos.monopoly');
         } catch (\Throwable $th) {
             //error
             return redirect()->route('penpos.monopoly')->with('error', 'Oops, ada error nih! Data point sudah ada! Silahkan update data point daripada menambah data point baru!');
         }
-        
-
-        
     }
 
     public function changepoint(Request $request)
@@ -91,15 +96,11 @@ class PenposController extends Controller
         $this->authorize('PintuPenpos');
         $pos = Pos::where('id', $request->get('idpos'))->first();
         $status = $pos->status;
-        if ($status == 'Available')
-        {
+        if ($status == 'Available') {
             $pos->status = "Unavailable";
-        }
-            
-        else if($status == 'Unavailable'){
+        } else if ($status == 'Unavailable') {
             $pos->status = "Waiting";
-        }
-        else{
+        } else {
             $pos->status = "Available";
         }
         $pos->save();
@@ -115,11 +116,10 @@ class PenposController extends Controller
     }
 
     public function bazaar($status = null)
-	{
-		if ($status == null) {
-			$invent = Inventoris::all();
-			return view('admin.bazaar', compact('invent'));
-	    
+    {
+        if ($status == null) {
+            $invent = Inventoris::all();
+            return view('admin.bazaar', compact('invent'));
         }
     }
 }
