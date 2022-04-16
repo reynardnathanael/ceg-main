@@ -59,6 +59,8 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/penpos/addlandmark', 'Admin\PenposController@addlandmark')->name('penpos.addlandmark');
 	Route::post('/penpos/updatestatus', 'Admin\PenposController@updatestatus')->name('penpos.updatestatus');
 	Route::post('/penpos/changepoint', 'Admin\PenposController@changepoint')->name('penpos.changepoint');
+	Route::get('/penpos/detailtim','Admin\PenposController@detailTim')->name('penpos.detailtim');
+	Route::post('/penpos/selecttim','Admin\PenposController@selectTim')->name('penpos.selecttim');
 
 	Route::get('/announcement', 'MainController@announcement_page')->name('announcement');
 	Route::get('/profile', 'MainController@profile_page')->name('profile');

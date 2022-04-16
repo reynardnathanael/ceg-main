@@ -10,6 +10,8 @@ use App\Tim;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Inventoris;
+use App\User;
+
 class PenposController extends Controller
 {
     public function index()
@@ -121,5 +123,25 @@ class PenposController extends Controller
 			return view('admin.bazaar', compact('invent'));
 	    
         }
+    }
+
+    public function detailTim()
+    {
+        $this->authorize('PintuPenpos');
+        $users = User::where('role','peserta')->get();
+        $user = User::where('role','peserta')->first();
+        $firstTim = Tim::where('users_id',$user->id)->first();
+        $inventory = Inventoris::where('users_id',$firstTim->user->id)->get();
+        return view('admin.detailTim',compact('users','inventory','user'));
+    }
+    public function selectTim(Request $request)
+    {
+        $this->authorize('PintuPenpos');
+        $tim = Tim::where('id',$request->id)->first();
+        $inventory = Inventoris::where('users_id',$tim->user->id)->get();
+        $user = $tim->user;
+        return response()->json(
+            view('admin.detailTableTim',compact('inventory','user'))->render(),200
+        );
     }
 }
