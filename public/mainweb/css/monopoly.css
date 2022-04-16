@@ -38,7 +38,7 @@ body {
 }
 
 .kotak-monopoli {
-    border: .5px solid#33ad6d;
+    border: .5px solid #33ad6d;
     height: 100px;
     position: relative;
     border-radius: 15px;
@@ -88,3 +88,4 @@ body {
     background-size: contain;
     background-repeat: no-repeat;
 }
+
