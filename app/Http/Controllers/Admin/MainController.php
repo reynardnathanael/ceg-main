@@ -277,4 +277,9 @@ class MainController extends Controller
 	{
 		$this->authorize('');
 	}
+
+	public function showRekapPoin(){
+		$rekap = User::orderBy('saldo', 'desc')->get();
+		return view('admin.rekapPoin', compact('rekap'));
+	}
 }

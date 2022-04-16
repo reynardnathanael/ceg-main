@@ -85,4 +85,5 @@ Route::middleware(['auth'])->group(function () {
 
 	Route::get('/shop_penpos/{status?}', 'Admin\PenposController@bazaar')->name('bazaar');
 	
+	Route::get('/acara/rekap', 'Admin\MainController@showRekapPoin')->name('acara.rekap');
 });

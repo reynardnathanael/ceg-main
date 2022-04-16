@@ -161,6 +161,9 @@
                 <li class="nav-item">
                     <a href="{{url('/quiz')}}" class="nav-link"><span data-hover="Gamebes">Gamebes</span></a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{url('/acara/rekap')}}" class="nav-link"><span data-hover="Rekap Poin">Rekap Poin</span></a>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link"
                         onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
@@ -180,6 +183,7 @@
                 <li class="nav-item">
                     <a href="{{url('/penpos/monopoly')}}" class="nav-link"><span data-hover="Penpos">Penpos</span></a>
                 </li>
+                
                 <li class="nav-item dropdown">
                     <a class="nav-link"
                         onclick="event.preventDefault();  document.getElementById('logout-form').submit();">
@@ -206,11 +210,9 @@
                 <li class="nav-item">
                     <a href="{{url('/monopoly')}}" class="nav-link"><span data-hover="Monopoly">Monopoly</span></a>
                 </li>
+                
                 <li class="nav-item">
-                    <a href="{{url('/shop_penpos')}}" class="nav-link"><span data-hover="Shop">Shop</span></a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{route('penpos.detailtim')}}" class="nav-link"><span data-hover="Detail">Team
+                    <a href="{{route('penpos.detailtim')}}" class="nav-link"><span data-hover="Team Detail">Team
                             Detail</span></a>
                 </li>
                 <li class="nav-item dropdown">
