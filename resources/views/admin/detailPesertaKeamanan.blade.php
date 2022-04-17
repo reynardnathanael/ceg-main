@@ -10,6 +10,7 @@ $berat = 0;
 			<th>Jenis Pelanggaran</th>
 			<th>Tipe</th>
 			<th>Waktu</th>
+			<th>Bukti</th>
 		</tr>
 	</thead>
 	<tbody>
@@ -19,6 +20,7 @@ $berat = 0;
 				<td > {{$dp->pelanggaran->pelanggaran}} </td>
 				<td > {{$dp->pelanggaran->jenis}} </td>
 				<td > {{$dp->created_at}} </td>
+				<td > <img src="{{url('').('/').$dp->screenshot}}" style='max-height:320px'> </td>
 			</tr>
 			@if($dp->pelanggaran->jenis == 'ringan')
 			<?php 
