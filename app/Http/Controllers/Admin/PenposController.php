@@ -65,7 +65,7 @@ class PenposController extends Controller
             $history->save();
             $user->update();
 
-            return redirect()->route('penpos.monopoly')->with('success', $request->get('tipe') . ' sebesar ' . $request->get('point') . ' berhasil ditambahkan ke tim ' . $tim->nama);
+            return redirect()->route('penpos.monopoly')->with('success', $request->get('tipe') . ' sebesar ' . (($request->get('point')) ? $request->get('point') : $request->get('saldo')) . ' berhasil ditambahkan ke tim ' . $tim->nama);
         } catch (\Throwable $th) {
             //error
             return redirect()->route('penpos.monopoly')->with('error', 'Oops, ada error nih! Data point sudah ada! Silahkan update data point daripada menambah data point baru!');
