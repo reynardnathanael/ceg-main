@@ -126,6 +126,7 @@
             <h2><label for="">Add Point Gamebes</label></h2>
             <form action="{{route('penpos.addpoint')}}" method="post">
                 @csrf
+                <input type="hidden" name="tipe" value="point">
                 <h5><label for="">Pilih Tim</label></h5>
                 <select name="idtim" id="" class="mySelect">
                     @foreach ($data as $d)
@@ -146,7 +147,38 @@
                 @endif
                 
                 <label for="">point</label> 
-                <input type="text" name="point" class="mySelect mt-2" placeholder="Input Poin">
+                <input type="text" name="point" class="mySelect mt-2" placeholder="Input Point">
+                <br>
+                <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" type="submit">Submit</button>
+            </form>
+        </div>
+
+        <div class="col-sm-12 mb-3">
+            <h2><label for="">Add Saldo Gamebes</label></h2>
+            <form action="{{route('penpos.addpoint')}}" method="post">
+                @csrf
+                <input type="hidden" name="tipe" value="saldo">
+                <h5><label for="">Pilih Tim</label></h5>
+                <select name="idtim" id="" class="mySelect">
+                    @foreach ($data as $d)
+                        <option value="{{ $d->id }}">{{$d->nama}}</option>
+                    @endforeach
+                </select>
+                @if ($array['pos'])
+                @php
+                    $pos = $array['pos'];
+                @endphp
+                    <select name="idpos" id="" class="mySelect">
+                    @foreach ($pos as $p)
+                        <option value="{{ $p->id }}">{{$p->nama}}</option>
+                    @endforeach
+                </select>
+                @else
+                <input type="hidden" name="idpos" value="{{Auth::user()->idposes}}">
+                @endif
+                
+                <label for="">Saldo</label> 
+                <input type="text" name="saldo" class="mySelect mt-2" placeholder="Input Saldo">
                 <br>
                 <button class="btn custom-btn custom-btn-link my-3"  style="text-align: right; display:inline-block; font-size:24px; background: #b8ffc9; border-color:#01934c" type="submit">Submit</button>
             </form>

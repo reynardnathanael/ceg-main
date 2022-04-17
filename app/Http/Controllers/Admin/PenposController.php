@@ -50,15 +50,22 @@ class PenposController extends Controller
             $history = new History();
             $history->tim_id = $request->get('idtim');
             $history->poses_id = $request->get('idpos');
-            $history->points = $request->get('point');
-            $history->save();
 
             $tim = Tim::find($request->get('idtim'));
             $user = User::find($tim->users_id);
-            $user->saldo += $request->get('point');
+
+            if ($request->get('tipe') == "point") {
+                $user->point += $request->get('point');
+                $history->points = $request->get('point');
+            } elseif ($request->get('tipe') == "saldo") {
+                $user->saldo += $request->get('saldo');
+                $history->points = $request->get('saldo');
+            }
+
+            $history->save();
             $user->update();
 
-            return redirect()->route('penpos.monopoly')->with('success', 'poin sebesar ' . $request->get('point') . ' berhasil ditambahkan ke tim ' . $tim->nama);
+            return redirect()->route('penpos.monopoly')->with('success', $request->get('tipe') . ' sebesar ' . $request->get('point') . ' berhasil ditambahkan ke tim ' . $tim->nama);
         } catch (\Throwable $th) {
             //error
             return redirect()->route('penpos.monopoly')->with('error', 'Oops, ada error nih! Data point sudah ada! Silahkan update data point daripada menambah data point baru!');
@@ -127,20 +134,21 @@ class PenposController extends Controller
     public function detailTim()
     {
         $this->authorize('PintuPenpos');
-        $users = User::where('role','peserta')->get();
-        $user = User::where('role','peserta')->first();
-        $firstTim = Tim::where('users_id',$user->id)->first();
-        $inventory = Inventoris::where('users_id',$firstTim->user->id)->get();
-        return view('admin.detailTim',compact('users','inventory','user'));
+        $users = User::where('role', 'peserta')->get();
+        $user = User::where('role', 'peserta')->first();
+        $firstTim = Tim::where('users_id', $user->id)->first();
+        $inventory = Inventoris::where('users_id', $firstTim->user->id)->get();
+        return view('admin.detailTim', compact('users', 'inventory', 'user'));
     }
     public function selectTim(Request $request)
     {
         $this->authorize('PintuPenpos');
-        $tim = Tim::where('id',$request->id)->first();
-        $inventory = Inventoris::where('users_id',$tim->user->id)->get();
+        $tim = Tim::where('id', $request->id)->first();
+        $inventory = Inventoris::where('users_id', $tim->user->id)->get();
         $user = $tim->user;
         return response()->json(
-            view('admin.detailTableTim',compact('inventory','user'))->render(),200
+            view('admin.detailTableTim', compact('inventory', 'user'))->render(),
+            200
         );
     }
 }
