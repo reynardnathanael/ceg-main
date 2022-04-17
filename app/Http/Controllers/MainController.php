@@ -108,6 +108,7 @@ class MainController extends Controller
 				foreach ($daftarPelanggaran as $plg) {
 					if ($key->pelanggaran_id == $plg->id) {
 						$pelanggarannya = array(
+							'id' => $plg->id,
 							'pelanggaran' => $plg->pelanggaran,
 							'jenis' => $plg->jenis,
 							'created_at' => $key->created_at,

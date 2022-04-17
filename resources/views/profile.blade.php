@@ -221,27 +221,10 @@
 						<td>{{ucfirst($pelanggarans[$i]['jenis'])}}</td>
 						<td>{{date('d-m-Y H:i:s', strtotime($pelanggarans[$i]['created_at']))}}</td>
 						<td>
-							<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+							<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalBukti{{$pelanggarans[$i]['id']}}">
 								Bukti Pelanggaran
 							</button>
-							<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-							<div class="modal-dialog modal-dialog-centered modal-xl">
-							<div class="modal-content">
-								<div class="modal-header">
-								<h5 class="modal-title" id="exampleModalLabel">Bukti Pelanggaran</h5>
-								<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-									<span aria-hidden="true">&times;</span>
-								</button>
-								</div>
-								<div class="modal-body">
-									<img src="{{$pelanggarans[$i]['screenshot']}}" class="img-responsive" style="max-height:470px;">
-								</div>
-								<div class="modal-footer">
-								<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-								</div>
-							</div>
-							</div>
-							</div>
+							
 						</td>
 						
 						{{-- <td><img src="{{$pelanggarans[$i]['screenshot']}}"></td> --}}
@@ -334,4 +317,28 @@
 		</div>
 	</div>
 </div>
+
+@if(count($pelanggarans)>=1)
+	@for($i=0; $i<=count($pelanggarans)-1; $i++)
+	<div class="modal fade" id="modalBukti{{$pelanggarans[$i]['id']}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+			<h5 class="modal-title" id="exampleModalLabel">Bukti Pelanggaran</h5>
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+				<span aria-hidden="true">&times;</span>
+			</button>
+			</div>
+			<div class="modal-body">
+				<img src="{{$pelanggarans[$i]['screenshot']}}" class="img-responsive" style="max-height:470px;">
+			</div>
+			<div class="modal-footer">
+			<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+			</div>
+		</div>
+		</div>
+		</div>
+	@endfor
+@endif
+
 @endsection
