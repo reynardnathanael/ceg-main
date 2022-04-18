@@ -122,7 +122,7 @@
             </form>
         </div>
 
-        <div class="col-sm-12 mb-3">
+        <div class="col-sm-6 mb-3">
             <h2><label for="">Add Point Gamebes</label></h2>
             <form action="{{route('penpos.addpoint')}}" method="post">
                 @csrf
@@ -158,7 +158,7 @@
             </form>
         </div>
 
-        <div class="col-sm-12 mb-3">
+        <div class="col-sm-6 mb-3">
             <h2><label for="">Add Saldo Gamebes</label></h2>
             <form action="{{route('penpos.addpoint')}}" method="post">
                 @csrf

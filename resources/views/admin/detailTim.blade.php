@@ -4,11 +4,45 @@
 CEG 2022 - Detail Tim
 @endsection
 
+@section('style')
+<style>
+    .selTim {
+        color: #01934c;
+        font-size: 1.8em;
+        font-weight: bold
+    }
+
+    .myComboBox {
+        display: inline-block;
+        background-color: transparent;
+        color: #01934c;
+        font-weight: bold;
+        border: 1px solid #01934c;
+    }
+
+	.shopTable {
+		color: #01934c;
+	}
+
+	.shopTable thead {
+		font-size: 1.2em;
+	}
+
+	.shopTable thead {
+		border-bottom: 3px solid #01934c;
+	}
+
+	.shopTable tr {
+		height: 45px;
+	}
+</style>
+@endsection
+
 @section('content')
 <div class="container">
-    <div class="form-group">
-        <label for="selTim">Select Tim:</label>
-        <select class="form-control" id="selTim">
+    <div class="form-group" style="margin-top: 80px;">
+        <label for="selTim" class="selTim">Select Tim:</label>
+        <select class="form-control myComboBox" id="selTim">
            
             @foreach ($users as $usr)
             <option value="{{ $usr->tim->id }}" name="comboBoxTim">{{ $usr->tim->nama}}</option>
@@ -17,7 +51,7 @@ CEG 2022 - Detail Tim
     </div>
 
     <div>
-        <table class="table table-bordered">
+        <table class="table table-bordered shopTable">
             <thead>
                 <tr>
                     <th>Nama Barang</th>

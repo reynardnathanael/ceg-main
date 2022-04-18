@@ -247,7 +247,7 @@
 
         function kurangi (){
             n-=1
-            var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
+            var b = '<h1 style="white-space: nowrap; display: inline-block; color: red;">&hearts;&nbsp;&nbsp;</h1>'
             var awal = ''
             for (i = 0; i < n; ++i) {
                 awal += b
@@ -307,7 +307,7 @@
             }else{
                 $("#" + option).css('background', 'red');
                 n-=1
-                var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
+                var b = '<h1 style="white-space: nowrap; display: inline-block; color: red;">&hearts;&nbsp;&nbsp;</h1>'
                 var awal = ''
                 for (i = 0; i < n; ++i) {
                     awal += b
@@ -320,7 +320,7 @@
             }
         }
 
-        var b = '<h1 style="white-space: nowrap; display: inline-block">&hearts;&nbsp;&nbsp;</h1>'
+        var b = '<h1 style="white-space: nowrap; display: inline-block; color: red;">&hearts;&nbsp;&nbsp;</h1>'
         var awal = ''
         for (i = 0; i < n; ++i) {
             awal += b

@@ -1,5 +1,5 @@
 <nav id="navbar-main" class="navbar navbar-expand-sm navbar-light shadow" style="background-color:#b8ffc9; border:none">
-    <div class="container">
+    <div class="container-fluid">
         <div>
             <a href="{{url('/')}}"><img style="max-height: 60px; margin-right:10px"
                     src="{{asset("mainweb/images/logo/ubaya_color.png")}}"></a>

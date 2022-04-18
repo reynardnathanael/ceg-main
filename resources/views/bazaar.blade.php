@@ -5,21 +5,89 @@
 	.btn-bazaar{
 		font-size: 3em;
 		font-weight: bold;
-		color: #231f1e !important;
-		background-color: #3ffbbe;
+		color: #dcffe4 !important;
+		background-color: #01934c;
 		width: 200px;
 		border-radius: 50px;
+		box-shadow: 5px 5px 5px rgba(0, 0, 0, .2)
 	}
 	.btn-bazaar:hover{
-		color: #3ffbbe !important;
-		background-color: #231f1e;
+		color: #01934c !important;
+		background-color: #b8ffc9;
 	}
+
+	.myChkBox {
+		display: inline-block;
+		width: 25px;
+		height: 25px;
+	}
+
+	.shopTable {
+		color: #01934c;
+	}
+
+	.shopTable thead {
+		font-size: 1.2em;
+	}
+
+	.shopTable thead {
+		border-bottom: 3px solid #01934c;
+	}
+
+	.shopTable tr {
+		height: 45px;
+	}
+
+	.keterangan td , .keterangan th {
+		border-left: 1px solid #01934c;
+	}
+	
 </style>
 @endsection
 
 @section('content')
 <br><br><br><br>
 {{-- Alert Section --}}
+<div class="container">
+
+	<div class="row">
+		<div class="col-12">
+			<table class="shopTable keterangan" 
+					style="width: 80%; margin: 0px auto 100px; background-color:#b8ffc9; 
+							border: 1px solid #01934c;  text-align:center;">
+				<thead>
+					<tr>
+						<th>Snakes</th>
+						<th>Ledder</th>
+						<th>Special Items</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Sanca (-2 steps) → 140</td>
+						<td>Wood (+2 steps) → 20</td>
+						<td>Shield → 350</td>
+					</tr>
+					<tr>
+						<td>Viper (-3 steps) → 180</td>
+						<td>Bronze (+5 steps) → 100</td>
+						<td>Booster → 350</td>
+					</tr>
+					<tr>
+						<td>Mamba(-4 steps) →220</td>
+						<td>Silver (+8 steps) → 160</td>
+						<td></td>
+					</tr>
+					<tr>
+						<td>Cobra (-5 steps) → 260</td>
+						<td>Gold (+10 steps) → 200</td>
+						<td></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
 @if (session('success'))
 	<div class="col-12">
 		<div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -53,7 +121,7 @@
 			<h3>- History Bazaar -</h3>
 		</div>
 		<div class="col-12">
-			<table class="table table-sm" id="myTable">
+			<table class="table table-sm shopTable" id="myTable">
 				<thead>
 					<tr>
 						<th>No.</th>
@@ -88,7 +156,7 @@
 		</div>
 	</div>
 @elseif ($status == 'beli')
-	Total point: {{Auth::user()->point}}
+	<h3>Total point: {{Auth::user()->point}}</h3>
 	@php
 		$arr_hist = array();
 	@endphp
@@ -102,7 +170,7 @@
 		<input type="hidden" name="status" value="beli">
 		<div class="row">
 			<div class="col">
-				<table class="table table-sm">
+				<table class="table table-sm shopTable">
 					<thead>
 						<tr>
 							<th>Nama Item</th>
@@ -118,12 +186,12 @@
 									<tr>
 										<td>{{$item->nama}}</td>
 										<td>{{number_format($item->harga_beli)}}</td>
-										<td>
+										<td style="text-align: center;">
 											{{-- <input type="hidden" name="arr_id[]" value="{{$item->id}}"> --}}
 											{{-- <input type="number" class="form-control input_qty" id_barang="{{$item->id}}" name="arr_qty[]" min="1"> --}}
 											
 											@if(!in_array($item->id, $arr_hist))
-												<input type="checkbox" name="arr_id[]" value="{{$item->id}}">
+												<input type="checkbox" class="myChkBox" name="arr_id[]" value="{{$item->id}}">
 											@endif
 
 										</td>
@@ -182,7 +250,7 @@
 		<input type="hidden" name="status" value="jual">
 		<div class="row">
 			<div class="col">
-				<table class="table table-sm">
+				<table class="table table-sm shopTable">
 					<thead>
 						<tr>
 							<th>Nama Produk</th>
@@ -225,6 +293,7 @@
 	</form>
 @endif
 @endsection
+</div>
 
 @section('script')
 <script>
