@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
+<br><br><br><br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
 <div class="container">
+    
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">

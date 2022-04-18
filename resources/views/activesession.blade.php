@@ -12,6 +12,16 @@ CEG 2022 - Active Session
 @endsection
 
 @section('content')
+<br><br><br><br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
 	<div id="sesi">
 		{{-- Ini kondisi untuk Absensi --}}
 		@if($sessions->tipe == 'absen')

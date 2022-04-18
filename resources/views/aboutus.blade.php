@@ -5,6 +5,16 @@
 @endsection
 
 @section('content')
+<br><br><br><br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
     <div class="container">
         <!-- INFO SECTION -->
         <section class="about full-screen d-lg-flex justify-content-center align-items-center">

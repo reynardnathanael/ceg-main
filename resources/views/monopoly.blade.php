@@ -10,7 +10,16 @@
 	
 @endsection
 @section('content')
-<br>
+<br><br><br><br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
 <div class="container-fluid" >
     <div class="row py-3 team-name title-text">
         <div class="col text-center fs-3">

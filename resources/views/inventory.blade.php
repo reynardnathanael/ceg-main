@@ -1,11 +1,22 @@
 @extends('layouts.mainweb')
 
+
 @section('title')
 CEG 2022 - Inventoris
 @endsection
 
 @section('content')
-<br><br><br><br><br>
+<br><br><br><br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
+<br>
 <div class="container">
     <div>
         <table class="table table-bordered">

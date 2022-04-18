@@ -4,6 +4,16 @@
 	CEG 2022 - FAQ
 @endsection
 @section('content')
+<br><br><br><br>
+@if (session('success'))
+<div class='alert alert-success'>
+{{session('success')}}<br>
+</div>
+@elseif (session('error'))
+<div class='alert alert-danger'>
+{{session('error')}}<br>
+</div>
+@endif
 <!-- TITLE SECTION -->
 <header class="full-screen d-lg-flex jumbotron jumbotron-fluid">
     <div class="container-fluid text-center"> 
