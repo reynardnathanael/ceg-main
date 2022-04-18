@@ -9,8 +9,9 @@ CEG 2022 - Detail Tim
     <div class="form-group">
         <label for="selTim">Select Tim:</label>
         <select class="form-control" id="selTim">
+           
             @foreach ($users as $usr)
-            <option value="{{ $usr->tim->id }}">{{ $usr->tim->nama}}</option>
+            <option value="{{ $usr->tim->id }}" name="comboBoxTim">{{ $usr->tim->nama}}</option>
             @endforeach
         </select>
     </div>
@@ -21,7 +22,7 @@ CEG 2022 - Detail Tim
                 <tr>
                     <th>Nama Barang</th>
                     <th>Jumlah Terpakai</th>
-                    <th>Jumlah Tidak Terpakai</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,7 +30,15 @@ CEG 2022 - Detail Tim
                 <tr>
                     <td>{{ $inv->barang->nama }}</td>
                     <td>{{ $inv->tdk_terpakai }}</td>
-                    <td>{{ $inv->terpakai }}</td>
+                    <td> 
+                        <form action="/penpos/detailtim/minus" method="POST">
+                            @csrf
+                            <input type="hidden" name="inpIdBarang" value="{{$inv->id}}">
+                            <button type="submit" class="btn btn-primary">
+                                -1
+                            </button>
+                        </form>
+                    </td>
                 </tr>
                 @endforeach
                 <tr>
