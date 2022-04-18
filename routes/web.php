@@ -59,8 +59,8 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/penpos/addlandmark', 'Admin\PenposController@addlandmark')->name('penpos.addlandmark');
 	Route::post('/penpos/updatestatus', 'Admin\PenposController@updatestatus')->name('penpos.updatestatus');
 	Route::post('/penpos/changepoint', 'Admin\PenposController@changepoint')->name('penpos.changepoint');
-	Route::get('/penpos/detailtim','Admin\PenposController@detailTim')->name('penpos.detailtim');
-	Route::post('/penpos/selecttim','Admin\PenposController@selectTim')->name('penpos.selecttim');
+	Route::get('/penpos/detailtim', 'Admin\PenposController@detailTim')->name('penpos.detailtim');
+	Route::post('/penpos/selecttim', 'Admin\PenposController@selectTim')->name('penpos.selecttim');
 
 	Route::get('/announcement', 'MainController@announcement_page')->name('announcement');
 	Route::get('/profile', 'MainController@profile_page')->name('profile');
@@ -78,12 +78,13 @@ Route::middleware(['auth'])->group(function () {
 	Route::post('/quiz/getSoal', 'QuizController@postSoal')->name('quiz.postSoal');
 
 	Route::get('/redeemcode', 'MainController@redeemCode')->name('redeemcode');
-	
+
 	Route::get('/shop/{status?}', 'MainController@bazaar')->name('bazaar');
 	Route::post('/bazaar/jualbeli/submit', 'MainController@bazaar_post')->name('bazaar.post');
 	Route::post('/bazaar/getPrice', 'MainController@bazaar_getPrice')->name('bazaar.getPrice');
+	Route::get('/inventory', 'MainController@inventory')->name('inventory');
 
 	Route::get('/shop_penpos/{status?}', 'Admin\PenposController@bazaar')->name('bazaar');
-	
+
 	Route::get('/acara/rekap', 'Admin\MainController@showRekapPoin')->name('acara.rekap');
 });

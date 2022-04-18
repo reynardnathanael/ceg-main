@@ -374,4 +374,10 @@ class MainController extends Controller
 			'msg' => $price,
 		), 200);
 	}
+
+	public function inventory(Request $request)
+	{
+		$inventory = Inventoris::where('users_id', Auth::user()->id)->get();
+		return view('inventory', compact('inventory'));
+	}
 }

@@ -57,7 +57,10 @@
                     <a href="{{url('/monopoly')}}" class="nav-link"><span data-hover="Monopoly">Monopoly</span></a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{url('/shop')}}" class="nav-link"><span data-hover="Monopoly">Shop</span></a>
+                    <a href="{{url('/shop')}}" class="nav-link"><span data-hover="Shop">Shop</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{url('/inventory')}}" class="nav-link"><span data-hover="Inventory">Inventory</span></a>
                 </li>
                 @if(Auth::user()->tim->status_peserta != 'inactive')
                 <li class="nav-item">
