@@ -45,6 +45,7 @@ class PenposController extends Controller
 
     public function addpoint(Request $request)
     {
+        $this->authorize('PintuPenpos');
         try {
             $this->authorize('PintuPenpos');
             $history = new History();
@@ -57,6 +58,7 @@ class PenposController extends Controller
             if ($request->get('tipe') == "point") {
                 $user->point += $request->get('point');
                 $history->points = $request->get('point');
+                $history->keterangan = $request->get('keterangan');
             } elseif ($request->get('tipe') == "saldo") {
                 $user->saldo += $request->get('saldo');
                 $history->points = $request->get('saldo');
@@ -125,6 +127,7 @@ class PenposController extends Controller
 
     public function bazaar($status = null)
     {
+        $this->authorize('PintuPenpos');
         if ($status == null) {
             $invent = Inventoris::all();
             return view('admin.bazaar', compact('invent'));

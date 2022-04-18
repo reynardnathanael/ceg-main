@@ -32,4 +32,9 @@ class Tim extends Model
 	{
 		return $this->hasMany('App\History', 'tim_id', 'id');
 	}
+
+	public function shop_history()
+	{
+		return $this->hasMany('App\ShopHistory', 'tim_id', 'id');
+	}
 }

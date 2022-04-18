@@ -88,6 +88,15 @@
 		</div>
 	</div>
 @elseif ($status == 'beli')
+	Total point: {{Auth::user()->point}}
+	@php
+		$arr_hist = array();
+	@endphp
+	@foreach ($history as $itm)
+		@php
+			array_push($arr_hist, $itm)
+		@endphp
+	@endforeach
 	<form action="{{route('bazaar.post')}}" method="post">
 		@csrf
 		<input type="hidden" name="status" value="beli">
@@ -98,7 +107,7 @@
 						<tr>
 							<th>Nama Item</th>
 							<th style="width: 120px">Harga Beli</th>
-							<th style="width: 100px" class="text-center">Jumlah</th>
+							<th style="width: 100px" class="text-center">Check</th>
 							<th class="text-center">Subtotal</th>
 						</tr>
 					</thead>
@@ -108,10 +117,15 @@
 								@if ($item->jenis == 'alat')
 									<tr>
 										<td>{{$item->nama}}</td>
-										<td>{{number_format($item->harga_beli)}} / {{$item->keterangan}}</td>
+										<td>{{number_format($item->harga_beli)}}</td>
 										<td>
-											<input type="hidden" name="arr_id[]" value="{{$item->id}}">
-											<input type="number" class="form-control input_qty" id_barang="{{$item->id}}" name="arr_qty[]" min="1">
+											{{-- <input type="hidden" name="arr_id[]" value="{{$item->id}}"> --}}
+											{{-- <input type="number" class="form-control input_qty" id_barang="{{$item->id}}" name="arr_qty[]" min="1"> --}}
+											
+											@if(!in_array($item->id, $arr_hist))
+												<input type="checkbox" name="arr_id[]" value="{{$item->id}}">
+											@endif
+
 										</td>
 										<td class="text-center" id="subtotal_{{$item->id}}">0</td>
 									</tr>

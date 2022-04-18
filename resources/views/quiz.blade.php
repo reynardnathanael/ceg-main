@@ -32,8 +32,8 @@
    
     <div class="container mt-4">
         <div class="row justify-content-center">
-            
             @foreach ($soals as $s)
+           
             <div class="col-1 mt-1">
             
             {{-- <form action="{{route('quiz.getSoal')}}">
@@ -42,7 +42,7 @@
             {{-- <input type="hidden" name="nomorSoal" value="{{$s->id}}"> --}}
             {{-- <button class="btn btn-primary" type="submit" >{{$s->id}}</button> --}}
             {{-- </form> --}}
-                <button onclick="dapatSoal({{$s->id}})" class="btn custom-btn custom-btn-bg custom-btn-link" style="color:white !important">{{$s->id}}</button>
+                <button id="soal{{$s->id}}" onclick="dapatSoal({{$s->id}})" class="btn custom-btn custom-btn-bg custom-btn-link" style="color:white !important">{{$s->id}}</button>
                 {{-- <a href="" onclick="dapatSoal('{{$s->id}}')" class="btn btn-dark btn-soal">{{$s->id}}</a> --}}
             </div>
             @endforeach
@@ -121,8 +121,10 @@
     <script>
         var kode = 0;
         var jumlah = 0;
+        var idsoal = null;
         
         function dapatSoal(id) {
+            idsoal = id;
             $.ajax({
                 type: 'POST',
                 url: "{{ route('quiz.postSoal') }}",
@@ -258,6 +260,7 @@
         }
         
         function answerQuestion (option, RightAnswer){
+            $('#soal'+idsoal).css('background','red');
             if(option == RightAnswer){
                 $("#" + option).css('background', 'green');
                 if (kode==1 || kode==11 || kode==21)

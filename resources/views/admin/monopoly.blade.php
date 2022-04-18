@@ -133,6 +133,10 @@
                         <option value="{{ $d->id }}">{{$d->nama}}</option>
                     @endforeach
                 </select>
+                <select name="keterangan" id="" class="mySelect">
+                    <option value="Sesi 1">Sesi 1</option>
+                    <option value="Sesi 2">Sesi 2</option>
+                </select>
                 @if ($array['pos'])
                 @php
                     $pos = $array['pos'];
@@ -142,6 +146,7 @@
                         <option value="{{ $p->id }}">{{$p->nama}}</option>
                     @endforeach
                 </select>
+                
                 @else
                 <input type="hidden" name="idpos" value="{{Auth::user()->idposes}}">
                 @endif
