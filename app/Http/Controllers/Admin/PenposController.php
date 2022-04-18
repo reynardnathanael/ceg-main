@@ -143,6 +143,21 @@ class PenposController extends Controller
         $inventory = Inventoris::where('users_id', $firstTim->user->id)->get();
         return view('admin.detailTim', compact('users', 'inventory', 'user'));
     }
+
+    public function detailTimMinus(Request $request)
+    {
+        $this->authorize('PintuPenpos');
+        $item = Inventoris::where('id', $request->inpIdBarang)->first();
+        
+        if($item->tdk_terpakai > 0){
+            $item->tdk_terpakai -= 1;
+            $item->save();
+            return redirect()->back();
+        }
+        else{
+            return redirect()->back();
+        }
+    }
     public function selectTim(Request $request)
     {
         $this->authorize('PintuPenpos');
