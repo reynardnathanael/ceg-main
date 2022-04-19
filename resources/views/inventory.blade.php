@@ -18,8 +18,8 @@ CEG 2022 - Inventoris
 @endif
 <br>
 <div class="container">
+    <h3>Total point: {{Auth::user()->point}}</h3>
     <div>
-        <h3>Total point: {{Auth::user()->point}}</h3>
         <table class="table table-bordered">
             <thead>
                 <tr>
