@@ -54,17 +54,21 @@ class PenposController extends Controller
 
             $tim = Tim::find($request->get('idtim'));
             $user = User::find($tim->users_id);
-
+            
             if ($request->get('tipe') == "point") {
+                
                 $user->point += $request->get('point');
                 $history->points = $request->get('point');
                 $history->keterangan = $request->get('keterangan');
             } elseif ($request->get('tipe') == "saldo") {
+
                 $user->saldo += $request->get('saldo');
                 $history->points = $request->get('saldo');
             }
-
+            
+            
             $history->save();
+            
             $user->update();
 
             return redirect()->route('penpos.monopoly')->with('success', $request->get('tipe') . ' sebesar ' . (($request->get('point')) ? $request->get('point') : $request->get('saldo')) . ' berhasil ditambahkan ke tim ' . $tim->nama);
@@ -97,7 +101,8 @@ class PenposController extends Controller
         $history->poses_id = $request->get('idpos');
         $history->points = 50000;
         $history->save();
-        return redirect()->route('penpos.monopoly');
+        
+        return redirect()->route('penpos.monopoly')->with('success', 'Landmark berhasil ditambahkan !');
     }
 
     public function updatestatus(Request $request)

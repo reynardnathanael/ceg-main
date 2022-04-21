@@ -43,6 +43,7 @@
         <div class="col-sm-4 mb-3"><h2><label for="">Add Point Single</label></h2> 
             <form action="{{route('penpos.addpoint')}}" method="post">
                 @csrf
+                <input type="hidden" name="tipe" value="point">
                 <h5><label for="">Pilih Tim</label></h5>
                 <select name="idtim" id="" class="mySelect">
                     @foreach ($data as $d)
@@ -75,6 +76,7 @@
         <div class="col-sm-4 mb-3"><h2><label for="">Add Point Battle</label></h2>
             <form action="{{route('penpos.addpoint')}}" method="post">
                 @csrf
+                <input type="hidden" name="tipe" value="point">
                 <h5><label for="">Pilih Tim</label></h5>
                 <select name="idtim" id="" class="mySelect">
                     @foreach ($data as $d)
