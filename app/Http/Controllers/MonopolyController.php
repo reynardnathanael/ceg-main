@@ -14,4 +14,12 @@ class MonopolyController extends Controller
         $poses = Pos::get();
         return view('monopoly', compact('poses'));
     }
+
+    public function get_pos_status_ajax(){
+		$poses = Pos::get();
+
+        return response()->json(array(
+			'msg' => $poses,
+		), 200);
+	}
 }

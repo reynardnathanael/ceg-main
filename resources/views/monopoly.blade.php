@@ -393,7 +393,7 @@ crossorigin="anonymous"></script>
 @endsection
 
 @section('script')
-    @foreach ($poses as $pos)
+    {{-- @foreach ($poses as $pos)
         @if ($pos->status=="Unavailable")
             <script type="text/javascript">
                 $('#pos{{$pos->id}}').prop('disabled', true);
@@ -408,7 +408,72 @@ crossorigin="anonymous"></script>
                 $('#rowPos{{$pos->id}}').append("<div class='landmark owned'></div>")
             </script>
         @endif
-    @endforeach
+    @endforeach --}}
+    <script>
+        $(document).ready(function(){
+            $.ajax({
+                type: 'GET',
+                url: '/get_pos_status',
+                data: '_token = <?php echo csrf_token() ?>',
+                success:function(data){
+                   
+                    data.msg.forEach(function(item){
+                        
+                        if (item['status'] == "Unavailable") {
+                            $('#pos' + item['id']).prop('disabled', true);
+                            
+                        }
+                        else if(item['status'] == "Waiting"){
+                            $('#pos' + item['id']).addClass('waiting');
+                        }
+                        
+                        if(item['landmark'] != 0){
+                            $('#rowPos' + item['id']).append("<div class='landmark owned'></div>")
+                        }
+                        
+                    })
+                }
+            });
+        })
+    </script>
+
+    <script src="https://js.pusher.com/7.0/pusher.min.js"></script>
+    <script>
+
+    // Enable pusher logging - don't include this in production
+    Pusher.logToConsole = true;
+
+    var pusher = new Pusher('256bec44d53a70f4e89d', {
+        cluster: 'ap1'
+    });
+
+    var channel = pusher.subscribe('my-channel');
+    channel.bind('penpos-submit', function(data) { 
+        
+        data.poses.forEach(function(item){
+            
+            if (item['status'] == "Unavailable") {
+                
+                $('#pos' + item['id']).prop('disabled', true);
+                $('#pos' + item['id']).removeClass('waiting');
+                
+            }
+            else if(item['status'] == "Waiting"){
+                $('#pos' + item['id']).prop('disabled', false);
+                $('#pos' + item['id']).addClass('waiting');
+            }
+            else if(item['status'] == "Available"){
+                $('#pos' + item['id']).prop('disabled', false);
+                $('#pos' + item['id']).removeClass('waiting');
+            }
+            
+            if(item['landmark'] != 0){
+                $('#rowPos' + item['id']).append("<div class='landmark owned'></div>")
+            }
+            
+        })
+    });
+    </script>
 @endsection
 
 

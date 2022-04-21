@@ -11,7 +11,7 @@ use App\Inventoris;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\User;
-
+use App\Events\PenposSubmit;
 class PenposController extends Controller
 {
     public function index()
@@ -109,6 +109,8 @@ class PenposController extends Controller
     {
         $this->authorize('PintuPenpos');
         $pos = Pos::where('id', $request->get('idpos'))->first();
+        $poses = Pos::get();
+       
         $status = $pos->status;
         if ($status == 'Available') {
             $pos->status = "Unavailable";
@@ -119,7 +121,7 @@ class PenposController extends Controller
         }
 
         $pos->save();
-
+        event(new PenposSubmit($poses));
         return redirect()->route('penpos.monopoly');
     }
 
