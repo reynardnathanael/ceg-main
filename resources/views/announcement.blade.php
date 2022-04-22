@@ -16,7 +16,7 @@
 </div>
 @endif
 <!-- TITLE SECTION -->
-<header class="full-screen d-lg-flex">
+<header class="full-screen d-lg-flex" style="padding-top: .5rem !important">
   <div class="container-fluid text-center">
     <div class="animate-title"> 
       <h1 class="text-title">
@@ -36,6 +36,64 @@
   </div>
 </header>
 <!-- END TITLE SECTION -->
+
+<section id="semifinal">
+	<div class="container">
+		<div class="row judul-semi-container">
+			<p class="semifinal-judul">Selamat Kepada Kelompok yang Lolos ke Babak</p> 
+			<h1 class="semifinal-h1">SEMIFINAL</h1>
+		</div>
+		<div class="row justify-content-center text-center mt-3">
+			<div class="col-md-3 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">CASIA</div>
+					<div class="col-12 semifinal-item">TRIOCHLEAR</div>
+					<div class="col-12 semifinal-item">GODIVA</div>
+					<div class="col-12 semifinal-item">MAJU TAK GENTAR</div>
+					<div class="col-12 semifinal-item">XENON</div>
+				</div>
+			</div>
+			<div class="col-md-3 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">ARRAKASTA</div>
+					<div class="col-12 semifinal-item">TIM PROTON</div>
+					<div class="col-12 semifinal-item">SEABORGIUM</div>
+					<div class="col-12 semifinal-item">X FACTOR</div>
+					<div class="col-12 semifinal-item">SIGMA</div>
+				</div>
+			</div>
+			<div class="col-md-3 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">GATAU</div>
+					<div class="col-12 semifinal-item">TIGA SERANGKAI</div>
+					<div class="col-12 semifinal-item">CHEMISTRIO</div>
+					<div class="col-12 semifinal-item">WACOM</div>
+					<div class="col-12 semifinal-item">RUN2U</div>
+				</div>
+			</div>
+			<div class="col-md-3 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">UNO</div>
+					<div class="col-12 semifinal-item">BEBAS KAMU DEH</div>
+					<div class="col-12 semifinal-item">ANONYMOUS</div>
+					<div class="col-12 semifinal-item">INFINITY</div>
+					<div class="col-12 semifinal-item">WILLIAM YOEL BLESMI</div>
+				</div>
+			</div>
+			<div class="col-md-3 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">CALON JUARA 1</div>
+					<div class="col-12 semifinal-item">URANIUM</div>
+					<div class="col-12 semifinal-item">TALIUM</div>
+					<div class="col-12 semifinal-item">TIM BU ARISY</div>
+					<div class="col-12 semifinal-item">BAMBOLEO</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
 <!-- Announcement SECTION -->
 @foreach ($article as $item)
 	<div class="announcement">
