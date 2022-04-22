@@ -4,6 +4,40 @@
   CEG 2022 - Announcement
 @endsection
 
+@section('style')
+	<style>
+		/* Semifinal */
+		.judul-semi-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			text-align: center;
+		}
+
+		.semifinal-judul {
+			width: 100%;
+			font-size: 2em;
+			margin-bottom: 0px;
+		}
+
+		.semifinal-h1 {
+			width: 100%;
+			font-size: 3.5em;
+		}
+
+		.semifinal-item {
+			background-color: #01934c;
+			color: #dcffe4;
+			border-radius: 50px;
+			height: 50px;
+			margin: 5px 5px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+	</style>
+@endsection
+
 @section('content')
 <br><br><br><br>
 @if (session('success'))
