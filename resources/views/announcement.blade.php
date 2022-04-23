@@ -20,6 +20,11 @@
 			margin-bottom: 0px;
 		}
 
+		.tutorial-title {
+			width: 100%;
+			font-size: 2.5em;
+		}
+
 		.semifinal-h1 {
 			width: 100%;
 			font-size: 3.5em;
@@ -72,6 +77,22 @@
   </div>
 </header>
 <!-- END TITLE SECTION -->
+
+<section id="gathertown-tutorials" class="mb-5">
+	<div class="container">
+		<div class="row judul-semi-container">
+			<h1 class="tutorial-title">TUTORIAL GATHERTOWN</h1>
+		</div>
+		<div class="row justify-content-center">
+			<div class="col-8 d-flex justify-content-center mb-4">
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/sZWcv3RO_HM" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+			</div>
+			<div class="col-12 text-center">
+				<h3>Link PPT : <a href="">Link</a></h3>
+			</div>
+		</div>
+	</div>
+</section>
 
 <section id="final" class="mb-3">
 	<div class="contaier">
