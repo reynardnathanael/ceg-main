@@ -34,6 +34,8 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			font-weight: bold;
+			font-size: 1.1em;
 		}
 	</style>
 @endsection
@@ -71,10 +73,38 @@
 </header>
 <!-- END TITLE SECTION -->
 
-<section id="semifinal">
-	<div class="container">
+<section id="final" class="mb-3">
+	<div class="contaier">
 		<div class="row judul-semi-container">
 			<p class="semifinal-judul">Selamat Kepada Kelompok yang Lolos ke Babak</p> 
+			<h1 class="semifinal-h1">FINAL</h1>
+		</div>
+		<div class="row justify-content-center text-center mt-3">
+			<div class="col-md-4 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">MAJU TAK GENTAR</div>
+					<div class="col-12 semifinal-item">TRIOCHLEAR</div>
+					<div class="col-12 semifinal-item">UNO</div>
+					<div class="col-12 semifinal-item">GATAU</div>
+					<div class="col-12 semifinal-item">TIGA SERANGKAI</div>
+				</div>
+			</div>
+			<div class="col-md-4 mx-1 my-2">
+				<div class="row">
+					<div class="col-12 semifinal-item">TALIUM</div>
+					<div class="col-12 semifinal-item">XENON</div>
+					<div class="col-12 semifinal-item">WACOM</div>
+					<div class="col-12 semifinal-item">INFINITY</div>
+					<div class="col-12 semifinal-item">ANONYMOUS</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="semifinal" class="mb-3">
+	<div class="container">
+		<div class="row judul-semi-container">
 			<h1 class="semifinal-h1">SEMIFINAL</h1>
 		</div>
 		<div class="row justify-content-center text-center mt-3">
