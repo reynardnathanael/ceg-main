@@ -88,7 +88,7 @@
 				<iframe width="560" height="315" src="https://www.youtube.com/embed/sZWcv3RO_HM" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 			</div>
 			<div class="col-12 text-center">
-				<h3>Link PPT : <a href="">Link</a></h3>
+				<h3>Link PPT : <a href="https://tinyurl.com/TechnicalMeetingDay3">Link</a></h3>
 			</div>
 		</div>
 	</div>
