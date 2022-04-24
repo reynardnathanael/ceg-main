@@ -129,16 +129,16 @@
 		<div class="row justify-content-center">
 			<div class="col-md-5">
 				<div class="row d-flex justify-content-center mb-3">
-					<h3 class="text-uppercase">The Most Favorite</h3>
-					<div class="col-12 semifinal-item">TIM BU ARISY</div>
+					<h3 class="text-uppercase">The Best Product</h3>
+					<div class="col-12 semifinal-item">CASSIA</div>
 				</div>
 				<div class="row d-flex justify-content-center mb-3">
 					<h3 class="text-uppercase">The Most Creative</h3>
 					<div class="col-12 semifinal-item">URANIUM</div>
 				</div>
 				<div class="row d-flex justify-content-center mb-3">
-					<h3 class="text-uppercase">The Best Product</h3>
-					<div class="col-12 semifinal-item">CASSIA</div>
+					<h3 class="text-uppercase">The Most Favorite</h3>
+					<div class="col-12 semifinal-item">TIM BU ARISY</div>
 				</div>
 			</div>
 		</div>
