@@ -5,6 +5,7 @@
 @endsection
 
 @section('style')
+	<link rel="stylesheet" href="{{ asset('mainweb/css/winner-podium.css') }}">
 	<style>
 		/* Semifinal */
 		.judul-semi-container {
@@ -40,7 +41,7 @@
 			align-items: center;
 			justify-content: center;
 			font-weight: bold;
-			font-size: 1.1em;
+			font-size: 1.3em;
 		}
 	</style>
 @endsection
@@ -78,7 +79,8 @@
 </header>
 <!-- END TITLE SECTION -->
 
-<section id="gathertown-tutorials" class="mb-5">
+
+{{-- <section id="gathertown-tutorials" class="mb-5">
 	<div class="container">
 		<div class="row judul-semi-container">
 			<h1 class="tutorial-title">TUTORIAL GATHERTOWN</h1>
@@ -88,7 +90,56 @@
 				<iframe width="560" height="315" src="https://www.youtube.com/embed/sZWcv3RO_HM" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 			</div>
 			<div class="col-12 text-center">
-				<h3>Link PPT : <a href="https://tinyurl.com/TechnicalMeetingDay3">Link</a></h3>
+				<h3>Link PPT : <a href="https://tinyurl.com/TechnicalMeetingDay3" target="_blank">Link</a></h3>
+			</div>
+		</div>
+	</div>
+</section> --}}
+
+<section id="winner">
+	<div class="container-fluid">
+		<div class="row judul-semi-container">
+			<p class="semifinal-judul">Selamat Kepada Kelompok Pemenang</p> 
+			<h1 class="semifinal-h1">CEG 2022</h1>
+		</div>
+		<div class="row">
+			<div class="container-podium">
+				<div class="winner-podium second">
+					<div class="winner-name">TALIUM</div>
+					<img src="{{ asset('../mainweb/images/logo/juara2.png') }}" alt="Juara 2">
+				</div>
+				<div class="winner-podium first">
+					<div class="winner-name">INFINITY</div>
+					<img src="{{ asset('../mainweb/images/logo/juara1.png') }}" alt="Juara 1">
+				</div>
+				<div class="winner-podium third">
+					<div class="winner-name">XENON</div>
+					<img src="{{ asset('../mainweb/images/logo/juara3.png') }}" alt="Juara 3">
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section style="margin-top: -40px; margin-bottom: 100px;">
+	<div class="container">
+		<div class="row judul-semi-container">
+			<h1 class="semifinal-h1">PRE EVENT</h1>
+		</div>
+		<div class="row justify-content-center">
+			<div class="col-md-5">
+				<div class="row d-flex justify-content-center mb-3">
+					<h3 class="text-uppercase">The Most Favorite</h3>
+					<div class="col-12 semifinal-item">TIM BU ARISY</div>
+				</div>
+				<div class="row d-flex justify-content-center mb-3">
+					<h3 class="text-uppercase">The Most Creative</h3>
+					<div class="col-12 semifinal-item">URANIUM</div>
+				</div>
+				<div class="row d-flex justify-content-center mb-3">
+					<h3 class="text-uppercase">The Best Product</h3>
+					<div class="col-12 semifinal-item">CASSIA</div>
+				</div>
 			</div>
 		</div>
 	</div>

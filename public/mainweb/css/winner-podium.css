@@ -1,0 +1,104 @@
+.container-podium {
+    margin: 100px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 300px);
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.winner-name {
+    background-color: #01934c;
+    width: 85%; 
+    position: absolute; 
+    top: -70px;
+    border-radius: 50px;
+    color: #dcffe4;
+    padding: 5px 0;
+    text-transform: uppercase;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.winner-podium {
+    background-color: #33ad6d;
+    height: 220px;
+    align-self: end;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    position: relative; 
+    display: flex; 
+    justify-content: center;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, .5);
+}
+
+.name-first {
+    background-color: #33ad6d;
+}
+
+.first {
+    z-index: 2;
+}
+
+.second {
+    background-color: #01934c;
+    height: 160px;
+}
+
+.third {
+    background-color: #01934c;
+    height: 120px;
+}
+
+.winner-podium img {
+    height: 100%;
+}
+
+@media (max-width: 1024px) {
+    .container-podium {
+        grid-template-columns: repeat(3, 250px);
+    }
+}
+
+@media (max-width: 800px) {
+    .container-podium {
+        grid-template-columns: repeat(3, 200px);
+    }
+
+    .winner-name {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 650px) {
+    .container-podium {
+        grid-template-columns: repeat(3, 150px);
+    }
+}
+
+@media (max-width: 426px) {
+    .container-podium {
+        grid-template-columns: repeat(3, 120px);
+    }
+
+    .winner-name {
+        font-size: .7em;
+        top: -50px;
+    }
+
+    .winner-podium {
+        height: 130px;
+    }
+
+    .second {
+        background-color: #01934c;
+        height: 100px;
+    }
+
+    .third {
+        background-color: #01934c;
+        height: 80px;
+    }
+}
